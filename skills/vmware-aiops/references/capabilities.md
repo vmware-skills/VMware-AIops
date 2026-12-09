@@ -75,9 +75,9 @@ is required — there is no default account. It is the widest blast radius in th
 skill. Over MCP it now previews by default — the VM, the guest account and the
 command as it would run — as do `run_vm_guest_command_with_output`, `upload_vm_guest_file` and
 `provision_vm_guest`. But the preview describes the command; it does not judge
-it. Nothing in this skill bounds what the command may be once `confirm=True`:
-`rm -rf /` is a well-formed argument, and the same is true of the `exec` steps
-inside `provision_vm_guest`.
+it. Once `confirm=True`, the skill does not restrict commands based on their content.
+A command can delete the entire guest filesystem if the guest account has sufficient
+privileges. The same risk applies to the `exec` steps in `provision_vm_guest`.
 
 Two things follow. First, the guest credentials are a second, separate
 authorization boundary — a read-only vCenter role does not constrain what these
