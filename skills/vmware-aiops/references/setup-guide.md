@@ -131,7 +131,7 @@ To run the agent read-only, give it a read-only vCenter/ESXi service account (RB
 |----------|--------|-------------|
 | Claude Code | ✅ Native Skill | `skills/vmware-aiops/SKILL.md` |
 | Gemini CLI | ✅ Context file + MCP | `skills/vmware-aiops/SKILL.md` |
-| OpenAI Codex CLI | ✅ Skill + AGENTS.md | `skills/vmware-aiops/SKILL.md` |
+| OpenAI Codex CLI | ✅ Native skill | `skills/vmware-aiops/SKILL.md` |
 | Aider | ✅ Conventions | `skills/vmware-aiops/SKILL.md` |
 | Continue CLI | ✅ Rules | `skills/vmware-aiops/SKILL.md` |
 | Trae IDE | ✅ Rules | `skills/vmware-aiops/SKILL.md` |

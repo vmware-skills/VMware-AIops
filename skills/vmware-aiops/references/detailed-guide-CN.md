@@ -170,11 +170,11 @@ gemini
 
 ```bash
 npm i -g @openai/codex
-mkdir -p ~/.codex/skills/vmware-aiops
-cp skills/vmware-aiops/SKILL.md ~/.codex/skills/vmware-aiops/SKILL.md
-cp skills/vmware-aiops/SKILL.md ./AGENTS.md
-codex --enable skills
 ```
+
+将完整的 `skills/vmware-aiops/` 目录安装到目标项目的 `.agents/skills/`，
+或安装到 `~/.agents/skills/` 供所有项目使用。保留 `SKILL.md` 与同目录的配套文件，
+以便 Codex 读取参考资料。在目标项目中启动 Codex 并选择 `$vmware-aiops`。
 
 ##### Aider（支持本地模型）
 
@@ -852,7 +852,7 @@ vmware-policy ≥ 1.18 下仍然生效（`vmware-audit policy` 会列出因改�
 |------|------|---------|---------|
 | **Claude Code** | ✅ 原生技能 | `skills/vmware-aiops/SKILL.md` | Anthropic Claude |
 | **Gemini CLI** | ✅ 上下文文件 + MCP | `skills/vmware-aiops/SKILL.md` | Google Gemini |
-| **OpenAI Codex CLI** | ✅ AGENTS.md | `skills/vmware-aiops/SKILL.md` | OpenAI GPT |
+| **OpenAI Codex CLI** | ✅ 原生 Skill | `skills/vmware-aiops/SKILL.md` | OpenAI GPT |
 | **Aider** | ✅ 约定文件 | `skills/vmware-aiops/SKILL.md` | 任意（云端 + 本地） |
 | **Continue CLI** | ✅ 规则文件 | `skills/vmware-aiops/SKILL.md` | 任意（云端 + 本地） |
 | **Trae IDE** | ✅ Rules | `skills/vmware-aiops/SKILL.md` | Claude/DeepSeek/GPT-4o/Doubao |

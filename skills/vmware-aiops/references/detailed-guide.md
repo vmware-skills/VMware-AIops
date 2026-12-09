@@ -211,19 +211,12 @@ npm i -g @openai/codex
 # Or on macOS:
 # brew install --cask codex
 
-# Copy skill to Codex skills directory
-mkdir -p ~/.codex/skills/vmware-aiops
-cp skills/vmware-aiops/SKILL.md ~/.codex/skills/vmware-aiops/SKILL.md
-
-# Copy AGENTS.md to project root
-cp skills/vmware-aiops/SKILL.md ./AGENTS.md
 ```
 
-Then start Codex CLI:
-```bash
-codex --enable skills
-> List all VMs on my ESXi
-```
+Install the entire `skills/vmware-aiops/` directory under `.agents/skills/`
+in the target project, or under `~/.agents/skills/` for all your projects.
+Keep `SKILL.md` and its companion files together so Codex can load the references.
+Start Codex in the target project and select `$vmware-aiops`.
 
 ---
 
@@ -1053,7 +1046,7 @@ operator an auditor can sign off on, that's what this family is for — see
 |----------|--------|-------------|----------|
 | **Claude Code** | ✅ Native Skill | `skills/vmware-aiops/SKILL.md` | Anthropic Claude |
 | **Gemini CLI** | ✅ Context file + MCP | `skills/vmware-aiops/SKILL.md` | Google Gemini |
-| **OpenAI Codex CLI** | ✅ Skill + AGENTS.md | `skills/vmware-aiops/SKILL.md` | OpenAI GPT |
+| **OpenAI Codex CLI** | ✅ Native skill | `skills/vmware-aiops/SKILL.md` | OpenAI GPT |
 | **Aider** | ✅ Conventions | `skills/vmware-aiops/SKILL.md` | Any (cloud + local) |
 | **Continue CLI** | ✅ Rules | `skills/vmware-aiops/SKILL.md` | Any (cloud + local) |
 | **Trae IDE** | ✅ Rules | `skills/vmware-aiops/SKILL.md` | Claude/DeepSeek/GPT-4o/Doubao |
