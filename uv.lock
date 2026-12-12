@@ -1195,7 +1195,7 @@ wheels = [
 
 [[package]]
 name = "vmware-aiops"
-version = "2.5.3"
+version = "2.5.4"
 source = { editable = "." }
 dependencies = [
     { name = "apscheduler" },
@@ -1242,7 +1242,7 @@ dev = [
 
 [[package]]
 name = "vmware-monitor"
-version = "2.6.2"
+version = "2.6.6"
 source = { editable = "../VMware-Monitor" }
 dependencies = [
     { name = "apscheduler" },

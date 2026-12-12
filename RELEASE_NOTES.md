@@ -1,3 +1,9 @@
+## v2.5.4 (2026-12-12) — Safe OVA imports and explicit placement
+
+Abort unmapped OVA disk imports, preserve cleanup uncertainty without leaking transport errors, and expose datacenter/cluster placement.
+
+OVA 磁盘映射不完整时中止导入，清理失败明确保留不确定性，支持显式数据中心和集群。
+
 ## v2.5.3 (2026-11-19) — Compatible MCP result contracts
 
 Add next_offset to offset-capable listings while retaining existing field names, flags and hints. Requires vmware-policy>=1.26.0. No confirmation bypass or page-default change.
