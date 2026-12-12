@@ -486,18 +486,16 @@ def find_compute_resource(
     and empty host folders break that assumption. When ``cluster_name`` is
     given, matches by name; otherwise returns the first ComputeResource found.
     """
-    def _walk(folder) -> vim.ComputeResource | None:
+    def _walk(folder):
         for child in getattr(folder, "childEntity", []) or []:
             if isinstance(child, vim.ComputeResource):
                 if cluster_name is None or child.name == cluster_name:
-                    return child
+                    yield child
             elif isinstance(child, vim.Folder):
-                found = _walk(child)
-                if found is not None:
-                    return found
-        return None
+                yield from _walk(child)
 
-    cr = _walk(dc.hostFolder)
+    matches = _walk(dc.hostFolder)
+    cr = next(matches, None)
     if cr is None:
         if cluster_name:
             raise InventoryError(
@@ -510,5 +508,10 @@ def find_compute_resource(
             f"there is nowhere to place a VM. Add a host or cluster to that datacenter "
             f"in the vSphere Client, or check the target and datacenter (CLI: "
             f"--target/--datacenter) point at the right place: run 'vmware-aiops doctor'."
+        )
+    if cluster_name is not None and next(matches, None) is not None:
+        raise InventoryError(
+            f"Compute resource '{cluster_name}' is ambiguous in datacenter "
+            f"'{dc.name}'. Choose a uniquely named compute resource."
         )
     return cr

@@ -108,6 +108,8 @@ def deploy_ova_cmd(
     folder: Annotated[str, typer.Option(help="VM folder path")] = "",
     power_on: Annotated[bool, typer.Option("--power-on", help="Power on after deploy")] = False,
     snapshot: Annotated[str, typer.Option(help="Create baseline snapshot")] = "",
+    datacenter: Annotated[str, typer.Option(help="Datacenter name")] = "",
+    cluster: Annotated[str, typer.Option(help="Cluster or standalone host name")] = "",
     target: TargetOption = None,
     config: ConfigOption = None,
     dry_run: DryRunOption = False,
@@ -119,7 +121,10 @@ def deploy_ova_cmd(
         _dry_run_print(
             target=_resolve_target(target), vm_name=name, operation="deploy_ova",
             api_call="OvfManager.CreateImportSpec() + ImportVApp()",
-            parameters={"ova": ova_path, "datastore": datastore, "network": network},
+            parameters={
+                "ova": ova_path, "datastore": datastore, "network": network,
+                "datacenter": datacenter or "(first)", "cluster": cluster or "(first)",
+            },
         )
         return
     from vmware_aiops.ops.step_policy import authorize_reached, used_by_options
@@ -133,6 +138,7 @@ def deploy_ova_cmd(
         datastore_name=datastore, network_name=network,
         folder_path=folder or None,
         power_on=power_on, snapshot_name=snapshot or None,
+        datacenter_name=datacenter or None, cluster=cluster or None,
     )
     console.print(f"[green]{result}[/]")
     _audit.log(

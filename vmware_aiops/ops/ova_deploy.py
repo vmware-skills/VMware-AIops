@@ -406,13 +406,18 @@ def deploy_ova(
         if time.time() - start > timeout:
             # Abort, or the half-created VM shell stays behind holding the lease;
             # a failed abort must not replace the error that explains the stop.
+            aborted = False
             try:
                 lease.Abort()
+                aborted = True
             except Exception:  # noqa: BLE001 - logged; the DeployError below is the answer
-                _log.warning("Aborting the import lease for %s failed", vm_name, exc_info=True)
+                _log.warning("Import lease abort failed; state is unconfirmed")
+            outcome = (
+                "the import was aborted" if aborted else "abort failed; lease state is unconfirmed"
+            )
             raise DeployError(
                 f"Import lease for '{vm_name}' did not become ready within {timeout}s; "
-                "the import was aborted. Check the target host is connected, then retry."
+                f"{outcome}. Check the target host is connected, then retry."
             )
         time.sleep(2)
 
@@ -420,34 +425,53 @@ def deploy_ova(
         detail = lease.error.msg if lease.error else "unknown"
         raise DeployError(f"Import lease for '{vm_name}' failed: {str(detail)[:200]}")
 
-    _ova_verify_ssl = get_verify_ssl(si)
-
-    # Map each device URL to its source file by importKey, not pop-order.
-    # import_spec_result.fileItem links the OVF deviceId (== deviceUrl.importKey)
-    # to the file path inside the OVA. Pop-ordering writes multi-disk OVAs whose
-    # device URLs arrive out of order to the wrong device.
-    file_by_device = {
-        fi.deviceId: fi.path for fi in (import_spec_result.fileItem or [])
-    }
-
-    # Upload disks
     try:
-        device_urls = lease.info.deviceUrl
-        for device_url in device_urls:
-            target_url = device_url.url
+        _ova_verify_ssl = get_verify_ssl(si)
 
-            disk_name = file_by_device.get(device_url.importKey)
-            if disk_name is None:
-                # Fall back to deviceUrl.targetId (file path) when no fileItem
-                # mapping is available.
-                disk_name = getattr(device_url, "targetId", None)
-            if disk_name is None or disk_name not in disks:
-                _log.warning(
-                    "No OVA disk maps to device %r (importKey=%r) — skipping",
-                    target_url, device_url.importKey,
-                )
+        # Map each device URL to its source file by importKey, not pop-order.
+        # import_spec_result.fileItem links the OVF deviceId (== deviceUrl.importKey)
+        # to the file path inside the OVA. Pop-ordering writes multi-disk OVAs whose
+        # device URLs arrive out of order to the wrong device.
+        file_by_device = {
+            fi.deviceId: fi.path for fi in (import_spec_result.fileItem or [])
+        }
+
+        def _source_disk_for(device_url) -> str | None:
+            """The OVA member feeding this device URL, or None when there is none."""
+            disk_name = file_by_device.get(getattr(device_url, "importKey", None))
+            if disk_name in disks:
+                return disk_name
+            # Fall back to the target file name when no fileItem mapping is
+            # available. Match by basename and only when unambiguous — a guessed
+            # disk would be written to the wrong device.
+            target_id = getattr(device_url, "targetId", None)
+            if target_id:
+                base = Path(str(target_id).replace("\\", "/")).name
+                matches = [name for name in disks if Path(name).name == base]
+                if len(matches) == 1:
+                    return matches[0]
+            return None
+
+        # Resolve every device before uploading anything. A disk device with no
+        # source file means the OVF descriptor and the OVA contents disagree;
+        # skipping it completes the lease with a disk vCenter never received.
+        uploads: list[tuple[object, str]] = []
+        for device_url in lease.info.deviceUrl:
+            disk_name = _source_disk_for(device_url)
+            if disk_name is not None:
+                uploads.append((device_url, disk_name))
                 continue
+            if not getattr(device_url, "disk", True):
+                continue  # a non-disk device URL has nothing to upload
+            raise DeployError(
+                f"OVA deploy of '{vm_name}' failed: no file in the OVA matches "
+                "a disk device. Every disk in the OVF descriptor needs its own "
+                "file in the .ova; re-export the package with ovftool and deploy "
+                "the new file."
+            )
 
+        for device_url, disk_name in uploads:
+            target_url = device_url.url
             disk_size = disks[disk_name]
             _log.info("Uploading %s (%d MB)...", disk_name,
                       disk_size // (1024 * 1024))
@@ -456,14 +480,17 @@ def deploy_ova(
 
         lease.Complete()
     except Exception as e:
-        lease.Abort()
-        # _upload_disk's own ValueErrors are authored and say what to fix; any
-        # other exception's text (an HTTP error quoting the NFC URL) is not.
-        cause = str(e)[:150] if isinstance(e, ValueError) else type(e).__name__
+        try:
+            lease.Abort()
+        except Exception:  # Preserve the original failure; cleanup is uncertain.
+            _log.warning("Import lease abort failed; state is unconfirmed")
+            cause = str(e) if isinstance(e, DeployError) else type(e).__name__
+            raise DeployError(f"{cause} Lease abort failed; its state is unconfirmed.") from e
+        if isinstance(e, DeployError):
+            raise
         raise DeployError(
-            f"OVA deploy of '{vm_name}' failed during disk upload and was aborted "
-            f"({cause}). Check this server can reach the ESXi host over HTTPS "
-            "(port 443), then retry."
+            f"OVA deploy of '{vm_name}' failed ({type(e).__name__}); "
+            "the import lease was aborted."
         ) from e
 
     result_parts = [f"VM '{vm_name}' deployed from OVA successfully."]

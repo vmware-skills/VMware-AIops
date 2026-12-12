@@ -16,6 +16,7 @@ from __future__ import annotations
 from unittest.mock import MagicMock
 
 import pytest
+import typer
 from pyVmomi import vim
 from vmware_policy.budget import reset_budget
 from vmware_policy.policy import reset_policy_engine
@@ -91,6 +92,25 @@ def test_ova_tool_failure_is_audited_as_error(audit_rows, monkeypatch) -> None:
     assert returned.startswith("Error:")
     assert "nope" in returned
     assert audit_rows and audit_rows[0]["status"] == "error"
+
+
+def test_ova_safe_failure_through_cli_and_mcp_error_handlers(capsys) -> None:
+    from vmware_aiops.cli._common import cli_errors
+    from vmware_aiops.mcp_server._shared import tool_errors
+
+    def fail():
+        try:
+            raise RuntimeError("https://secret.invalid/nfc/token-canary")
+        except RuntimeError as exc:
+            raise ova_deploy.DeployError("OVA deploy failed; lease was aborted.") from exc
+
+    with pytest.raises(typer.Exit):
+        cli_errors(fail)()
+    cli_output = capsys.readouterr().out
+    mcp_output = tool_errors("str")(fail)()
+    for result in (cli_output, mcp_output):
+        assert "token-canary" not in result
+        assert "secret.invalid" not in result
 
 
 @pytest.mark.unit

@@ -432,6 +432,10 @@ ESXi 独立主机 ──→ VM
 4. 创建基线快照 → `vmware-aiops vm snapshot-create lab-vm --name baseline`
 5. 设置 TTL 自动清理 → `vmware-aiops vm set-ttl lab-vm --minutes 480`
 
+创建 VM 或部署 OVA 时，显式指定的计算资源名称必须在所选数据中心内唯一；
+未指定时使用第一个计算资源。数据存储名称在整个目标中解析，必须在该范围内唯一。
+离线测试不证明实际环境中的 OVA 部署成功。
+
 #### 批量克隆测试
 
 1. 创建计划：`create_vm_plan`，包含多个克隆 + 配置步骤
