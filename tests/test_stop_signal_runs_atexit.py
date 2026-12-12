@@ -135,3 +135,44 @@ def test_a_hung_logout_cannot_keep_the_server_alive(tmp_path):
     # The deadline is 5 s; the margin absorbs a slow CI host, not a longer deadline.
     assert seconds < 15, f"exited only after {seconds:.1f}s"
     assert "did not finish within" in log, log
+
+
+def test_a_second_stop_signal_does_not_reenter_the_logout_window(tmp_path):
+    """The stop signal right after the first must not re-enter ``_stop``.
+
+    Claude Code sends SIGINT and then SIGTERM about a millisecond apart. If
+    ``_stop`` does not ignore the remaining stop signals, the SIGTERM handler
+    re-enters while the first handler waits for the logout: it runs the atexit
+    callbacks a second time and exits reporting SIGTERM instead of SIGINT.
+    Removing the ``signal.SIG_IGN`` loop makes this test red -- two logouts and
+    ``rc == 128 + SIGTERM`` -- so a logout that finishes well inside the
+    deadline makes both consequences visible.
+    """
+    logout = tmp_path / "logout"
+    code = textwrap.dedent(
+        f"""
+        import atexit
+        import time
+        from {MODULE} import server
+
+        def _logout():
+            with open({str(logout)!r}, "a", encoding="utf-8") as fh:
+                fh.write("start\\n")
+            time.sleep(0.8)
+            with open({str(logout)!r}, "a", encoding="utf-8") as fh:
+                fh.write("done\\n")
+
+        atexit.register(_logout)
+        server.main()
+        """
+    )
+    rc, log, _seconds = _stop_real_server(tmp_path, code, ("SIGINT", "SIGTERM"), wait_s=20)
+    runs = logout.read_text(encoding="utf-8").splitlines() if logout.exists() else []
+    assert runs.count("start") == 1, f"the second stop signal ran the logout again (rc={rc}): {log}"
+    assert runs.count("done") == 1, (
+        f"the second stop signal cut the logout window short (rc={rc}): {log}"
+    )
+    assert rc == 128 + signal.SIGINT, (
+        "the second stop signal changed the reported exit code "
+        f"(rc={rc}, expected {128 + signal.SIGINT}): {log}"
+    )
