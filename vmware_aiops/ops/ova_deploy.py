@@ -430,24 +430,50 @@ def deploy_ova(
         fi.deviceId: fi.path for fi in (import_spec_result.fileItem or [])
     }
 
+    def _source_disk_for(device_url) -> str | None:
+        """The OVA member feeding this device URL, or None when there is none."""
+        disk_name = file_by_device.get(getattr(device_url, "importKey", None))
+        if disk_name in disks:
+            return disk_name
+        # Fall back to the target file name when no fileItem mapping is
+        # available. Match by basename and only when unambiguous — a guessed
+        # disk would be written to the wrong device.
+        target_id = getattr(device_url, "targetId", None)
+        if target_id:
+            base = Path(str(target_id).replace("\\", "/")).name
+            matches = [name for name in disks if Path(name).name == base]
+            if len(matches) == 1:
+                return matches[0]
+        return None
+
+    # Resolve every device before uploading anything. A disk device with no
+    # source file means the OVF descriptor and the OVA contents disagree;
+    # skipping it completes the lease with a disk vCenter never received.
+    uploads: list[tuple[object, str]] = []
+    for device_url in lease.info.deviceUrl:
+        disk_name = _source_disk_for(device_url)
+        if disk_name is not None:
+            uploads.append((device_url, disk_name))
+            continue
+        if not getattr(device_url, "disk", True):
+            continue  # a non-disk device URL has nothing to upload
+        try:
+            lease.Abort()
+        except Exception:  # noqa: BLE001 - logged; the DeployError is the answer
+            _log.warning("Aborting the import lease for %s failed", vm_name, exc_info=True)
+        raise DeployError(
+            f"OVA deploy of '{vm_name}' was aborted: no file in the OVA matches "
+            f"device {sanitize(str(device_url.url), 120)!r} "
+            f"(importKey={sanitize(str(getattr(device_url, 'importKey', None)), 80)!r}, "
+            f"targetId={sanitize(str(getattr(device_url, 'targetId', None)), 120)!r}). "
+            "Every disk in the OVF descriptor needs its own file in the .ova; "
+            "re-export the package with ovftool and deploy the new file."
+        )
+
     # Upload disks
     try:
-        device_urls = lease.info.deviceUrl
-        for device_url in device_urls:
+        for device_url, disk_name in uploads:
             target_url = device_url.url
-
-            disk_name = file_by_device.get(device_url.importKey)
-            if disk_name is None:
-                # Fall back to deviceUrl.targetId (file path) when no fileItem
-                # mapping is available.
-                disk_name = getattr(device_url, "targetId", None)
-            if disk_name is None or disk_name not in disks:
-                _log.warning(
-                    "No OVA disk maps to device %r (importKey=%r) — skipping",
-                    target_url, device_url.importKey,
-                )
-                continue
-
             disk_size = disks[disk_name]
             _log.info("Uploading %s (%d MB)...", disk_name,
                       disk_size // (1024 * 1024))

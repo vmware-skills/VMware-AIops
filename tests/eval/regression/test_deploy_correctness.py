@@ -22,8 +22,8 @@ import tarfile
 from types import SimpleNamespace
 from unittest.mock import MagicMock, patch
 
+import pytest
 from pyVmomi import vim
-
 
 # ── #20: create_snapshot must not force quiesce when memory=False ──
 
@@ -267,3 +267,57 @@ def test_deploy_ova_maps_device_urls_by_importkey_out_of_order() -> None:
     assert by_url["https://esxi/nfc/B"] == "disk-B.vmdk", (
         "device B must receive disk-B by importKey, not pop-order"
     )
+
+
+def test_deploy_ova_refuses_a_disk_device_with_no_ova_source() -> None:
+    """A disk device the OVA has no file for must abort, not be skipped.
+
+    Skipping completed the lease with a disk vCenter never received, so a
+    broken or truncated OVA deployed a VM with a missing disk and no error.
+    """
+    from vmware_aiops.ops import ova_deploy
+
+    disks = {"disk-A.vmdk": 100}
+    import_spec_result = SimpleNamespace(
+        error=None, warning=None, fileItem=[], importSpec=MagicMock(),
+    )
+    orphan = SimpleNamespace(
+        url="https://esxi/nfc/orphan", importKey="missing-key",
+        targetId="another-disk.vmdk", disk=True,
+    )
+    lease = MagicMock()
+    lease.state = vim.HttpNfcLease.State.ready
+    lease.info.deviceUrl = [orphan]
+
+    resource_pool = MagicMock()
+    resource_pool.ImportVApp.return_value = lease
+
+    content = MagicMock()
+    content.ovfManager.CreateImportSpec.return_value = import_spec_result
+    content.ovfManager.ParseDescriptor.return_value = SimpleNamespace(
+        error=None, warning=None, network=[]
+    )
+    si = MagicMock()
+    si.RetrieveContent.return_value = content
+
+    dc = MagicMock(spec=vim.Datacenter)
+    cr = MagicMock(spec=vim.ComputeResource)
+    cr.resourcePool = resource_pool
+
+    upload = MagicMock()
+    with patch.object(ova_deploy, "find_datastore_by_name", return_value=MagicMock()), \
+         patch.object(ova_deploy, "resolve_datacenter", return_value=dc), \
+         patch.object(ova_deploy, "find_compute_resource", return_value=cr), \
+         patch.object(ova_deploy, "_read_ovf_from_ova", return_value=("<ovf/>", disks)), \
+         patch.object(ova_deploy, "get_verify_ssl", return_value=False), \
+         patch.object(ova_deploy, "_upload_disk", upload):
+        with pytest.raises(ova_deploy.DeployError) as exc:
+            ova_deploy.deploy_ova(si, "/tmp/x.ova", "vm1", "ds1")
+
+    msg = str(exc.value)
+    assert "no file in the OVA matches" in msg
+    assert "missing-key" in msg
+    assert "ovftool" in msg
+    upload.assert_not_called()
+    lease.Abort.assert_called_once()
+    lease.Complete.assert_not_called()
