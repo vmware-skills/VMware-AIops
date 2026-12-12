@@ -149,6 +149,8 @@ def create_vm(
     network_name: str = "VM Network",
     datastore_name: Optional[str] = None,
     folder_path: Optional[str] = None,
+    datacenter: Optional[str] = None,
+    cluster: Optional[str] = None,
     target: Optional[str] = None,
 ) -> str:
     """[WRITE] Create a new empty VM with the given hardware sizing.
@@ -169,6 +171,9 @@ def create_vm(
         network_name: Port group for the NIC (default "VM Network").
         datastore_name: Target datastore; omit for the first accessible one.
         folder_path: vCenter folder path; omit for the datacenter root.
+        datacenter: Datacenter name; omit for the first one on the target.
+        cluster: Cluster or standalone host name to place the VM on; omit for
+            the first compute resource in the datacenter.
         target: vCenter/ESXi target from config.yaml; omit for the default.
     """
     si = _get_connection(target)
@@ -176,6 +181,7 @@ def create_vm(
         si, vm_name=vm_name, cpu=cpu, memory_mb=memory_mb,
         disk_gb=disk_gb, network_name=network_name,
         datastore_name=datastore_name, folder_path=folder_path,
+        datacenter_name=datacenter, cluster=cluster,
     )
 
 

@@ -115,6 +115,8 @@ def create_vm(
     network: Annotated[str, typer.Option(help="Network name")] = "VM Network",
     datastore: Annotated[str, typer.Option(help="Datastore name")] = "",
     folder: Annotated[str, typer.Option(help="VM folder path")] = "",
+    datacenter: Annotated[str, typer.Option(help="Datacenter name")] = "",
+    cluster: Annotated[str, typer.Option(help="Cluster or standalone host name")] = "",
     target: TargetOption = None,
     config: ConfigOption = None,
     dry_run: DryRunOption = False,
@@ -128,7 +130,8 @@ def create_vm(
             target=_resolve_target(target), vm_name=name, operation="create_vm",
             api_call="vim.Folder.CreateVM_Task()",
             parameters={"cpu": cpu, "memory_mb": memory, "disk_gb": disk, "network": network,
-                         "datastore": datastore or "(auto)", "folder": folder or "(root)"},
+                         "datastore": datastore or "(auto)", "folder": folder or "(root)",
+                         "datacenter": datacenter or "(first)", "cluster": cluster or "(first)"},
         )
         return
     si, _ = _get_connection(target, config)
@@ -141,6 +144,8 @@ def create_vm(
         network_name=network,
         datastore_name=datastore or None,
         folder_path=folder or None,
+        datacenter_name=datacenter or None,
+        cluster=cluster or None,
     )
     console.print(f"[green]{result}[/]")
     _audit.log(

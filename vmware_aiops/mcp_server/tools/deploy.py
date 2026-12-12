@@ -21,6 +21,8 @@ def deploy_vm_from_ova(
     folder_path: Optional[str] = None,
     power_on: bool = False,
     snapshot_name: Optional[str] = None,
+    datacenter: Optional[str] = None,
+    cluster: Optional[str] = None,
     target: Optional[str] = None,
 ) -> str:
     """[WRITE] Create a new VM by importing a local .ova file (OVF parse + VMDK upload).
@@ -40,6 +42,9 @@ def deploy_vm_from_ova(
         folder_path: vCenter folder path; omit for the datacenter root.
         power_on: Power the VM on after import (default False).
         snapshot_name: If set, snapshots the new VM with this name.
+        datacenter: Datacenter name; omit for the first one on the target.
+        cluster: Cluster or standalone host name to place the VM on; omit for
+            the first compute resource in the datacenter.
         target: vCenter/ESXi target from config.yaml; omit for the default.
     """
     authorize_reached("deploy_vm_from_ova", {"vm_name": vm_name}, target, used=used_by_options(
@@ -50,6 +55,7 @@ def deploy_vm_from_ova(
         datastore_name=datastore_name, network_name=network_name,
         folder_path=folder_path, power_on=power_on,
         snapshot_name=snapshot_name,
+        datacenter_name=datacenter, cluster=cluster,
     )
 
 
