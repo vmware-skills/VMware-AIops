@@ -130,6 +130,47 @@ def test_find_compute_resource_searches_explicitly_not_index_zero() -> None:
     assert got is cr, "must recurse into folders to find the ComputeResource"
 
 
+def test_find_compute_resource_rejects_duplicate_names_in_selected_dc() -> None:
+    from vmware_aiops.ops import inventory
+
+    first, second = (MagicMock(spec=vim.ComputeResource) for _ in range(2))
+    first.name = second.name = "same"
+    folder = MagicMock(spec=vim.Folder)
+    folder.childEntity = [second]
+    dc = MagicMock(spec=vim.Datacenter)
+    dc.name = "one"
+    dc.hostFolder.childEntity = [first, folder]
+    assert inventory.find_compute_resource(dc) is first
+    with pytest.raises(inventory.InventoryError, match="ambiguous"):
+        inventory.find_compute_resource(dc, "same")
+    with pytest.raises(inventory.InventoryError, match="not found"):
+        inventory.find_compute_resource(dc, "missing")
+    other = MagicMock(spec=vim.Datacenter)
+    other.hostFolder.childEntity = [second]
+    assert inventory.find_compute_resource(other, "same") is second
+
+
+def test_duplicate_cluster_stops_create_and_import_before_writes(monkeypatch) -> None:
+    from vmware_aiops.ops import inventory, ova_deploy, vm_lifecycle
+
+    first, second = (MagicMock(spec=vim.ComputeResource) for _ in range(2))
+    first.name = second.name = "duplicate"
+    dc = MagicMock(spec=vim.Datacenter)
+    dc.name = "dc"
+    dc.hostFolder.childEntity = [first, second]
+    si = MagicMock()
+    monkeypatch.setattr(vm_lifecycle, "resolve_datacenter", lambda *args: dc)
+    monkeypatch.setattr(ova_deploy, "resolve_datacenter", lambda *args: dc)
+    monkeypatch.setattr(ova_deploy, "find_datastore_by_name", lambda *args: MagicMock())
+    with pytest.raises(inventory.InventoryError, match="ambiguous"):
+        vm_lifecycle.create_vm(si, "vm", cluster="duplicate")
+    with pytest.raises(inventory.InventoryError, match="ambiguous"):
+        ova_deploy.deploy_ova(si, "/tmp/x.ova", "vm", "ds", cluster="duplicate")
+    dc.vmFolder.CreateVM_Task.assert_not_called()
+    first.resourcePool.ImportVApp.assert_not_called()
+    second.resourcePool.ImportVApp.assert_not_called()
+
+
 def test_create_vm_uses_resolve_datacenter_helper() -> None:
     """create_vm must route DC/compute resolution through the shared helper
     rather than indexing childEntity[0]."""
@@ -269,7 +310,8 @@ def test_deploy_ova_maps_device_urls_by_importkey_out_of_order() -> None:
     )
 
 
-def test_deploy_ova_refuses_a_disk_device_with_no_ova_source() -> None:
+@pytest.mark.parametrize("failure", ["missing", "info", "mapping", "abort"])
+def test_deploy_ova_refuses_a_disk_device_with_no_ova_source(failure: str) -> None:
     """A disk device the OVA has no file for must abort, not be skipped.
 
     Skipping completed the lease with a disk vCenter never received, so a
@@ -282,12 +324,21 @@ def test_deploy_ova_refuses_a_disk_device_with_no_ova_source() -> None:
         error=None, warning=None, fileItem=[], importSpec=MagicMock(),
     )
     orphan = SimpleNamespace(
-        url="https://esxi/nfc/orphan", importKey="missing-key",
+        url="https://secret.invalid/nfc/token-canary", importKey="missing-key",
         targetId="another-disk.vmdk", disk=True,
     )
     lease = MagicMock()
     lease.state = vim.HttpNfcLease.State.ready
     lease.info.deviceUrl = [orphan]
+    if failure == "info":
+        def fail_info(self):
+            raise RuntimeError("token-canary")
+
+        type(lease).info = property(fail_info)
+    if failure == "abort":
+        lease.Abort.side_effect = RuntimeError("abort-canary")
+    if failure == "mapping":
+        import_spec_result.fileItem = [object()]
 
     resource_pool = MagicMock()
     resource_pool.ImportVApp.return_value = lease
@@ -305,19 +356,32 @@ def test_deploy_ova_refuses_a_disk_device_with_no_ova_source() -> None:
     cr.resourcePool = resource_pool
 
     upload = MagicMock()
+    power = MagicMock()
+    snapshot = MagicMock()
     with patch.object(ova_deploy, "find_datastore_by_name", return_value=MagicMock()), \
          patch.object(ova_deploy, "resolve_datacenter", return_value=dc), \
          patch.object(ova_deploy, "find_compute_resource", return_value=cr), \
          patch.object(ova_deploy, "_read_ovf_from_ova", return_value=("<ovf/>", disks)), \
          patch.object(ova_deploy, "get_verify_ssl", return_value=False), \
-         patch.object(ova_deploy, "_upload_disk", upload):
+         patch.object(ova_deploy, "_upload_disk", upload), \
+         patch.object(ova_deploy, "power_on_vm", power), \
+         patch.object(ova_deploy, "create_snapshot", snapshot):
         with pytest.raises(ova_deploy.DeployError) as exc:
-            ova_deploy.deploy_ova(si, "/tmp/x.ova", "vm1", "ds1")
+            ova_deploy.deploy_ova(
+                si, "/tmp/x.ova", "vm1", "ds1", power_on=True, snapshot_name="base"
+            )
 
     msg = str(exc.value)
-    assert "no file in the OVA matches" in msg
-    assert "missing-key" in msg
-    assert "ovftool" in msg
+    if failure in {"missing", "abort"}:
+        assert "no file in the OVA matches" in msg
+        assert "ovftool" in msg
+    if failure == "abort":
+        assert "state is unconfirmed" in msg
+    assert "token-canary" not in msg
+    assert "secret.invalid" not in msg
+    assert "abort-canary" not in msg
     upload.assert_not_called()
+    power.assert_not_called()
+    snapshot.assert_not_called()
     lease.Abort.assert_called_once()
     lease.Complete.assert_not_called()

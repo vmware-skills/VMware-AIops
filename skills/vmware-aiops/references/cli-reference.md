@@ -101,3 +101,9 @@ vmware-aiops daemon status
 # vmware-storage iscsi-enable/status/add-target/remove-target, rescan, vsan health/capacity
 # vmware-vks list-namespaces, create-tkc, scale-tkc, etc.
 ```
+
+For VM creation and OVA deployment, an explicit compute resource name must be
+unique within the selected datacenter; an omitted name uses the first resource.
+Datastore names are resolved across the target and must be unique there. Actual
+OVA deployment depends on the target environment and has not been verified by
+the offline tests.
