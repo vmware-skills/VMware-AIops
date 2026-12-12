@@ -1,0 +1,52 @@
+name: Publish vmware-aiops 2.5.4 to MCP Registry once
+on:
+  push:
+    branches: ['codex/registry-aiops-254-oidc']
+    paths: ['.github/workflows/registry-aiops-254-once.yml']
+permissions: {}
+concurrency:
+  group: aiops-254-registry-once
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.repository == 'vmware-skills/VMware-AIops' && github.actor == 'zw008' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Verify the released manifest and package
+        run: |
+          set -euo pipefail
+          commit=f4d88396590a378d4f7a23ca89d21f161ea1420e
+          curl -fsSL --max-time 45 "https://raw.githubusercontent.com/vmware-skills/VMware-AIops/$commit/server.json" -o server.json
+          test "$(git hash-object server.json)" = 3cf63550d770bd1e7106b6f509a38a8e378324aa
+          jq -e '.name=="io.github.vmware-skills/vmware-aiops" and .version=="2.5.4" and any(.packages[]; .registryType=="pypi" and .identifier=="vmware-aiops" and .version=="2.5.4")' server.json >/dev/null
+          curl -fsS --max-time 45 https://pypi.org/pypi/vmware-aiops/2.5.4/json | jq -e '.info.version=="2.5.4" and any(.urls[]; .packagetype=="bdist_wheel" and (.yanked|not))' >/dev/null
+      - name: Install cosign
+        uses: sigstore/cosign-installer@6f9f17788090df1f26f669e9d70d6ae9567deba6
+      - name: Verify the official publisher
+        run: |
+          set -euo pipefail
+          archive=mcp-publisher_linux_amd64.tar.gz
+          base=https://github.com/modelcontextprotocol/registry/releases/download/v1.8.1
+          curl -fsSL --max-time 60 "$base/$archive" -o "$archive"
+          curl -fsSL --max-time 60 "$base/$archive.sigstore.json" -o "$archive.sigstore.json"
+          printf '%s  %s\n' a06c9096dcb9727c13555b6be26c7effa707b01f06a4c561ba7a3635443cf2cc "$archive" | sha256sum -c -
+          cosign verify-blob --bundle "$archive.sigstore.json" \
+            --certificate-identity 'https://github.com/modelcontextprotocol/registry/.github/workflows/release.yml@refs/tags/v1.8.1' \
+            --certificate-oidc-issuer 'https://token.actions.githubusercontent.com' "$archive"
+          tar xzf "$archive" mcp-publisher
+      - name: Publish the exact package version
+        run: |
+          set -euo pipefail
+          endpoint='https://registry.modelcontextprotocol.io/v0.1/servers/io.github.vmware-skills%2Fvmware-aiops/versions/2.5.4'
+          status=$(curl -sS --max-time 30 -o "$RUNNER_TEMP/nsx-registry.json" -w '%{http_code}' "$endpoint")
+          if test "$status" = 200; then
+            jq -e '.server.name=="io.github.vmware-skills/vmware-aiops" and .server.version=="2.5.4"' "$RUNNER_TEMP/nsx-registry.json" >/dev/null
+            exit 0
+          fi
+          test "$status" = 404
+          ./mcp-publisher login github-oidc
+          ./mcp-publisher publish server.json
