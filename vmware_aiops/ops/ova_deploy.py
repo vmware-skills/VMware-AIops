@@ -166,15 +166,22 @@ def _upload_disk(
     into RAM) and periodically reports HttpNfcLeaseProgress based on bytes
     uploaded so vCenter keeps the lease alive during large/slow uploads.
     """
-    # Validate upload URL scheme — only HTTPS allowed (B310)
+    # Validate upload URL scheme — only HTTPS allowed (B310). The URL embeds a
+    # temporary NFC ticket, so never echo it back: callers and audit logs must
+    # not receive the credential that grants datastore write access.
     if not upload_url.lower().startswith("https://"):
-        raise ValueError(f"Refusing non-HTTPS upload URL: {upload_url}")
+        raise DeployError(
+            "Refusing to deploy: the vSphere import lease returned a non-HTTPS "
+            "upload URL. The URL carries a temporary access ticket, so it is not "
+            "shown here. Check that vCenter/ESXi HTTPS (NFC import) is configured "
+            "correctly on the target, then retry the deploy."
+        )
 
     check_host_path(ova_path)  # opened again here; check again (HLD §18 step 0)
     with tarfile.open(ova_path, "r", encoding="utf-8") as tar:
         member = tar.getmember(disk_name)
         if not _safe_tar_member(member):
-            raise ValueError(
+            raise DeployError(
                 f"Unsafe tar member path: {disk_name}. This OVA is malformed or "
                 f"hostile (the entry escapes the archive root) and will not be "
                 f"deployed. Do not retry with this file; obtain a re-exported OVA."
@@ -182,7 +189,7 @@ def _upload_disk(
 
         f = tar.extractfile(member)
         if f is None:
-            raise ValueError(
+            raise DeployError(
                 f"Cannot extract {disk_name} from OVA — the archive is truncated or "
                 f"corrupt. Do not retry with this file; re-download or re-export the "
                 f"OVA and start the deploy again."
