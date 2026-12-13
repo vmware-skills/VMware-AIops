@@ -123,6 +123,9 @@ def run_vm_guest_command_with_output(
     and a writable temp directory in the guest.
 
     Returns exit_code, stdout, stderr, timed_out, os_family, and blast_radius.
+    The command's own stderr is merged into stdout. If the output file cannot
+    be retrieved from the guest, stderr says why and stdout stays empty — an
+    empty stdout with exit_code 0 is not proof the command printed nothing.
 
     Without confirm=True this only previews: blast_radius names the VM (name,
     instance UUID), the guest account, the exact command and the shell it runs

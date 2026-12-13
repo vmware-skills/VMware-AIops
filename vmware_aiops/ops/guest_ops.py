@@ -237,38 +237,41 @@ def guest_exec_with_output(
     exit_code = result["exit_code"]
     timed_out = result["timed_out"]
 
-    # Download the output file
+    # Download the output file.  ``guest_download`` refuses an existing local
+    # destination (overwrite=False), so the path must not be created ahead of
+    # the transfer: a NamedTemporaryFile here made the guard reject every
+    # capture, and the swallowed exception returned an empty stdout for every
+    # command.  ``TemporaryDirectory`` yields a path that does not exist yet and
+    # removes it afterwards.
     stdout = ""
-    with tempfile.NamedTemporaryFile(mode="wb", suffix=".txt", delete=False) as tf:
-        local_tmp = tf.name
-
-    try:
-        guest_download(si, vm_name, tmp_out, local_tmp, username, password)
-        with open(local_tmp, "r", encoding="utf-8", errors="replace") as f:
-            stdout = f.read()
-    except Exception as e:
-        logger.warning("Could not retrieve output file from guest: %s", e)
-    finally:
-        import os as _os
+    stderr = ""
+    with tempfile.TemporaryDirectory(prefix="vmops-guest-out-") as local_dir:
+        local_tmp = str(Path(local_dir) / "guest_output.txt")
         try:
-            _os.unlink(local_tmp)
-        except OSError:
-            pass
-        # Best-effort cleanup of temp file in guest
-        try:
-            if family == _FAMILY_WINDOWS:
-                guest_exec(si, vm_name, "C:\\Windows\\System32\\cmd.exe",
-                           username, password, arguments=f"/c del {tmp_out}")
-            else:
-                guest_exec(si, vm_name, "/bin/sh", username, password,
-                           arguments=f"-c 'rm -f {tmp_out}'")
-        except Exception:
-            pass
+            guest_download(si, vm_name, tmp_out, local_tmp, username, password)
+            with open(local_tmp, "r", encoding="utf-8", errors="replace") as f:
+                stdout = f.read()
+        except Exception as e:
+            # Not silent: an empty stdout with exit_code 0 reads as "the command
+            # printed nothing", which is indistinguishable from a failed capture.
+            stderr = sanitize(f"Could not retrieve output file from guest: {e}", 300)
+            logger.warning("Could not retrieve output file from guest: %s", e)
+        finally:
+            # Best-effort cleanup of temp file in guest
+            try:
+                if family == _FAMILY_WINDOWS:
+                    guest_exec(si, vm_name, "C:\\Windows\\System32\\cmd.exe",
+                               username, password, arguments=f"/c del {tmp_out}")
+                else:
+                    guest_exec(si, vm_name, "/bin/sh", username, password,
+                               arguments=f"-c 'rm -f {tmp_out}'")
+            except Exception:
+                pass
 
     return {
         "exit_code": exit_code,
         "stdout": sanitize(stdout.strip(), max_len=5000),
-        "stderr": "",
+        "stderr": stderr,
         "timed_out": timed_out,
         "command": command,
         "os_family": family or "unknown",
