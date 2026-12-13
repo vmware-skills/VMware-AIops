@@ -2,6 +2,18 @@
 
 # VMware-AIops
 
+<!-- weekly-highlights:2026-12-07:start -->
+## This week — 7–13 December 2026
+
+Based on main and published releases at the time of this update.
+
+- Released 2.5.4 and 2.5.5: abort OVA imports with unmapped disks, retain authored refusal/recovery guidance, and report an unconfirmed lease state when abort fails.
+- Added explicit datacenter/cluster selection to VM creation and OVA deployment; ambiguous cluster names are refused. NFC upload URLs and temporary tickets are withheld from errors.
+- Added repeated-stop-signal regression coverage. These changes were validated locally; no new live OVA deployment is claimed.
+
+See [release notes](RELEASE_NOTES.md) for details.
+<!-- weekly-highlights:2026-12-07:end -->
+
 <a id="readme-overview"></a>
 
 Turn VM lifecycle requests into explicit, auditable operations for vCenter and ESXi.

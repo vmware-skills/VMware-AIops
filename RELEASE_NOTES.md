@@ -2063,6 +2063,21 @@ This release tracks vmware-pilot v1.5.17 (new `investigate_alert` template + `re
 
 # Release Notes / 版本发布历史
 
+<!-- weekly-highlights:2026-12-07:start -->
+## This week — 7–13 December 2026
+
+Based on main and published releases at the time of this update.
+
+- Released 2.5.4 and 2.5.5: abort OVA imports with unmapped disks, retain authored refusal/recovery guidance, and report an unconfirmed lease state when abort fails.
+- Added explicit datacenter/cluster selection to VM creation and OVA deployment; ambiguous cluster names are refused. NFC upload URLs and temporary tickets are withheld from errors.
+- Added repeated-stop-signal regression coverage. These changes were validated locally; no new live OVA deployment is claimed.
+
+### 中文
+
+- 发布 2.5.4 与 2.5.5：遇到无法映射的 OVA 磁盘时中止导入，保留拒绝与恢复建议；lease 中止失败时明确状态未确认。
+- VM 创建与 OVA 部署支持显式选择数据中心和集群，拒绝含糊的重名集群；错误信息不再回显 NFC 上传 URL 和临时票据。
+- 补充连续停止信号的回归测试。本批通过本地验证，不宣称新增真机 OVA 部署验收。
+<!-- weekly-highlights:2026-12-07:end -->
 
 ## v1.4.6 — 2026-04-06
 
