@@ -1,3 +1,9 @@
+## v2.5.6 (2026-12-13)
+
+Fix guest-command output capture: download into a fresh path instead of a pre-existing temporary file. Capture failures return fixed recovery guidance without transfer URLs/tickets in results or logs. The guest command may already have run; do not automatically retry it. Command stderr remains merged into stdout. Synthetic output/secret controls passed; no new live guest execution acceptance is claimed.
+
+中文：修复来宾命令输出捕获，下载到尚不存在的临时路径。捕获失败返回固定恢复提示，结果与日志不含传输 URL/票据；命令可能已运行，不要自动重试。命令本身的 stderr 仍合并到 stdout。合成输出与敏感信息控制通过，未新增真机命令执行验收。
+
 ## v2.5.5 (2026-12-13)
 
 Preserve authored OVA refusal guidance while hiding temporary upload tickets; strengthen repeated-stop-signal regression coverage.
