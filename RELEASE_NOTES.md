@@ -1,3 +1,9 @@
+## v2.5.5 (2026-12-13)
+
+Preserve authored OVA refusal guidance while hiding temporary upload tickets; strengthen repeated-stop-signal regression coverage.
+
+Validation details and remaining device/SDK limits are retained in the following entries. Local synthetic checks do not establish new live backend compatibility.
+
 ## v2.5.4 (2026-12-12) — Safe OVA imports and explicit placement
 
 Abort unmapped OVA disk imports, preserve cleanup uncertainty without leaking transport errors, and expose datacenter/cluster placement.
@@ -104,7 +110,7 @@ Needs vmware-monitor 2.4.2 (now the floor). Found on a vCenter 8.0.3 lab with tw
   account cannot read is counted `hosts_unreadable` with a warning issue `host_unreadable`, not ranked as a
   critical `host_down`.
 
-## Unreleased — follow-ups to the 2.4.1 review
+### Included change — follow-ups to the 2.4.1 review
 
 * **Previews show policy refusals.** `restore_vm_clean_slate`, `provision_vm_guest` and
   `run_vm_guest_command_with_output` were refused by `rules.yaml` only at `confirm=True`; the preview now lists that
@@ -208,7 +214,7 @@ Needs vmware-policy 1.23.0, and the vmware-monitor release with the same fix for
   makes the overall status at least WARN, none read makes it CRITICAL, and the console and HTML say how many were
   not read. A role-less target is listed as unreachable with reason `NoVSphereRoleError`.
 
-## Unreleased — OVA deploy honours `network_name`
+### Included change — OVA deploy honours `network_name`
 
 * **`deploy_vm_from_ova` / `deploy ova --network` now attach the NICs to the network you name.** The import spec
   carried no network mapping, so the argument had no effect and each NIC landed on whatever network the OVF
