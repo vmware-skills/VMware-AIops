@@ -94,4 +94,17 @@ def test_capture_reports_a_download_failure_instead_of_an_empty_stdout(fake_gues
 
     assert result["exit_code"] == 0
     assert result["stdout"] == ""
-    assert "guest file is not readable" in result["stderr"]
+    assert "Could not retrieve output file" in result["stderr"]
+
+
+def test_capture_failure_never_exposes_transfer_details(fake_guest, monkeypatch, caplog):
+    marker = "SYNTHETIC_CAPTURE_TICKET_DO_NOT_RETURN"
+    def fail(*args, **kwargs):
+        raise RuntimeError("https://example.invalid/guestFile?ticket=" + marker)
+    monkeypatch.setattr(guest_ops, "guest_download", fail)
+    result = guest_ops.guest_exec_with_output(
+        MagicMock(name="si"), "Open-test", "echo hi", "wei", "pw",
+    )
+    assert marker not in str(result)
+    assert marker not in caplog.text
+    assert "Could not retrieve output" in result["stderr"]

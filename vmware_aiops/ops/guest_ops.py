@@ -251,11 +251,13 @@ def guest_exec_with_output(
             guest_download(si, vm_name, tmp_out, local_tmp, username, password)
             with open(local_tmp, "r", encoding="utf-8", errors="replace") as f:
                 stdout = f.read()
-        except Exception as e:
+        except Exception:
             # Not silent: an empty stdout with exit_code 0 reads as "the command
             # printed nothing", which is indistinguishable from a failed capture.
-            stderr = sanitize(f"Could not retrieve output file from guest: {e}", 300)
-            logger.warning("Could not retrieve output file from guest: %s", e)
+            stderr = ("Could not retrieve output file from guest. Check VMware Tools, "
+                      "guest file permissions and transfer connectivity. The command may "
+                      "already have run; do not automatically retry it.")
+            logger.warning("Could not retrieve output file from guest; transfer details withheld")
         finally:
             # Best-effort cleanup of temp file in guest
             try:
