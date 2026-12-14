@@ -19,7 +19,7 @@
 
 默认通过本地 Stdio 运行；请在本机配置所需目标和凭据。
 
-AI 驱动的 VMware vCenter/ESXi VM 生命周期管理与部署工具 — 61 个工具。
+AI 驱动的 VMware vCenter/ESXi VM 生命周期管理与部署工具 — 68 个工具。
 
 范围还包括数据存储文件浏览与部署镜像发现、告警确认与重置，以及需显式启动的扫描/TTL daemon（可选配置 webhook）。告警重置可能清除多个匹配告警；guest 命令与文件传输仍受[能力参考](../../../skills/vmware-aiops/references/capabilities.md)所述的账户和文件访问边界约束。
 
@@ -49,7 +49,7 @@ Skills.sh 示例分别固定安装器 `skills@1.7.6`（需 Node.js >=22.20.0）�
 需要 Python `>=3.10` 和 `uv`。
 
 ```bash
-uv tool install vmware-aiops==2.5.6
+uv tool install vmware-aiops==2.6.0
 vmware-aiops --help
 ```
 
@@ -72,7 +72,7 @@ node --version      # Gemini/Codex CLI 需要 Node.js 18+
 所有平台共用同一个 Python 后端：
 
 ```bash
-git clone --branch v2.5.6 https://github.com/vmware-skills/VMware-AIops.git
+git clone --branch v2.6.0 https://github.com/vmware-skills/VMware-AIops.git
 cd VMware-AIops
 python3 -m venv .venv
 source .venv/bin/activate
@@ -123,12 +123,12 @@ chmod 600 ~/.vmware-aiops/.env
 
 ```bash
 # 方式一：由安装器放置 skill（推荐）
-npx skills@1.7.6 add vmware-skills/VMware-AIops#v2.5.6
+npx skills@1.7.6 add vmware-skills/VMware-AIops#v2.6.0
 # 或
-clawhub install @zw008/vmware-aiops --version 2.5.6
+clawhub install @zw008/vmware-aiops --version 2.6.0
 
 # 方式二：手工安装 skill
-git clone --branch v2.5.6 https://github.com/vmware-skills/VMware-AIops.git
+git clone --branch v2.6.0 https://github.com/vmware-skills/VMware-AIops.git
 cd VMware-AIops
 mkdir -p ~/.claude/skills/vmware-aiops
 cp -r skills/vmware-aiops/. ~/.claude/skills/vmware-aiops/
@@ -211,7 +211,7 @@ cp skills/vmware-aiops/SKILL.md ~/.kimi/skills/vmware-aiops/SKILL.md
 
 MCP 服务器通过 [Model Context Protocol](https://modelcontextprotocol.io) 将 VMware 操作暴露为工具，兼容所有 MCP 客户端（Claude Desktop、Cursor 等）。
 
-**v1.5.15+ 推荐方式**：完成 `uv tool install vmware-aiops==2.5.6` 后，**一条命令启动 MCP**：
+**v1.5.15+ 推荐方式**：完成 `uv tool install vmware-aiops==2.6.0` 后，**一条命令启动 MCP**：
 
 ```bash
 # 推荐 — 单命令，无网络依赖
@@ -241,7 +241,7 @@ VMWARE_AIOPS_CONFIG=/path/to/config.yaml vmware-aiops mcp
 
 ```bash
 # 不想安装，临时运行（每次需要联网 resolve 依赖）
-uvx --from vmware-aiops==2.5.6 vmware-aiops mcp
+uvx --from vmware-aiops==2.6.0 vmware-aiops mcp
 
 # 旧 entry point（仍可用，向后兼容）
 vmware-aiops-mcp
@@ -280,7 +280,7 @@ vmware-aiops datastore browse datastore1 --target home-esxi
   "mcpServers": {
     "vmware-aiops": {
       "command": "uvx",
-      "args": ["--from", "vmware-aiops==2.5.6", "vmware-aiops-mcp"],
+      "args": ["--from", "vmware-aiops==2.6.0", "vmware-aiops-mcp"],
       "env": {
         "VMWARE_AIOPS_CONFIG": "~/.vmware-aiops/config.yaml"
       }
@@ -319,23 +319,23 @@ MCP 下对应工具为 `get_cluster_health_summary`、`get_cross_vcenter_attenti
 
 ```bash
 # 通过 Skills.sh 安装
-npx skills@1.7.6 add vmware-skills/VMware-AIops#v2.5.6
+npx skills@1.7.6 add vmware-skills/VMware-AIops#v2.6.0
 
 # 通过 ClawHub 安装
-clawhub install @zw008/vmware-aiops --version 2.5.6
+clawhub install @zw008/vmware-aiops --version 2.6.0
 ```
 
 #### PyPI 安装（无需访问 GitHub）
 
 ```bash
 # 通过 uv 安装（推荐）
-uv tool install vmware-aiops==2.5.6
+uv tool install vmware-aiops==2.6.0
 
 # 或通过 pip 安装
-pip install vmware-aiops==2.5.6
+pip install vmware-aiops==2.6.0
 
 # 国内镜像加速
-pip install vmware-aiops==2.5.6 -i https://pypi.tuna.tsinghua.edu.cn/simple
+pip install vmware-aiops==2.6.0 -i https://pypi.tuna.tsinghua.edu.cn/simple
 ```
 
 #### 离线 / 气隙环境安装（从源码）
@@ -385,7 +385,7 @@ pip install --no-index --find-links dist vmware-aiops
 
 | 场景 | 推荐模式 | 原因 |
 |------|:-------:|------|
-| **本地/小模型**（Ollama、Qwen <32B） | **CLI** | 上下文占用 ~2K tokens vs MCP ~10K；小模型难以处理 61 个工具的 schema |
+| **本地/小模型**（Ollama、Qwen <32B） | **CLI** | 上下文占用 ~2K tokens vs MCP ~10K；小模型难以处理 68 个工具的 schema |
 | **Token 敏感场景** | **CLI** | SKILL.md + Bash = 最小开销 |
 | **云端大模型**（Claude、GPT-4o） | 均可 | MCP 提供结构化 JSON 输入输出 |
 | **自动化管道 / Agent 链式调用** | **MCP** | 类型安全参数，结构化输出，无需 Shell 解析 |
@@ -644,7 +644,7 @@ vmware-aiops daemon start|stop|status
 | 预演模式（Dry-Run，**仅 CLI**） | 加 `--dry-run` 只打印将要发出的 API 调用而不执行；除 `deploy iso`、`deploy mark-template`、`vm cancel-ttl`、`vm guest-download` 外，每个 CLI 写操作都支持 |
 | Plan → Confirm → Execute → Log | CLI 工作流：展示当前状态、确认变更、执行、审计日志 |
 | 双重确认（**仅 CLI**） | 破坏性与部署类 CLI 命令（`vm` power-off, delete, reconfigure, snapshot-revert/delete, clone, migrate, set-ttl, clean-slate, guest-exec, guest-upload; `deploy` ova, template, linked-clone, batch, batch-clone, mark-template; `cluster` delete, add-host, remove-host, configure, drs-rule-set/create/delete; `alarm reset`）需连续两次确认，无绕过参数 |
-| MCP 上只有破坏性工具需要确认 | agent 通过 MCP 看到的 43 个写工具里，23 个（所有标注为破坏性的工具，加上 `migrate_vm` 和网络/DRS 编写类工具）先预览、需 `confirm=True` 才执行；其余 20 个（创建、克隆、部署、开机、改配置、创建快照、加主机、模板与 ISO 操作、guest 下载、创建计划、确认告警）**第一次调用就直接执行**。没有审批分级、没有只读开关。决定一次写入能否落地的是 vCenter 账号的权限，记录它的是审计日志。见[真正保护你的是什么](#真正保护你的是什么) |
+| MCP 上只有破坏性工具需要确认 | agent 通过 MCP 看到的 47 个写工具里，26 个（所有标注为破坏性的工具，加上 `migrate_vm` 和网络/DRS 编写类工具）先预览、需 `confirm=True` 才执行；其余 21 个（创建、克隆、部署、开机、改配置、创建快照、加主机、模板与 ISO 操作、guest 下载、创建计划、确认告警）**第一次调用就直接执行**。没有审批分级、没有只读开关。决定一次写入能否落地的是 vCenter 账号的权限，记录它的是审计日志。见[真正保护你的是什么](#真正保护你的是什么) |
 | 拒绝记录 | 用户在 CLI 拒绝的操作也会记录到审计日志，便于安全审计 |
 | 审计日志 | 所有操作记录到 `~/.vmware-aiops/audit.log`（JSONL），包含操作前后状态 |
 | 输入校验 | VM 名称长度/格式、CPU（1-128）、内存（128-1048576 MB）、磁盘（1-65536 GB）参数校验 |
@@ -680,13 +680,13 @@ vmware-aiops daemon start|stop|status
 `vm cancel-ttl`、`vm guest-download` 外，每个写操作都可用 `--dry-run` 预览。
 这防的是人手误敲的命令，**防不住 agent**——一个 `yes |` 就能同时满足两次确认。
 
-**MCP 上**，所有标注为破坏性的工具，加上 `migrate_vm` 和网络/DRS 编写类工具——43 个写工具中的 23 个，包括 `reset_vcenter_alarm`、`power_off_vm`、`migrate_vm`、
+**MCP 上**，所有标注为破坏性的工具，加上 `migrate_vm` 和网络/DRS 编写类工具——47 个写工具中的 26 个，包括 `reset_vcenter_alarm`、`power_off_vm`、`migrate_vm`、
 `delete_cluster`，以及快照、guest、TTL、Clean Slate 和计划类工具——都接受同一个参数
 `confirm`，默认是不写入的预览：不带参数调用只返回影响范围（blast radius），什么都不改。
 `confirm=True` 会重新测量；如果预览发现阻断项（VM 里 VMware Tools 没在运行、目标主机处于
 维护模式、集群里还有主机、快照不存在或重名）或有读不到的字段，调用会被拒绝，返回教学性
 错误并在审计中记为失败。`delete_vm` 还要求把预览里的 `acknowledge_with` 原样传回，
-VM 在预览之后变了、处于开机或挂起状态都会被拒绝。其余 20 个写工具——创建、克隆、部署、
+VM 在预览之后变了、处于开机或挂起状态都会被拒绝。其余 21 个写工具——创建、克隆、部署、
 开机、改配置、创建快照、加主机、模板与 ISO 操作、guest 下载、创建计划、确认告警——第一次调用就执行。确认不是授权，所以 `VMWARE_READ_ONLY` 开关依然不恢复
 （它只在 MCP 路径上生效，有 shell 的 agent 走 CLI 就绕过去了）。预览换来的东西更窄：
 agent 不会销毁一个它没看过的东西。
@@ -822,7 +822,7 @@ VMware Skills 家族包含 14 个 MCP Server 和共享 Policy 库。按职责选
 
 | Skill | 范围 | 工具数 | 安装 |
 |-------|------|:-----:|------|
-| **[vmware-aiops](https://github.com/vmware-skills/VMware-AIops)** | VM 生命周期、部署、Guest Ops、集群、数据存储浏览、健康速览 | 49 | `uv tool install vmware-aiops==2.5.6` |
+| **[vmware-aiops](https://github.com/vmware-skills/VMware-AIops)** | VM 生命周期、部署、Guest Ops、集群、数据存储浏览、健康速览 | 49 | `uv tool install vmware-aiops==2.6.0` |
 | **[vmware-monitor](https://github.com/vmware-skills/VMware-Monitor)** | 只读监控、告警、事件、对象调查 bundle | 27 | `uv tool install vmware-monitor` |
 | **[vmware-storage](https://github.com/vmware-skills/VMware-Storage)** | 数据存储、iSCSI、vSAN | 11 | `uv tool install vmware-storage` |
 | **[vmware-vks](https://github.com/vmware-skills/VMware-VKS)** | Tanzu 命名空间、TKC 集群生命周期 | 20 | `uv tool install vmware-vks` |

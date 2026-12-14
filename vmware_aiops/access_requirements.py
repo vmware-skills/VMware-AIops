@@ -63,6 +63,17 @@ _GUEST_MODIFY = "VirtualMachine.GuestOperations.Modify"
 _EDIT_CLUSTER = "Host.Inventory.EditCluster"
 _HOST_NETWORK = "Host.Config.Network"
 
+# vSphere Automation (REST) lifecycle privileges. None of these appear in
+# pyVmomi's SOAP metadata because they are checked by the REST endpoints, so the
+# family gate's REVIEWED_EXTRA names each with its reason.
+_LCM_SPEC_READ = "VcIntegrity.lifecycleSoftwareSpecification.Read"
+_LCM_REMEDIATION_READ = "VcIntegrity.lifecycleSoftwareRemediation.Read"
+_LCM_SETTINGS_READ = "VcIntegrity.lifecycleSettings.Read"
+_LCM_SPEC_WRITE = "VcIntegrity.lifecycleSoftwareSpecification.Write"
+_LCM_SETTINGS_WRITE = "VcIntegrity.lifecycleSettings.Write"
+_LCM_REMEDIATION_WRITE = "VcIntegrity.lifecycleSoftwareRemediation.Write"
+_LCM_HCL_READ = "VcIntegrity.lifecycleHardwareCompatibility.Read"
+
 
 def _all(*groups: list[str]) -> list[str]:
     seen: list[str] = []
@@ -184,6 +195,36 @@ REQUIREMENTS: dict[str, list[str] | None] = {
     "create_drs_rule": [*_READ, _EDIT_CLUSTER],
     "delete_drs_rule": [*_READ, _EDIT_CLUSTER],
     "set_drs_rule_enabled": [*_READ, _EDIT_CLUSTER],
+    # --- lifecycle (vLCM, ESXi image upgrade) ------------------------------
+    # Depot content is lifecycle *settings*, not a cluster specification.
+    "list_lcm_base_images": [*_READ, _LCM_SETTINGS_READ],
+    # Reads the cluster's image mode and desired software spec (SOAP for hosts).
+    "get_esxi_upgrade_readiness": [*_READ, _LCM_SPEC_READ, _LCM_SETTINGS_READ],
+    # Reads compliance and the last remediation report, alongside the spec.
+    "get_esxi_upgrade_status": [*_READ, _LCM_SPEC_READ, _LCM_REMEDIATION_READ],
+    # Creates/edits/validates/scans a draft; the scan reads the hardware
+    # compatibility report. None of these steps changes desired state.
+    "create_esxi_upgrade_draft": [
+        *_READ, _LCM_SPEC_READ, _LCM_SPEC_WRITE, _LCM_SETTINGS_READ, _LCM_HCL_READ,
+    ],
+    # Commit writes the specification; apply starts remediation (host reboot).
+    # It re-measures first, which reads the enablement settings and the depot.
+    "apply_esxi_upgrade": [
+        *_READ, _LCM_SPEC_READ, _LCM_SPEC_WRITE, _LCM_SETTINGS_READ,
+        _LCM_REMEDIATION_READ, _LCM_REMEDIATION_WRITE, _LCM_HCL_READ,
+    ],
+    # Staging downloads the committed image on hosts; same resource as apply.
+    "push_esxi_upgrade_image": [
+        *_READ, _LCM_SPEC_READ, _LCM_SETTINGS_READ, _LCM_REMEDIATION_WRITE,
+    ],
+    # Enabling image mode changes lifecycle settings (the operation reference
+    # names lifecycleSettings.Write). Specification.Write is kept listed until a
+    # live vCenter confirms it is not also required: over-listing one privilege
+    # is a smaller error than telling an operator to grant a set that still 403s.
+    "enable_lcm_image_mode": [
+        *_READ, _LCM_SPEC_READ, _LCM_SPEC_WRITE, _LCM_SETTINGS_READ,
+        _LCM_SETTINGS_WRITE,
+    ],
     # MoveInto_Task: EditCluster on the cluster, MoveHost on the host parameter.
     "add_cluster_host": [*_READ, _EDIT_CLUSTER, "Host.Inventory.MoveHost"],
     # Folder.MoveIntoFolder_Task has no privId; vSphere documents RemoveHostFromCluster

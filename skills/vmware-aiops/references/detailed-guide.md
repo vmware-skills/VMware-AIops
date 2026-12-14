@@ -19,7 +19,7 @@ Community-maintained open-source project; not an official VMware or Broadcom pro
 
 Runs locally over stdio by default; configure required targets and credentials on your own machine.
 
-AI-powered VMware vCenter/ESXi VM lifecycle and deployment tool — 61 tools.
+AI-powered VMware vCenter/ESXi VM lifecycle and deployment tool — 68 tools.
 
 Scope also includes datastore file browsing and deployment image discovery, alarm acknowledgment and reset, and an explicitly started scanning/TTL daemon with optional configured webhooks. Alarm reset can clear multiple matching alarms; guest commands and file transfers retain the account and file-access boundaries documented in the [capabilities reference](../../../skills/vmware-aiops/references/capabilities.md).
 
@@ -49,7 +49,7 @@ Full agent instructions: [`skills/vmware-aiops/SKILL.md`](../../../skills/vmware
 Requires Python `>=3.10` and `uv`.
 
 ```bash
-uv tool install vmware-aiops==2.5.6
+uv tool install vmware-aiops==2.6.0
 vmware-aiops --help
 ```
 
@@ -75,7 +75,7 @@ node --version
 All platforms share the same Python backend.
 
 ```bash
-git clone --branch v2.5.6 https://github.com/vmware-skills/VMware-AIops.git
+git clone --branch v2.6.0 https://github.com/vmware-skills/VMware-AIops.git
 cd VMware-AIops
 python3 -m venv .venv
 source .venv/bin/activate
@@ -138,15 +138,15 @@ Choose one (or more) of the following:
 Either installer places the skill in Claude Code's skills directory for you:
 
 ```bash
-npx skills@1.7.6 add vmware-skills/VMware-AIops#v2.5.6
+npx skills@1.7.6 add vmware-skills/VMware-AIops#v2.6.0
 # or
-clawhub install @zw008/vmware-aiops --version 2.5.6
+clawhub install @zw008/vmware-aiops --version 2.6.0
 ```
 
 **Method 2: Manual skill install**
 
 ```bash
-git clone --branch v2.5.6 https://github.com/vmware-skills/VMware-AIops.git
+git clone --branch v2.6.0 https://github.com/vmware-skills/VMware-AIops.git
 cd VMware-AIops
 
 # Copy the skill into Claude Code's personal skills directory
@@ -297,7 +297,7 @@ cp skills/vmware-aiops/SKILL.md ~/.kimi/skills/vmware-aiops/SKILL.md
 
 The MCP server exposes VMware operations as tools via the [Model Context Protocol](https://modelcontextprotocol.io). Works with any MCP-compatible client (Claude Desktop, Cursor, etc.).
 
-**After `uv tool install vmware-aiops==2.5.6`, start the MCP server with one command** (v1.5.15+):
+**After `uv tool install vmware-aiops==2.6.0`, start the MCP server with one command** (v1.5.15+):
 
 ```bash
 # Recommended — single command, no network re-resolve
@@ -327,7 +327,7 @@ VMWARE_AIOPS_CONFIG=/path/to/config.yaml vmware-aiops mcp
 
 ```bash
 # Run without installing (requires PyPI access each launch)
-uvx --from vmware-aiops==2.5.6 vmware-aiops mcp
+uvx --from vmware-aiops==2.6.0 vmware-aiops mcp
 
 # Legacy entry point (still works, kept for backward compatibility)
 vmware-aiops-mcp
@@ -389,7 +389,7 @@ Copy this configuration into your MCP client's local stdio settings. The client 
   "mcpServers": {
     "vmware-aiops": {
       "command": "uvx",
-      "args": ["--from", "vmware-aiops==2.5.6", "vmware-aiops-mcp"],
+      "args": ["--from", "vmware-aiops==2.6.0", "vmware-aiops-mcp"],
       "env": {
         "VMWARE_AIOPS_CONFIG": "~/.vmware-aiops/config.yaml"
       }
@@ -428,23 +428,23 @@ Works with Claude Code, Cursor, Codex, Gemini CLI, Trae, and 30+ AI agents:
 
 ```bash
 # Via Skills.sh
-npx skills@1.7.6 add vmware-skills/VMware-AIops#v2.5.6
+npx skills@1.7.6 add vmware-skills/VMware-AIops#v2.6.0
 
 # Via ClawHub
-clawhub install @zw008/vmware-aiops --version 2.5.6
+clawhub install @zw008/vmware-aiops --version 2.6.0
 ```
 
 #### PyPI Install (No GitHub Access Required)
 
 ```bash
 # Install via uv (recommended)
-uv tool install vmware-aiops==2.5.6
+uv tool install vmware-aiops==2.6.0
 
 # Or via pip
-pip install vmware-aiops==2.5.6
+pip install vmware-aiops==2.6.0
 
 # China mainland mirror (faster)
-pip install vmware-aiops==2.5.6 -i https://pypi.tuna.tsinghua.edu.cn/simple
+pip install vmware-aiops==2.6.0 -i https://pypi.tuna.tsinghua.edu.cn/simple
 ```
 
 #### Offline / Air-Gapped Install (from source)
@@ -785,7 +785,7 @@ Built on **pyVmomi** (vSphere Web Services API / SOAP).
 | **Dry-Run Mode** (**CLI only**) | `--dry-run` prints the exact API call without executing, on every CLI write except `deploy iso`, `deploy mark-template`, `vm cancel-ttl` and `vm guest-download` |
 | **Plan → Confirm → Execute → Log** | CLI workflow: show current state, confirm changes, execute, audit log |
 | **Double Confirmation** (**CLI only**) | Destructive and deploy CLI commands (`vm` power-off, delete, reconfigure, snapshot-revert/delete, clone, migrate, set-ttl, clean-slate, guest-exec, guest-upload; `deploy` ova, template, linked-clone, batch, batch-clone, mark-template; `cluster` delete, add-host, remove-host, configure, drs-rule-set/create/delete; `alarm reset`) require 2 sequential prompts and take no bypass flag |
-| **Only destructive MCP tools confirm** | 23 of the 43 write tools an agent sees over MCP — every tool annotated destructive, plus `migrate_vm` and the network/DRS authoring tools — preview first and need `confirm=True`; the other 20 (creates, clones, deploys, power-on, reconfigure, snapshot create, host add, template and ISO operations, guest download, plan creation, alarm acknowledge) act on the first call. There is no approval tier and no read-only switch. What decides whether a write lands is the privilege of the vCenter account, and what records it is the audit trail. See [What protects you](#what-protects-you) |
+| **Only destructive MCP tools confirm** | 26 of the 47 write tools an agent sees over MCP — every tool annotated destructive, plus `migrate_vm` and the network/DRS authoring tools — preview first and need `confirm=True`; the other 21 (creates, clones, deploys, power-on, reconfigure, snapshot create, host add, template and ISO operations, guest download, plan creation, alarm acknowledge) act on the first call. There is no approval tier and no read-only switch. What decides whether a write lands is the privilege of the vCenter account, and what records it is the audit trail. See [What protects you](#what-protects-you) |
 | **Rejection Logging** | Declined CLI confirmations are recorded in the audit trail |
 | **Audit Trail** | All operations logged to `~/.vmware-aiops/audit.log` (JSONL) with before/after state |
 | **Input Validation** | VM name, CPU (1-128), memory (128-1048576 MB), disk (1-65536 GB) validated |
@@ -825,7 +825,7 @@ human. It does not defend against an agent, which satisfies both prompts with
 `yes |`.
 
 **Over MCP**, every tool annotated destructive, plus `migrate_vm` and the network/DRS
-authoring tools — 23 of the 43 write tools, including
+authoring tools — 26 of the 47 write tools, including
 `power_off_vm`, `migrate_vm`, `delete_cluster`, the snapshot, guest, TTL, Clean
 Slate and plan tools, and `reset_vcenter_alarm` — takes one argument, `confirm`, whose default is a
 no-write preview: a bare call returns its blast radius and changes nothing.
@@ -834,7 +834,7 @@ failure, if the preview found a blocker (a VM without running VMware Tools, a
 target host in maintenance mode, a cluster that still has hosts, a missing or
 duplicated snapshot) or could not read something. `delete_vm` also takes the
 preview's `acknowledge_with` echoed back, and is refused if the VM changed
-since, is powered on or suspended. The other 20 write tools — creates, clones,
+since, is powered on or suspended. The other 21 write tools — creates, clones,
 deploys, power-on, reconfigure, snapshot create, host add, template and ISO operations,
 guest download, plan creation, alarm acknowledge — act on the first call. A confirmation is not authorization, which is
 why the `VMWARE_READ_ONLY` switch stays removed (it was enforced on the MCP path
@@ -981,7 +981,7 @@ The VMware Skills family contains 14 MCP servers and the shared Policy library. 
 
 | Skill | Scope | Tools | Install |
 |-------|-------|:-----:|---------|
-| **[vmware-aiops](https://github.com/vmware-skills/VMware-AIops)** | VM lifecycle, deployment, guest ops, cluster, datastore browse, triage | 49 | `uv tool install vmware-aiops==2.5.6` |
+| **[vmware-aiops](https://github.com/vmware-skills/VMware-AIops)** | VM lifecycle, deployment, guest ops, cluster, datastore browse, triage | 49 | `uv tool install vmware-aiops==2.6.0` |
 | **[vmware-monitor](https://github.com/vmware-skills/VMware-Monitor)** | Read-only monitoring, alarms, events, investigation bundles | 27 | `uv tool install vmware-monitor` |
 | **[vmware-storage](https://github.com/vmware-skills/VMware-Storage)** | Datastores, iSCSI, vSAN | 11 | `uv tool install vmware-storage` |
 | **[vmware-vks](https://github.com/vmware-skills/VMware-VKS)** | Tanzu Namespaces, TKC cluster lifecycle | 20 | `uv tool install vmware-vks` |
@@ -1099,10 +1099,10 @@ Already installed? Re-run the install command for your channel to get the latest
 
 | Install Channel | Update Command |
 |----------------|----------------|
-| ClawHub | `clawhub install @zw008/vmware-aiops --version 2.5.6` |
-| Skills.sh | `npx skills@1.7.6 add vmware-skills/VMware-AIops#v2.5.6` |
+| ClawHub | `clawhub install @zw008/vmware-aiops --version 2.6.0` |
+| Skills.sh | `npx skills@1.7.6 add vmware-skills/VMware-AIops#v2.6.0` |
 | Git clone | `cd VMware-AIops && git pull origin main && uv pip install --no-sources -e .` (without `--no-sources`, uv looks for a sibling `../VMware-Monitor` checkout) |
-| uv | `uv tool install vmware-aiops==2.5.6 --force` |
+| uv | `uv tool install vmware-aiops==2.6.0 --force` |
 
 Check your current version: `vmware-aiops --version`
 

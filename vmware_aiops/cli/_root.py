@@ -14,6 +14,7 @@ from vmware_aiops.cli.deploy import datastore_app, deploy_app
 from vmware_aiops.cli.doctor import doctor_cmd
 from vmware_aiops.cli.hub import hub_app
 from vmware_aiops.cli.investigate import attention_cmd, investigate_app
+from vmware_aiops.cli.lcm import lcm_app
 from vmware_aiops.cli.mcp_config import mcp_config_app
 from vmware_aiops.cli.plan import plan_app
 from vmware_aiops.cli.scan import daemon_app, scan_app
@@ -37,6 +38,7 @@ app.add_typer(daemon_app, name="daemon")
 app.add_typer(plan_app, name="plan")
 app.add_typer(mcp_config_app, name="mcp-config")
 app.add_typer(alarm_app, name="alarm")
+app.add_typer(lcm_app, name="lcm")
 app.add_typer(hub_app, name="hub")
 
 # Register top-level commands

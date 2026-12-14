@@ -1,5 +1,8 @@
 <!-- mcp-name: io.github.vmware-skills/vmware-aiops -->
 
+> **2.6.0 新增 vLCM（待真机验收）：** 七个 MCP 工具与 `vmware-aiops lcm` 命令，覆盖镜像、就绪/状态、草稿、预下载、模式转换及升级。已验证实验室只读查询与模拟回归；尚未真机验收升级、重启和转换。请先核预览、阻塞与未知项，任务提交不代表升级成功。验收边界见 RELEASE_NOTES.md。
+
+
 # VMware-AIops
 
 <!-- weekly-highlights:2026-12-07:start -->
@@ -41,13 +44,13 @@ GIF 使用合成数据；视频包含脱敏的历史截图。[下载家族 AI �
 安装已发布 CLI，并查看可用命令：
 
 ```sh
-uv tool install vmware-aiops==2.5.6
+uv tool install vmware-aiops==2.6.0
 vmware-aiops --help
 ```
 
 需要 uv 与 Python >=3.10。远程查询前，在本地配置目标与凭据。[配置指南](https://github.com/vmware-skills/VMware-AIops/blob/main/skills/vmware-aiops/references/setup-guide.md)。
 
-执行 `init` 后可一键安装：[Claude Desktop 扩展（.mcpb）](https://github.com/vmware-skills/VMware-AIops/releases/download/v2.5.6/vmware-aiops-2.5.6.mcpb)，默认只提供只读工具，可在设置中改为全部 · [在 VS Code 中安装](https://insiders.vscode.dev/redirect/mcp/install?name=vmware-aiops&config=%7B%22type%22%3A%22stdio%22%2C%22command%22%3A%22uvx%22%2C%22args%22%3A%5B%22--from%22%2C%22vmware-aiops%3D%3D2.5.6%22%2C%22vmware-aiops-mcp%22%5D%7D)。两者运行固定的 2.5.6 版本，读取 `init` 写入的配置。
+执行 `init` 后可一键安装：[Claude Desktop 扩展（.mcpb）](https://github.com/vmware-skills/VMware-AIops/releases/download/v2.6.0/vmware-aiops-2.6.0.mcpb)，默认只提供只读工具，可在设置中改为全部 · [在 VS Code 中安装](https://insiders.vscode.dev/redirect/mcp/install?name=vmware-aiops&config=%7B%22type%22%3A%22stdio%22%2C%22command%22%3A%22uvx%22%2C%22args%22%3A%5B%22--from%22%2C%22vmware-aiops%3D%3D2.6.0%22%2C%22vmware-aiops-mcp%22%5D%7D)。两者运行固定的 2.6.0 版本，读取 `init` 写入的配置。
 
 Agent 宿主安装见本模块的[配置指南](https://github.com/vmware-skills/VMware-AIops/blob/main/skills/vmware-aiops/references/setup-guide.md)，以及 [Cursor、Codex、Gemini CLI、Cline 与本地模型示例](https://github.com/vmware-skills/marketplace/blob/main/docs/agent-hosts-CN.md)。WorkBuddy 用户可在 [SkillHub](https://skillhub.cn) 搜索 `vmware-aiops` 安装技能，并按 [WorkBuddy 说明](https://github.com/vmware-skills/marketplace/blob/main/docs/agent-hosts-CN.md#workbuddy) 注册 MCP。
 

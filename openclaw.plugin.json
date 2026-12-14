@@ -1,7 +1,7 @@
 {
   "id": "vmware-aiops",
   "name": "VMware AIops",
-  "description": "AI-powered VMware vCenter/ESXi VM lifecycle and deployment with 61 MCP tools.",
+  "description": "AI-powered VMware vCenter/ESXi VM lifecycle and deployment with 68 MCP tools.",
   "skills": [
     "./skills"
   ],
@@ -11,7 +11,7 @@
       "command": "uvx",
       "args": [
         "--from",
-        "vmware-aiops==2.5.6",
+        "vmware-aiops==2.6.0",
         "vmware-aiops-mcp"
       ]
     }

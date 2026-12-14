@@ -17,8 +17,8 @@ shutdown method, not the confirmation or Policy requirements.
 
 Destructive and deploy commands ask for two confirmations and most write
 commands take `--dry-run` (not `deploy iso`, `deploy mark-template`,
-`vm cancel-ttl`, `vm guest-download`). These are CLI-only: over MCP the 23 destructive write tools take `confirm` and preview by
-default, the other 20 write tools act immediately, and the enforcement boundary there is the RBAC of the vCenter/ESXi account — see
+`vm cancel-ttl`, `vm guest-download`). These are CLI-only: over MCP the 26 confirm-gated write tools take `confirm` and preview by
+default, the other 21 write tools act immediately, and the enforcement boundary there is the RBAC of the vCenter/ESXi account — see
 `capabilities.md` → "What gates a write".
 
 ```bash
@@ -89,6 +89,15 @@ vmware-aiops alarm reset <entity_name> <alarm_name> [--target <name>]
 # Datastore
 vmware-aiops datastore browse <ds-name> [--path <subdir>]
 vmware-aiops datastore scan-images [--target <name>]
+
+# ESXi image lifecycle (vLCM; reads are REST, writes preview over MCP by default)
+vmware-aiops lcm images [--target <name>]
+vmware-aiops lcm readiness <cluster> [--image <version>]
+vmware-aiops lcm status <cluster> [--target <name>]
+vmware-aiops lcm prepare <cluster> --image <version> [--target <name>]
+vmware-aiops lcm push <cluster> --image <version> [--host <moref>]... [--dry-run] [--target <name>]
+vmware-aiops lcm enable-image-mode <cluster> [--dry-run] [--target <name>]   # converts mode; asks twice
+vmware-aiops lcm apply <cluster> --image <version> --accept-eula [--draft <id>] [--host <moref>]... [--dry-run] [--target <name>]   # asks twice
 
 # Scanning & Daemon
 vmware-aiops scan now [--target <name>]   # alarms + events only; host logs are read by the daemon
