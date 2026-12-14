@@ -1,3 +1,11 @@
+## v2.6.0 (2026-12-14) — vLCM ESXi upgrade tools (appliance acceptance pending)
+
+Add seven vLCM tools for depot images, readiness, status, draft preparation, image staging, image-mode conversion and commit/remediation. Previews, explicit execution intent, host selection checks, EULA acceptance and Policy/RBAC/audit remain enforced. Unreadable checks refuse execution; post-commit errors preserve partial state and prohibit automatic retry. REST errors use fixed guidance without upstream message bodies.
+
+Validation: synthetic regressions and lab read/preview checks on vCenter 8.0.3. Actual migration/remediation/reboot and baseline-to-image conversion have NOT been accepted on real equipment. The lab lacks configured vMotion, shared storage and destination capacity. Remote appliance testing is requested before relying on the new write path. The fallback enablement report's task correlation/freshness and actual scan/validate task response shapes remain acceptance items.
+
+中文：新增七个 vLCM 工具，覆盖镜像、就绪检查、状态、草稿、预下载、镜像模式转换及升级执行；保留预览、执行意图、主机归属校验、EULA、Policy/RBAC/审计。检查不可读即拒绝，提交后失败明确保留部分执行状态且不自动重试。已验证模拟回归及 vCenter 8.0.3 的真实只读/预览；尚未真机验收迁移、升级重启或模式转换。实验环境缺少 vMotion、共享存储和目标容量，等待远程设备验证，尤其检查报告关联性/新鲜度与实际任务返回格式。
+
 ## v2.5.6 (2026-12-13)
 
 Fix guest-command output capture: download into a fresh path instead of a pre-existing temporary file. Capture failures return fixed recovery guidance without transfer URLs/tickets in results or logs. The guest command may already have run; do not automatically retry it. Command stderr remains merged into stdout. Synthetic output/secret controls passed; no new live guest execution acceptance is claimed.

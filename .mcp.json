@@ -5,7 +5,7 @@
       "command": "uvx",
       "args": [
         "--from",
-        "vmware-aiops==2.5.6",
+        "vmware-aiops==2.6.0",
         "vmware-aiops-mcp"
       ]
     }

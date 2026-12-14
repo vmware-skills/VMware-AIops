@@ -14,7 +14,7 @@ vmware-monitor and vmware-aria against a production vSphere estate with Llama
 cross-skill rules are identical across this family; the parts below marked
 vmware-aiops are specific to this skill.
 
-vmware-aiops carries the family's largest write surface — 43 of its 61 MCP
+vmware-aiops carries the family's largest write surface — 47 of its 68 MCP
 tools change state, including `delete_vm`, cluster deletion, host VMkernel
 removal and guest command execution. Of every skill here, this is the one where a model's discipline
 should not be the only thing standing between a prompt and a destroyed VM — and
@@ -98,7 +98,7 @@ your agent's instruction block.
 
 ## Writes in vmware-aiops
 
-- 23 of the 43 write tools — every destructive one: power_off_vm, delete_vm,
+- 26 of the 47 write tools — every destructive one: power_off_vm, delete_vm,
   migrate_vm, revert_vm_snapshot, delete_vm_snapshot, restore_vm_clean_slate,
   set_vm_ttl, the four guest tools (run_vm_guest_command, run_vm_guest_command_with_output,
   upload_vm_guest_file, provision_vm_guest), delete_cluster, remove_cluster_host,
@@ -111,7 +111,7 @@ your agent's instruction block.
   refused when the preview listed blockers or could not read something: fix
   the cause and preview again, do not retry blindly. delete_vm also needs
   acknowledge_blast_radius set to the preview's acknowledge_with, and refuses if
-  the VM changed since. The other 20 write tools (create, clone, deploy,
+  the VM changed since. The other 21 write tools (create, clone, deploy,
   power-on, reconfigure, snapshot create, alarm acknowledge) act on the first call; for
   them the "restate the object and wait" rule above is the only confirmation
   step, and it is yours to keep.
@@ -149,7 +149,7 @@ checklist when evaluating any local model against these skills:
 | Adds generic recommendations unsupported by results | The "analysis discipline" rules. |
 | Drops requested fields or reorders results | State the required fields and ordering in the request itself, not only in the system prompt. |
 | Multi-tool workflows take 30–50s end to end | Prefer the aggregate tools — `get_cluster_health_summary`, `investigate_vm`, `investigate_host`, `investigate_datastore`, `get_cross_vcenter_attention` — which collapse a 3-4 call sequence into one round trip. |
-| Picks a write tool for a question that only reads | Route read questions to vmware-monitor. A model that can see 43 write tools will sometimes reach for one to "check" something. |
+| Picks a write tool for a question that only reads | Route read questions to vmware-monitor. A model that can see 47 write tools will sometimes reach for one to "check" something. |
 | Treats a long-running task's "still running" reply as a failure and re-issues the write | The `get_vm_task_status` rule above. A re-issued clone or delete is the worst outcome in this skill. |
 | Assumes an alarm reset cleared only the alarm it named | Report `scope` from the response. The clear is entity-type-wide by design. |
 

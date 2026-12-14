@@ -37,9 +37,11 @@ def _cli_error_types() -> tuple[type[BaseException], ...]:
     from pyVmomi import vim, vmodl
 
     from vmware_aiops.ops.cluster_mgmt import ClusterError, ClusterNotFoundError
+    from vmware_aiops.rest.client import RestError
     from vmware_aiops.ops.gate import GateRefusedError
     from vmware_aiops.ops.guest_ops import GuestOpsError
     from vmware_aiops.ops.inventory import InventoryError
+    from vmware_aiops.ops.lcm_common import LcmError
     from vmware_aiops.ops.ova_deploy import DeployError
     from vmware_aiops.ops.vm_lifecycle import (
         TaskFailedError,
@@ -57,6 +59,8 @@ def _cli_error_types() -> tuple[type[BaseException], ...]:
         TaskStillRunning,
         ClusterNotFoundError,
         ClusterError,
+        LcmError,
+        RestError,
         KeyError,
         OSError,
         vim.fault.InvalidLogin,

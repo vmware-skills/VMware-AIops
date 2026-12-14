@@ -83,3 +83,18 @@ def test_parse_errors_and_bare_key_errors_keep_the_doctor_hint(exc) -> None:
 def test_an_unknown_target_is_still_a_key_error() -> None:
     """Callers catch KeyError from get_target; the subclass must not break them."""
     assert issubclass(type(_unknown_target()), KeyError)
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize("exc", [
+    __import__("vmware_aiops.rest.client", fromlist=["x"]).RestNotReadyError(
+        "vCenter answered 503 for /api/esx/settings/clusters/domain-c8/software."
+    ),
+    __import__("vmware_aiops.rest.client", fromlist=["x"]).RestAuthError(
+        "vCenter refused the REST request to /api/esx/settings/depots."
+    ),
+])
+def test_rest_failures_send_the_agent_to_doctor(exc) -> None:
+    """Review 2026-12-14 (M4): RestError subclasses ValueError, so a REST that is
+    down/busy or refusing the account was told 'connectivity is not the problem'."""
+    assert _shared._hint_for(exc) == _shared._DOCTOR_HINT

@@ -43,9 +43,11 @@ from vmware_aiops.ops.guest_ops import GuestOpsError
 from vmware_aiops.ops.host_network_mgmt import HostNetworkError
 from vmware_aiops.ops.inventory import InventoryError
 from vmware_aiops.ops.iscsi_config import HostNotFoundError, ISCSIError
+from vmware_aiops.ops.lcm_common import LcmError
 from vmware_aiops.ops.network_mgmt import NetworkError
 from vmware_aiops.ops.gate import GateRefusedError
 from vmware_aiops.ops.vm_lifecycle import TaskFailedError, TaskStillRunning, VMNotFoundError
+from vmware_aiops.rest.client import RestAuthError, RestNotReadyError
 
 logger = logging.getLogger(__name__)
 
@@ -90,6 +92,7 @@ _REQUEST_ERRORS = (
     ClusterError,
     HostNetworkError,
     NetworkError,
+    LcmError,
     *_DELEGATED_LOOKUP_ERRORS,
 )
 
@@ -106,6 +109,11 @@ def _is_request_error(exc: Exception) -> bool:
 def _hint_for(exc: Exception) -> str:
     if isinstance(exc, (NoVSphereRoleError, vim.fault.NotAuthenticated)):
         return _ROLE_HINT
+    # REST failures are about reaching or being allowed in, even though they are
+    # ValueError subclasses: REST is down/busy (5xx) or the account was refused.
+    # "connectivity is not the problem" is the opposite of true for those (M4).
+    if isinstance(exc, (RestAuthError, RestNotReadyError)):
+        return _DOCTOR_HINT
     if _is_request_error(exc):
         return _FIX_IN_MESSAGE_HINT
     return _DOCTOR_HINT
@@ -188,6 +196,7 @@ def _safe_error(exc: Exception, tool: str) -> str:
         DatastoreBrowseError,
         DeployError,
         NetworkError,
+        LcmError,
         *_DELEGATED_LOOKUP_ERRORS,
     )
     if isinstance(exc, _passthrough):
