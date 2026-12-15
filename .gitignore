@@ -24,3 +24,5 @@ tests/fixtures/token_corpus/
 # Design and planning documents stay out of the public repo and the sdist.
 docs/plans/
 design/
+
+/local-tests.xml

@@ -577,6 +577,34 @@ def test_teaching_error_rate(board, graded_errors):
     assert score.pct >= 15.0, "almost no error message tells the model how to recover"
 
 
+def _caps_in_source(source: str) -> list[int]:
+    """Read literal/named exception caps from executable AST, not comments."""
+    tree = ast.parse(source)
+    constants = {}
+    for stmt in tree.body:
+        if isinstance(stmt, ast.Assign) and isinstance(stmt.value, ast.Constant):
+            if type(stmt.value.value) is int:
+                for target in stmt.targets:
+                    if isinstance(target, ast.Name):
+                        constants[target.id] = stmt.value.value
+    caps = []
+    for node in ast.walk(tree):
+        if not isinstance(node, ast.Call) or len(node.args) < 2:
+            continue
+        if not isinstance(node.func, ast.Name) or node.func.id != "sanitize":
+            continue
+        value = node.args[0]
+        if isinstance(value, ast.Call) and isinstance(value.func, ast.Name) and value.func.id == "str" and len(value.args) == 1:
+            value = value.args[0]
+        if not isinstance(value, ast.Name) or value.id != "exc":
+            continue
+        limit = node.args[1]
+        cap = limit.value if isinstance(limit, ast.Constant) else constants.get(limit.id) if isinstance(limit, ast.Name) else None
+        if type(cap) is int and cap > 0:
+            caps.append(cap)
+    return caps
+
+
 def _truncation_budget() -> int | None:
     """The character cap ``_safe_error`` applies, read from the server source.
 
@@ -590,11 +618,7 @@ def _truncation_budget() -> int | None:
     for source in sorted(pathlib.Path(module.__file__).parent.rglob("*.py")):
         if "__pycache__" in source.parts:
             continue
-        for m in re.finditer(
-            r"sanitize\(\s*(?:str\()?\s*exc\)?\s*,\s*(\d+)\s*\)",
-            source.read_text(encoding="utf-8", errors="replace"),
-        ):
-            caps.append(int(m.group(1)))
+        caps.extend(_caps_in_source(source.read_text(encoding="utf-8", errors="replace")))
     return min(caps) if caps else None
 
 

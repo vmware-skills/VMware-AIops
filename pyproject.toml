@@ -65,9 +65,10 @@ select = ["E", "F", "I", "N", "W", "UP"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 markers = [
-    "unit: Unit tests",
-    "integration: Integration tests (require vCenter)",
-    "capability: Capability evals — scored trends, not pass/fail gates. Excluded from the default run (they measure quality, so <100% is expected and must not read as a broken build). Run them with: pytest -m capability",
+    "unit: Isolated unit tests (existing marker; not every local test is marked).",
+    "integration: Local integration with synthetic inputs, mocks or local processes; no live VMware credentials.",
+    "lab: Real VMware environment; requires separate authorization and explicit configuration.",
+    "capability: Opt-in capability observations; reported separately from the regression gate."
 ]
-# Capability evals are opt-in; see the marker description above.
-addopts = "-m 'not capability'"
+# Local regression is the default. Capability and real-lab runs are separate evidence.
+addopts = "--strict-markers -m 'not lab and not capability'"

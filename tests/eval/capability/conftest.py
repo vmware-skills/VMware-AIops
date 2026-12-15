@@ -1,10 +1,8 @@
-"""Session plumbing for the capability evals.
+"""Capability runs write fresh run evidence, not the tracked score baseline.
 
-The ``board`` fixture is session-scoped so that one ``pytest -m capability`` run
-produces one ``_scores.json`` holding every measurement taken. Running a single
-capability file rewrites the file with only that file's scores — intentional, so
-a partial run is never mistaken for a full one; regenerate with the full
-``-m capability`` selection before committing a score change.
+Set VMWARE_CAPABILITY_OUTPUT to an explicit file outside the source tree to
+retain measurements; otherwise use pytest's temporary run directory. Updating
+tracked _scores.json is a separate reviewed action, never a test side effect.
 """
 
 from __future__ import annotations
@@ -16,7 +14,7 @@ from typing import Any
 
 import pytest
 
-from ._scoring import ScoreBoard
+from ._scoring import ScoreBoard, score_output_path
 from ._skill import SERVER_MODULE, get_server
 
 #: Prefix of the server modules re-imported by ``load_tools``.
@@ -45,10 +43,10 @@ def load_tools(read_only: bool = False) -> tuple[Any, ...]:
 
 
 @pytest.fixture(scope="session")
-def board() -> Any:
+def board(tmp_path_factory) -> Any:
     b = ScoreBoard()
     yield b
-    b.write()
+    b.write(score_output_path(tmp_path_factory.mktemp("capability-scores")))
 
 
 @pytest.fixture(scope="session")

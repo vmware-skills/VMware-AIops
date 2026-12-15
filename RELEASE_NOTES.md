@@ -6,6 +6,11 @@ Validation: synthetic regressions and lab read/preview checks on vCenter 8.0.3. 
 
 中文：新增七个 vLCM 工具，覆盖镜像、就绪检查、状态、草稿、预下载、镜像模式转换及升级执行；保留预览、执行意图、主机归属校验、EULA、Policy/RBAC/审计。检查不可读即拒绝，提交后失败明确保留部分执行状态且不自动重试。已验证模拟回归及 vCenter 8.0.3 的真实只读/预览；尚未真机验收迁移、升级重启或模式转换。实验环境缺少 vMotion、共享存储和目标容量，等待远程设备验证，尤其检查报告关联性/新鲜度与实际任务返回格式。
 
+## Unreleased
+
+- Correct the HCL access-information privilege to `VcIntegrity.HardwareCompatibility.Read` (the documented vSphere API identifier); add a regression for draft/apply metadata. This does not establish live RBAC or upgrade acceptance.
+- 修正 HCL 权限声明标识并补充草案/升级工具回归；不等于真机 RBAC 或升级验收通过。
+
 ## v2.5.6 (2026-12-13)
 
 Fix guest-command output capture: download into a fresh path instead of a pre-existing temporary file. Capture failures return fixed recovery guidance without transfer URLs/tickets in results or logs. The guest command may already have run; do not automatically retry it. Command stderr remains merged into stdout. Synthetic output/secret controls passed; no new live guest execution acceptance is claimed.

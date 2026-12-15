@@ -138,10 +138,14 @@ def _entity_of(param: str, tool_name: str) -> str | None:
     if low != "name":
         return _match(low)
 
-    for token in tool_name.lower().split("_"):
-        entity = _match(token)
-        if entity:
-            return entity
+    tokens = tool_name.lower().split("_")
+    # Match contiguous compound subjects before their individual words. Splitting
+    # virtual_service first silently dropped the AVI name parameter entirely.
+    for width in range(len(tokens), 0, -1):
+        for start in range(len(tokens) - width + 1):
+            entity = _match("_".join(tokens[start:start + width]))
+            if entity:
+                return entity
     return None
 
 
