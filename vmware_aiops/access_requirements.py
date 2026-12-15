@@ -72,7 +72,7 @@ _LCM_SETTINGS_READ = "VcIntegrity.lifecycleSettings.Read"
 _LCM_SPEC_WRITE = "VcIntegrity.lifecycleSoftwareSpecification.Write"
 _LCM_SETTINGS_WRITE = "VcIntegrity.lifecycleSettings.Write"
 _LCM_REMEDIATION_WRITE = "VcIntegrity.lifecycleSoftwareRemediation.Write"
-_LCM_HCL_READ = "VcIntegrity.lifecycleHardwareCompatibility.Read"
+_LCM_HCL_READ = "VcIntegrity.HardwareCompatibility.Read"
 
 
 def _all(*groups: list[str]) -> list[str]:

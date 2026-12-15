@@ -9,8 +9,8 @@ forever — the number is the product, not the pass/fail.
 
 So every capability eval here does two things:
 
-1. **records a score** into ``_scores.json`` next to this file, so the next
-   release can diff against it rather than re-deriving a feeling; and
+1. **records a score** as run evidence (temporary or explicitly configured),
+   leaving the tracked ``_scores.json`` baseline unchanged for review; and
 2. **asserts a floor**, deliberately set well under the current score. The floor
    is a ratchet against collapse, not a quality bar. A test going red here means
    something fell off a cliff, not that the surface is imperfect.
@@ -33,6 +33,7 @@ import json
 import re
 from dataclasses import dataclass, field
 from pathlib import Path
+import os
 from typing import Any
 
 SCORES_PATH = Path(__file__).with_name("_scores.json")
@@ -360,3 +361,9 @@ def value_set_candidates(tools) -> dict[str, list[str]]:
             if len(literals) >= 2 and _CLOSED_SET.search(text) and not _OPEN_SET.search(text):
                 found[f"{tool.name}.{name}"] = literals
     return found
+
+
+def score_output_path(default_dir: Path) -> Path:
+    """Fresh measurements are run evidence, never an implicit baseline update."""
+    configured = os.environ.get("VMWARE_CAPABILITY_OUTPUT")
+    return Path(configured) if configured else default_dir / "scores.json"

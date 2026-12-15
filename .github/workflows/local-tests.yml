@@ -1,0 +1,37 @@
+name: Local regression
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+env:
+  _TYPER_FORCE_DISABLE_TERMINAL: "1"
+jobs:
+  local-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: VMware-AIops
+      - uses: actions/checkout@v4
+        with:
+          repository: vmware-skills/VMware-Monitor
+          ref: v2.7.0
+          path: VMware-Monitor
+      - uses: astral-sh/setup-uv@v7
+        with:
+          python-version: '3.12'
+      - name: Prepare locked dependencies
+        working-directory: VMware-AIops
+        run: make test-setup
+      - name: Local regression (no live targets)
+        working-directory: VMware-AIops
+        run: make test PYTEST_ARGS="--junitxml=local-tests.xml"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: local-tests
+          path: VMware-AIops/local-tests.xml
+          if-no-files-found: warn
