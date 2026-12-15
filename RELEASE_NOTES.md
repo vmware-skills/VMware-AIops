@@ -8,6 +8,9 @@ Validation: synthetic regressions and lab read/preview checks on vCenter 8.0.3. 
 
 ## Unreleased
 
+- Prepare the bounded session-cleanup worker before stop signals are installed; a stop while the main thread holds Python's thread registry lock still runs atexit callbacks. Keep the existing 5-second cleanup deadline and add a deterministic lock-held regression.
+- 提前准备会话清理线程，避免停止信号打断线程登记临界区时无法运行退出回调；保持原 5 秒清理期限，并补充确定性回归。
+
 - Correct the HCL access-information privilege to `VcIntegrity.HardwareCompatibility.Read` (the documented vSphere API identifier); add a regression for draft/apply metadata. This does not establish live RBAC or upgrade acceptance.
 - 修正 HCL 权限声明标识并补充草案/升级工具回归；不等于真机 RBAC 或升级验收通过。
 

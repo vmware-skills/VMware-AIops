@@ -116,16 +116,39 @@ def _exit_on_stop_signals() -> None:
         getattr(signal, name) for name in ("SIGINT", "SIGTERM", "SIGHUP") if hasattr(signal, name)
     ]
 
+    # Prepare cleanup before installing handlers: a signal can interrupt the
+    # main thread while it holds threading's registry lock. Creating a new
+    # thread from that handler would prevent the cleanup worker from starting.
+    logout_requested = threading.Event()
+    logout_ready = threading.Event()
+    logout_done = threading.Event()
+
+    def _logout_on_request() -> None:
+        logout_ready.set()
+        logout_requested.wait()  # daemon waits for this server's lifetime
+        try:
+            atexit._run_exitfuncs()
+        finally:
+            # Completion must not depend on Thread._delete acquiring the
+            # registry lock still held by the interrupted main thread.
+            logout_done.set()
+
+    logout = threading.Thread(
+        target=_logout_on_request, name="logout-on-stop", daemon=True
+    )
+    logout.start()
+    if not logout_ready.wait(_STOP_LOGOUT_SECONDS):
+        raise SystemExit(
+            "Session cleanup worker did not become ready. "
+            "Restart the MCP server and check local thread limits."
+        )
+
     def _stop(signum: int, _frame: object) -> None:
         for sig in stop_signals:
             signal.signal(sig, signal.SIG_IGN)
         try:
-            logout = threading.Thread(
-                target=atexit._run_exitfuncs, name="logout-on-stop", daemon=True
-            )
-            logout.start()
-            logout.join(_STOP_LOGOUT_SECONDS)
-            if logout.is_alive():
+            logout_requested.set()
+            if not logout_done.wait(_STOP_LOGOUT_SECONDS):
                 # Non-blocking, straight to fd 2: a client that keeps stderr open
                 # but stops reading it would otherwise park this write, and the
                 # exit, on a full pipe (independent review, 2026-09-15). A

@@ -176,3 +176,50 @@ def test_a_second_stop_signal_does_not_reenter_the_logout_window(tmp_path):
         "the second stop signal changed the reported exit code "
         f"(rc={rc}, expected {128 + signal.SIGINT}): {log}"
     )
+
+
+def test_stop_runs_callbacks_while_the_thread_registry_lock_is_held(tmp_path):
+    """A signal may interrupt the main thread in a threading critical section.
+
+    A new logout thread cannot enter its run function while this lock is held;
+    cleanup must be ready before a signal, not created from the signal handler.
+    """
+    marker = tmp_path / "cleanup-with-thread-lock"
+    code = textwrap.dedent(
+        f"""
+        import atexit
+        import signal
+        import threading
+        from {MODULE} import server
+
+        atexit.register(lambda: open({str(marker)!r}, "w", encoding="utf-8").write("ok"))
+        server._exit_on_stop_signals()
+        with threading._active_limbo_lock:
+            signal.raise_signal(signal.SIGTERM)
+        """
+    )
+    result = subprocess.run(
+        [sys.executable, "-c", code], capture_output=True, text=True,
+        env=dict(os.environ), timeout=15,
+    )
+    assert marker.exists(), f"cleanup could not run under the thread lock: {result.stderr}"
+    assert result.returncode == 128 + signal.SIGTERM, result.stderr
+
+
+def test_server_refuses_startup_if_cleanup_worker_never_becomes_ready(monkeypatch):
+    import importlib
+    import threading
+
+    server = importlib.import_module(MODULE + ".server")
+    registered = []
+
+    class NeverStarted:
+        def start(self):
+            pass
+
+    monkeypatch.setattr(threading, "Thread", lambda **kwargs: NeverStarted())
+    monkeypatch.setattr(server, "_STOP_LOGOUT_SECONDS", 0.01)
+    monkeypatch.setattr(signal, "signal", lambda *args: registered.append(args))
+    with pytest.raises(SystemExit, match="cleanup worker"):
+        server._exit_on_stop_signals()
+    assert registered == [], "stop handlers must not be installed without a ready cleanup worker"
