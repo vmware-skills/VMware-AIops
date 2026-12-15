@@ -5,6 +5,8 @@ on:
   pull_request:
 permissions:
   contents: read
+env:
+  _TYPER_FORCE_DISABLE_TERMINAL: "1"
 jobs:
   local-tests:
     runs-on: ubuntu-latest
