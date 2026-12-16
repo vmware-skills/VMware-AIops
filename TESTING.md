@@ -33,3 +33,6 @@ Conversation/model evaluation is also separate from `pytest`; local mocks do not
 CI runs the local regression contract; it does not certify lab/UAT. See [中文说明](TESTING-CN.md).
 
 Capability output defaults to a temporary run directory. Set `VMWARE_CAPABILITY_OUTPUT=/absolute/path/scores.json` to retain it. Tracked baseline scores are never implicitly rewritten.
+
+[Context-budget and protocol-error observations](docs/capability-observations.md)
+include a tokenizer reproduction command and the limits of static payload scoring.

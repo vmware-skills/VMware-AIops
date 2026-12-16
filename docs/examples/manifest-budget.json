@@ -1,0 +1,56 @@
+{
+  "aiops_version": "2.6.0",
+  "tokenizer_version": "0.12.0",
+  "reference_context": 16384,
+  "full_tool_count": 68,
+  "full_wire_manifest": {
+    "sha256": "aab2fb6f08b8ae2c35572c362cd7b73b3e51605b1c50459911fa7612888198d5",
+    "bytes": 111397,
+    "tokens": {
+      "cl100k_base": 25587,
+      "o200k_base": 26170
+    }
+  },
+  "selected_aiops_tools": [
+    "power_off_vm"
+  ],
+  "selected_aiops_manifest": {
+    "sha256": "3ca3c33fee028dceef3d3096d526b33ac6feafd0c2c1e6fe6f84bbda7a8ba373",
+    "bytes": 1930,
+    "tokens": {
+      "cl100k_base": 441,
+      "o200k_base": 448
+    }
+  },
+  "routing_case": "mf-confirmed-write-shutdown-preview",
+  "case_sha256": "8355b89bfaa3de6edf920b0bd9f74a813c924d10ca4f96fba84392ef9091aa76",
+  "routed_tool_refs": [
+    {
+      "server": "vmware-aiops",
+      "name": "power_off_vm",
+      "version": "2.6.0"
+    },
+    {
+      "server": "vmware-monitor",
+      "name": "get_alarms",
+      "version": "2.6.2"
+    },
+    {
+      "server": "vmware-monitor",
+      "name": "list_virtual_machines",
+      "version": "2.6.2"
+    }
+  ],
+  "routing_module_sha256": "93e7100878fb3c5f496dc0f71443b41c1ade0acebc924c0e284514c1028d0a6e",
+  "missing_route_refs": [],
+  "routed_family_tool_count": 3,
+  "routed_family_manifest": {
+    "sha256": "0b5e0d96c784f2d90021ae1f75dfab252d9a02ab34a07439c4d6554bdeaee8cd",
+    "bytes": 6050,
+    "tokens": {
+      "cl100k_base": 1445,
+      "o200k_base": 1472
+    }
+  },
+  "note": "AIops schemas are current; other routed servers use marketplace snapshots. Named encodings measure tool JSON only; host framing and Llama tokens remain unmeasured."
+}

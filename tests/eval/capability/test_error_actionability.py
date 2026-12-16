@@ -946,20 +946,13 @@ def _error_returns_in_server(server_dir=None, module=None):
 
 
 def test_tool_failure_payloads_are_self_describing(board, names_artifact):
-    """Every caught-error return in the MCP server must carry a usable next step.
+    """Score static payload shape and explicit hints, not protocol failure detection.
 
-    This is the most-seen error surface in the skill: it wraps *all* tool
-    failures, including ones whose underlying message scored well above. Two
-    properties matter beyond the message text.
-
-    A **dict with a hint** keeps a failure machine-distinguishable from a result.
-    A bare ``"Error: ..."`` string is the failure mode worth naming: the model
-    receives what looks like ordinary tool output, and a weak model summarises it
-    to the user as a finding rather than recognising it as a fault.
-
-    A payload carrying ``items`` would be worse still — a failed call that reads
-    as a successful empty page is issue #31's exact reported symptom, so that one
-    is asserted outright rather than merely scored.
+    This AST observation cannot see FastMCP's final CallToolResult. AIops marks
+    caught string/list/dict failures isError=True at that boundary; a string
+    payload therefore does not imply a successful protocol verdict. Runtime
+    counterexamples live in test_mcp_frame_marks_failures.py. Keep this score
+    and its floor as a separate observation of the handler's raw payload.
     """
     sites = tuple(_error_returns_in_server())
     assert sites, "found no error returns in the MCP server — has the module moved?"
@@ -978,6 +971,7 @@ def test_tool_failure_payloads_are_self_describing(board, names_artifact):
             maximum=len(sites) * 3,
             unit="checks",
             detail={
+                "measurement_scope": "static_payload_shape_not_mcp_verdict",
                 "error_return_sites": len(sites),
                 "dict_shaped": len(dict_shaped),
                 "carries_hint": len(with_hint),
