@@ -308,3 +308,23 @@ def test_failure_envelope_rule_matches_vmware_policys(payload) -> None:
     from vmware_aiops.mcp_server._shared import _is_error_envelope
 
     assert _is_error_envelope(payload) is _returned_failure(payload)
+
+
+def test_protocol_verdict_is_not_payload_shape_or_error_word(monkeypatch):
+    """Static string penalties and error-word searches cannot classify MCP frames."""
+    import json
+
+    monkeypatch.setattr(vm_tools, "_get_connection", _connection_fails)
+    failed = call("power_on_vm", vm_name="missing-vm", target="vcenter-prod")
+    monkeypatch.setattr(cluster_tools, "_get_connection", _connection_works)
+    monkeypatch.setattr(
+        "vmware_aiops.ops.cluster_mgmt.get_cluster_info",
+        lambda si, name: {"name": "Error: literal data, not a failed call", "host_count": 1},
+    )
+    success = call("get_cluster_info", name="cluster", target="vcenter-prod")
+    assert failed.isError is True
+    assert success.isError is False
+    assert "Error:" in text_of(failed) and "Error:" in text_of(success)
+    assert DROPPED in text_of(failed)
+    print(json.dumps({"failure": failed.model_dump(mode="json", exclude_none=True),
+                      "success": success.model_dump(mode="json", exclude_none=True)}))
