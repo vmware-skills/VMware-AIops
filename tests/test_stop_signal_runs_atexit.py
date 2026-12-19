@@ -199,7 +199,7 @@ def test_stop_runs_callbacks_while_the_thread_registry_lock_is_held(tmp_path):
         """
     )
     result = subprocess.run(
-        [sys.executable, "-c", code], capture_output=True, text=True,
+        [sys.executable, "-c", code], capture_output=True, text=True, encoding="utf-8",
         env=dict(os.environ), timeout=15,
     )
     assert marker.exists(), f"cleanup could not run under the thread lock: {result.stderr}"
