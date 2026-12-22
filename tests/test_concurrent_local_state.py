@@ -8,6 +8,7 @@ with a sleep inside the real code path, so the unlocked version loses.
 from __future__ import annotations
 
 import json
+import os
 import stat
 import threading
 import time
@@ -108,7 +109,12 @@ def test_atomic_write_is_owner_only_and_leaves_no_temp_file(tmp_path):
     target.write_text("old", encoding="utf-8")
     atomic_write_text(target, '{"a": 1}')
     assert target.read_text(encoding="utf-8") == '{"a": 1}'
-    assert stat.S_IMODE(target.stat().st_mode) == 0o600
+    if os.name == "posix":
+        assert stat.S_IMODE(target.stat().st_mode) == 0o600
+    else:
+        from vmware_policy.fsperms import check_secret_file
+
+        assert check_secret_file(target).verdict == "unknown"
     assert [p.name for p in tmp_path.iterdir()] == ["ttl.json"]
 
 
