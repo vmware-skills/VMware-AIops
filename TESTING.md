@@ -36,3 +36,5 @@ Capability output defaults to a temporary run directory. Set `VMWARE_CAPABILITY_
 
 [Context-budget and protocol-error observations](docs/capability-observations.md)
 include a tokenizer reproduction command and the limits of static payload scoring.
+
+Windows path-test coverage reports missing symlink privilege1314 and unavailable POSIX FIFO support as skips. POSIX mode assertions and Windows unknown permissions are separate; these tests do not establish NTFS ACL or race-protection guarantees.

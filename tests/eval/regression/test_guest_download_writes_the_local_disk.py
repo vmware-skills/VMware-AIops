@@ -34,6 +34,7 @@ from unittest.mock import MagicMock, patch
 
 import pytest
 
+from tests._platform_paths import symlink_or_skip
 from vmware_aiops.mcp_server._shared import AUTHORED_MESSAGE_CAP, _safe_error
 from vmware_aiops.mcp_server.server import mcp
 from vmware_aiops.ops import guest_ops
@@ -188,7 +189,7 @@ def test_a_symlink_destination_is_still_refused(downloadable, tmp_path) -> None:
     secret = tmp_path / "elsewhere"
     secret.write_bytes(b"untouched")
     dest = tmp_path / "link"
-    dest.symlink_to(secret)
+    symlink_or_skip(dest, secret)
 
     with patch("urllib.request.urlopen", _urlopen()):
         with pytest.raises(ValueError, match="symlink"):
@@ -231,7 +232,7 @@ def test_the_refusal_keeps_its_remedy_through_sanitize(
     elif setup == "dir":
         dest.mkdir()
     else:
-        dest.symlink_to(tmp_path / "elsewhere")
+        symlink_or_skip(dest, tmp_path / "elsewhere")
 
     with patch("urllib.request.urlopen", _urlopen()):
         with pytest.raises(ValueError) as caught:

@@ -16,6 +16,7 @@ from unittest.mock import MagicMock, patch
 import pytest
 from vmware_policy.hostpaths import HostPathRefusedError
 
+from tests._platform_paths import symlink_or_skip
 from vmware_aiops.ops import guest_ops, ova_deploy, vm_deploy
 
 
@@ -118,7 +119,7 @@ def test_a_symlink_swapped_in_during_the_transfer_is_not_followed(ops_home, tmp_
     dest = tmp_path / "out.txt"
 
     def swap():
-        dest.symlink_to(ops_home / "mcp-tokens")
+        symlink_or_skip(dest, ops_home / "mcp-tokens")
 
     with pytest.raises((HostPathRefusedError, OSError)):
         _download_with_fake_transfer(str(dest), overwrite=True, before_write=swap)
@@ -147,7 +148,7 @@ def test_a_parent_dir_swapped_for_a_link_during_the_transfer_is_caught(ops_home,
 
     def swap():
         sub.rmdir()
-        sub.symlink_to(ops_home, target_is_directory=True)
+        symlink_or_skip(sub, ops_home, target_is_directory=True)
 
     with pytest.raises(HostPathRefusedError):
         _download_with_fake_transfer(str(sub / "rules.yaml"), overwrite=False, before_write=swap)
@@ -200,6 +201,7 @@ def test_a_generated_plan_id_round_trips(tmp_path, monkeypatch):
     assert planner.load_plan(pid) is None
 
 
+@pytest.mark.skipif(not hasattr(os, "mkfifo"), reason="requires POSIX FIFO support")
 def test_download_onto_a_fifo_does_not_hang(tmp_path):
     fifo = tmp_path / "pipe"
     os.mkfifo(fifo)
@@ -212,11 +214,12 @@ def test_upload_reads_a_regular_file_without_following_a_swapped_link(ops_home, 
     src.write_text("data", encoding="utf-8")
     assert guest_ops._read_upload_source(src) == b"data"
     link = tmp_path / "link.txt"
-    link.symlink_to(ops_home / "mcp-tokens")
+    symlink_or_skip(link, ops_home / "mcp-tokens")
     with pytest.raises(OSError):
         guest_ops._read_upload_source(link)
 
 
+@pytest.mark.skipif(not hasattr(os, "mkfifo"), reason="requires POSIX FIFO support")
 def test_upload_source_swapped_for_a_fifo_is_refused_not_hung(tmp_path):
     fifo = tmp_path / "pipe"
     os.mkfifo(fifo)

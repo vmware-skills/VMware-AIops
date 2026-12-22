@@ -30,3 +30,5 @@ CI 只验证本地回归。
 能力评分默认写临时运行目录；设置 `VMWARE_CAPABILITY_OUTPUT=/绝对路径/scores.json` 可保留结果，不再隐式改写已跟踪基线。
 
 [上下文预算与协议错误观察](docs/capability-observations-CN.md)提供 tokenizer 复跑命令及静态形态评分的适用范围。
+
+Windows路径测试在缺少符号链接权限1314或POSIX FIFO能力时列为跳过。POSIX mode断言与Windows权限unknown分列；NTFS ACL及竞态替换保护仍需独立实证。
