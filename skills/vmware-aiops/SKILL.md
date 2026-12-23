@@ -33,7 +33,7 @@ compatibility: >
 
 > **Disclaimer**: This is a community-maintained open-source project and is **not affiliated with, endorsed by, or sponsored by VMware, Inc. or Broadcom Inc.** "VMware" and "vSphere" are trademarks of Broadcom. Source code is publicly auditable at [github.com/vmware-skills/VMware-AIops](https://github.com/vmware-skills/VMware-AIops) under the MIT license.
 
-VM lifecycle, deployment and alarm management — 68 [MCP](https://github.com/vmware-skills/marketplace/blob/main/docs/mcp-guide.md) tools.
+VM lifecycle, deployment and alarm management — [68 MCP tools](https://github.com/vmware-skills/marketplace/blob/main/docs/mcp-guide.md).
 
 > **Start here**: install vmware-aiops first, then add modules as needed.
 > Run `vmware-aiops hub status` to see which family members are installed.
