@@ -1,5 +1,7 @@
 <!-- mcp-name: io.github.vmware-skills/vmware-aiops -->
 
+MCP onboarding: [positioning, connections, safety and audit](https://github.com/vmware-skills/marketplace/blob/main/docs/mcp-guide.md).
+
 > **New in 2.6.0 — vLCM (appliance acceptance pending):** seven MCP tools and `vmware-aiops lcm` commands cover image discovery, readiness/status, drafts, staging, image-mode conversion and remediation. Read-only lab checks and synthetic regressions passed; real upgrades, reboot and conversion remain unverified. Inspect previews, blockers and unknown fields; do not treat task submission as an upgrade success. See RELEASE_NOTES.md for acceptance limits.
 
 
