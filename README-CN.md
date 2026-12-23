@@ -1,5 +1,7 @@
 <!-- mcp-name: io.github.vmware-skills/vmware-aiops -->
 
+MCP 接入：[定位、连接方式、安全与审计指南](https://github.com/vmware-skills/marketplace/blob/main/docs/mcp-guide-CN.md)。
+
 > **2.6.0 新增 vLCM（待真机验收）：** 七个 MCP 工具与 `vmware-aiops lcm` 命令，覆盖镜像、就绪/状态、草稿、预下载、模式转换及升级。已验证实验室只读查询与模拟回归；尚未真机验收升级、重启和转换。请先核预览、阻塞与未知项，任务提交不代表升级成功。验收边界见 RELEASE_NOTES.md。
 
 
