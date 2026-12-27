@@ -308,6 +308,28 @@ def load_config(config_path: Path | None = None) -> AppConfig:
             "platform. Remove the 'read_only' key to silence this warning."
         )
 
+    # Diagnose structural mistakes at the same accesses that failed before.
+    # Keep the existing falsey-document fallback and ignore unknown keys.
+    remedy = "Run 'vmware-aiops init', or repair config.yaml using config.example.yaml."
+    if not isinstance(raw, dict):
+        raise ConfigError(f"Invalid configuration: expected a mapping. {remedy}")
+    target_rows = raw.get("targets", [])
+    for index, row in enumerate(target_rows):
+        if not isinstance(row, dict):
+            raise ConfigError(
+                f"Invalid configuration at targets[{index}]: expected a mapping. {remedy}"
+            )
+        for key in ("name", "host"):
+            if key not in row:
+                raise ConfigError(
+                    f"Invalid configuration at targets[{index}]: missing '{key}'. {remedy}"
+                )
+    for section in ("scanner", "notify"):
+        if section in raw and not isinstance(raw[section], dict):
+            raise ConfigError(
+                f"Invalid configuration at {section}: expected a mapping. {remedy}"
+            )
+
     # `username` is a property on TargetConfig, resolved env-first at access
     # time like `password`. See TargetConfig.username for why late binding
     # matters here.
@@ -321,7 +343,7 @@ def load_config(config_path: Path | None = None) -> AppConfig:
             verify_ssl=t.get("verify_ssl", True),
             environment=str(t.get("environment", "") or "").strip(),
         )
-        for t in raw.get("targets", [])
+        for t in target_rows
     )
 
     scanner_raw = raw.get("scanner", {})

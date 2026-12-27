@@ -8,6 +8,9 @@ Validation: synthetic regressions and lab read/preview checks on vCenter 8.0.3. 
 
 ## Unreleased
 
+- Diagnose malformed configuration mappings and missing target name/host at their existing failure points. CLI and MCP errors name the field and suggest `vmware-aiops init` or the configuration template; configuration values stay out of these messages. Valid fields, falsey document fallback, unknown keys and credential/environment parsing retain their behavior.
+- 配置结构错误及缺少目标 name/host 时，在原失败点说明字段位置，并提示运行 `vmware-aiops init` 或按配置模板修复；这些提示不包含配置值。有效字段、空值文档回退、未知键和凭据/environment 解析沿原行为。
+
 - Prepare the bounded session-cleanup worker before stop signals are installed; a stop while the main thread holds Python's thread registry lock still runs atexit callbacks. Keep the existing 5-second cleanup deadline and add a deterministic lock-held regression.
 - 提前准备会话清理线程，避免停止信号打断线程登记临界区时无法运行退出回调；保持原 5 秒清理期限，并补充确定性回归。
 
