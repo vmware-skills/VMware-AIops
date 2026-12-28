@@ -42,6 +42,7 @@ dev = [
 ]
 
 [project.scripts]
+vmware-aiops-deployment-check = "vmware_aiops.deployment:main"
 vmware-aiops = "vmware_aiops.cli:app"
 vmware-aiops-mcp = "vmware_aiops.mcp_server.server:main"
 
