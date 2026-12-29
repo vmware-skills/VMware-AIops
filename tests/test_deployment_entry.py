@@ -16,7 +16,7 @@ def test_import_is_pure_with_private_home(tmp_path):
     directory = home / ("." + PACKAGE.replace("_", "-"))
     directory.mkdir(parents=True)
     dotenv = directory / ".env"
-    dotenv.write_text("VMWARE_FIXTURE_PASSWORD=SYNTHETIC_DO_NOT_USE\n")
+    dotenv.write_text("VMWARE_FIXTURE_PASSWORD=SYNTHETIC_DO_NOT_USE\n", encoding="utf-8")
     before = dotenv.read_bytes()
     env = {k: v for k, v in os.environ.items() if not k.startswith(("VMWARE_", "OPS_"))}
     env.update(HOME=str(home), USERPROFILE=str(home), OPS_HOME=str(home / "ops"))
@@ -60,7 +60,7 @@ def test_packaged_console_mapping():
     import tomllib
 
     root = Path(__file__).resolve().parents[1]
-    mapping = tomllib.loads((root / "pyproject.toml").read_text())["project"]["scripts"]
+    mapping = tomllib.loads((root / "pyproject.toml").read_text(encoding="utf-8"))["project"]["scripts"]
     assert mapping[PACKAGE.replace("_", "-") + "-deployment-check"] == PACKAGE + ".deployment:main"
 
 
