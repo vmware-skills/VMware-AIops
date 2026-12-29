@@ -1278,14 +1278,14 @@ dev = [
 
 [[package]]
 name = "vmware-policy"
-version = "1.26.0"
+version = "1.26.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "pyyaml" },
     { name = "rich" },
     { name = "typer" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/53/6e/06ca9d746024413b6a348e1dee5d42f823e6a7b890fcd8be9e6ade99cf74/vmware_policy-1.26.0.tar.gz", hash = "sha256:d846c4a2f5f9274295ca81df5ecf1926d4619959e08e29166b79d6a38839159e", size = 382965, upload-time = "2026-11-19T03:14:21.374Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/af/3c/a0124f08b97613437b1855b7f33012b386510a1fdd14adb41a8e866876e0/vmware_policy-1.26.1.tar.gz", hash = "sha256:c2a2c26b96972f10804703932f244e353c12ae9295184dd87d0d9d2d83c20b28", size = 400288, upload-time = "2026-12-23T14:07:48.774Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/5a/b9/4a1f231c87cae734d7b1ae19ca9b7b8b02ceb3dbe28a5948b583ef6568ec/vmware_policy-1.26.0-py3-none-any.whl", hash = "sha256:5a5efd30335f5db2ada3aa634ee9afda6a8a305bc4e6f3174b7be036368b7af9", size = 134623, upload-time = "2026-11-19T03:14:19.519Z" },
+    { url = "https://files.pythonhosted.org/packages/9f/aa/748a81d7b1f66be4cf13b9c124a27b70fffefceb18b69b2725755de25600/vmware_policy-1.26.1-py3-none-any.whl", hash = "sha256:2e9be0e8596f4c571f8574a4a612b3f1b317d793395efc55c1571cbcd5ced1f4", size = 135835, upload-time = "2026-12-23T14:07:47.161Z" },
 ]
