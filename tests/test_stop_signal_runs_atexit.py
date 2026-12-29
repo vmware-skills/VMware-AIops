@@ -63,6 +63,12 @@ def _read_reply(proc: subprocess.Popen, timeout: float) -> bytes:
 
 def _stop_real_server(tmp_path, code: str, signals: tuple[str, ...], wait_s: float):
     """Start the server, finish the handshake, send ``signals``; return (rc, log, seconds)."""
+    # Register without a timer thread; dump only after the original deadline.
+    code = (
+        "import faulthandler, signal\n"
+        "faulthandler.register(signal.SIGUSR2, all_threads=True)\n" + code
+    )
+    timed_out = False
     with open(tmp_path / "stderr.log", "wb") as stderr:
         proc = subprocess.Popen(
             [sys.executable, "-c", code],
@@ -83,14 +89,24 @@ def _stop_real_server(tmp_path, code: str, signals: tuple[str, ...], wait_s: flo
             try:
                 proc.wait(timeout=wait_s)
             except subprocess.TimeoutExpired:
-                pytest.fail(f"server still running {wait_s:.0f}s after the stop signals")
+                timed_out = True
+                try:
+                    proc.send_signal(signal.SIGUSR2)
+                    time.sleep(0.05)
+                except ProcessLookupError:
+                    pass
             seconds = time.monotonic() - started
         finally:
             if proc.poll() is None:
                 proc.kill()
                 proc.wait()
             proc.stdin.close()
-    log = (tmp_path / "stderr.log").read_text(encoding="utf-8", errors="replace")[-2000:]
+    log = (tmp_path / "stderr.log").read_text(encoding="utf-8", errors="replace")[-12000:]
+    if timed_out:
+        pytest.fail(
+            f"server still running {wait_s:.0f}s after the stop signals; "
+            f"cleanup exit={proc.returncode}\n{log}"
+        )
     return proc.returncode, log, seconds
 
 
@@ -223,3 +239,25 @@ def test_server_refuses_startup_if_cleanup_worker_never_becomes_ready(monkeypatc
     with pytest.raises(SystemExit, match="cleanup worker"):
         server._exit_on_stop_signals()
     assert registered == [], "stop handlers must not be installed without a ready cleanup worker"
+
+
+def test_stop_timeout_preserves_child_stderr_and_thread_stack(tmp_path):
+    code = textwrap.dedent(
+        """
+        import json
+        import signal
+        import sys
+        import time
+        signal.signal(signal.SIGTERM, signal.SIG_IGN)
+        sys.stdin.readline()
+        print(json.dumps({"jsonrpc": "2.0", "id": 1, "result": {}}), flush=True)
+        print("controlled-timeout-evidence", file=sys.stderr, flush=True)
+        time.sleep(60)
+        """
+    )
+    with pytest.raises(pytest.fail.Exception) as failure:
+        _stop_real_server(tmp_path, code, ("SIGTERM",), wait_s=0.1)
+    message = str(failure.value)
+    assert "server still running" in message
+    assert "controlled-timeout-evidence" in message
+    assert "most recent call first" in message and 'File "<string>"' in message
