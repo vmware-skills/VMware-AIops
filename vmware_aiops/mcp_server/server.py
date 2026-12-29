@@ -180,17 +180,31 @@ def main(
     key: Optional[str] = None,
     public_name: Optional[str] = None,
     token_file: Optional[str] = None,
+    deployment_evidence: Optional[str] = None,
 ) -> None:
     """Run the MCP server over stdio."""
     logging.basicConfig(level=logging.INFO)
     _exit_on_stop_signals()
     from vmware_policy.serve import run_server
+    extra = {}
+    if deployment_evidence is not None:
+        import inspect
+        import sys
+        if "deployment_evidence" not in inspect.signature(run_server).parameters:
+            print(
+                "Deployment evidence requires the reviewed paired Policy candidate. "
+                "Install it from the acceptance kit before starting with this option.",
+                file=sys.stderr,
+            )
+            raise SystemExit(2)
+        extra["deployment_evidence"] = deployment_evidence
     run_server(
         mcp,
         skill="aiops",
         expose=expose, allow_write=allow_write, transport=transport, host=host, port=port,
         cert=cert, key=key, public_name=public_name, token_file=token_file,
         pooled=True,
+        **extra,
     )
 
 # The docstrings above are the schema. `describe_tool_parameters` copies each

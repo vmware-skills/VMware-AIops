@@ -8,6 +8,12 @@ Validation: synthetic regressions and lab read/preview checks on vCenter 8.0.3. 
 
 ## Unreleased
 
+- Add an independent local deployment-check entry and explicit prebind startup
+  evidence export; paired candidate Policy required, serialized evidence stays
+  historical/unknown-current. See docs/deployment-check.md.
+- 新增独立本地部署预检与显式绑定前证据导出，需配对候选 Policy；序列化重读保持历史观察/
+  当前 unknown。说明见 docs/deployment-check-CN.md。
+
 - Diagnose malformed configuration mappings and missing target name/host at their existing failure points. CLI and MCP errors name the field and suggest `vmware-aiops init` or the configuration template; configuration values stay out of these messages. Valid fields, falsey document fallback, unknown keys and credential/environment parsing retain their behavior.
 - 配置结构错误及缺少目标 name/host 时，在原失败点说明字段位置，并提示运行 `vmware-aiops init` 或按配置模板修复；这些提示不包含配置值。有效字段、空值文档回退、未知键和凭据/environment 解析沿原行为。
 

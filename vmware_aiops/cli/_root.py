@@ -98,6 +98,11 @@ def mcp_cmd(
     token_file: Optional[str] = typer.Option(
         None, "--token-file", help="Token hash file (default $OPS_HOME/mcp-tokens)."
     ),
+    deployment_evidence: Optional[str] = typer.Option(
+        None, "--deployment-evidence",
+        help="Export this startup's safe pre-bind evidence to a new local file; "
+        "rereads are historical observations, not current verification.",
+    ),
 ) -> None:
     """Start the MCP server (stdio by default; --transport https serves the network).
 
@@ -124,6 +129,8 @@ def mcp_cmd(
     _mcp_main(
         expose=expose, allow_write=allow_write, transport=transport, host=host, port=port,
         cert=cert, key=key, public_name=public_name, token_file=token_file,
+        **({"deployment_evidence": deployment_evidence}
+           if deployment_evidence is not None else {}),
     )
 
 
