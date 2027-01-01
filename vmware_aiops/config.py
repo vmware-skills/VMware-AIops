@@ -314,6 +314,12 @@ def load_config(config_path: Path | None = None) -> AppConfig:
     if not isinstance(raw, dict):
         raise ConfigError(f"Invalid configuration: expected a mapping. {remedy}")
     target_rows = raw.get("targets", [])
+    try:
+        iter(target_rows)
+    except TypeError:
+        raise ConfigError(
+            f"Invalid configuration at targets: expected an iterable of target mappings. {remedy}"
+        ) from None
     for index, row in enumerate(target_rows):
         if not isinstance(row, dict):
             raise ConfigError(
@@ -347,10 +353,16 @@ def load_config(config_path: Path | None = None) -> AppConfig:
     )
 
     scanner_raw = raw.get("scanner", {})
+    try:
+        log_types = tuple(scanner_raw.get("log_types", ["vpxd", "hostd", "vmkernel"]))
+    except TypeError:
+        raise ConfigError(
+            f"Invalid configuration at scanner.log_types: expected an iterable. {remedy}"
+        ) from None
     scanner = ScannerConfig(
         enabled=scanner_raw.get("enabled", True),
         interval_minutes=scanner_raw.get("interval_minutes", 15),
-        log_types=tuple(scanner_raw.get("log_types", ["vpxd", "hostd", "vmkernel"])),
+        log_types=log_types,
         severity_threshold=scanner_raw.get("severity_threshold", "warning"),
         lookback_hours=scanner_raw.get("lookback_hours", 1),
     )
