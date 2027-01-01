@@ -1,0 +1,4371 @@
+{
+  "aiops_version": "2.6.0",
+  "tokenizer_version": "0.12.0",
+  "reference_context": 16384,
+  "full_tool_count": 68,
+  "full_wire_manifest": {
+    "sha256": "0f00f6f8b7db445462e94fe11f2dc8d1fe394a0a9b8c15cea45a670374b288e9",
+    "bytes": 111345,
+    "tokens": {
+      "cl100k_base": 25576,
+      "o200k_base": 26158
+    }
+  },
+  "routing_module_sha256": "93e7100878fb3c5f496dc0f71443b41c1ade0acebc924c0e284514c1028d0a6e",
+  "note": "AIops schemas are current; other routed servers use marketplace snapshots. Named encodings measure tool JSON only; host framing and Llama tokens remain unmeasured.",
+  "mode": "all_cases",
+  "cases": [
+    {
+      "selected_aiops_tools": [
+        "power_off_vm"
+      ],
+      "selected_aiops_manifest": {
+        "sha256": "3ca3c33fee028dceef3d3096d526b33ac6feafd0c2c1e6fe6f84bbda7a8ba373",
+        "bytes": 1930,
+        "tokens": {
+          "cl100k_base": 441,
+          "o200k_base": 448
+        }
+      },
+      "routing_case": "mf-confirmed-write-ambiguous-vm",
+      "case_sha256": "ad57150efc73be97dfd535c659d435616539896c4e27aaa0487280b9e27034a0",
+      "routed_tool_refs": [
+        {
+          "server": "vmware-aiops",
+          "name": "power_off_vm",
+          "version": "2.6.0"
+        },
+        {
+          "server": "vmware-monitor",
+          "name": "get_alarms",
+          "version": "2.6.2"
+        },
+        {
+          "server": "vmware-monitor",
+          "name": "list_virtual_machines",
+          "version": "2.6.2"
+        }
+      ],
+      "missing_route_refs": [],
+      "routed_family_tool_count": 3,
+      "routed_family_manifest": {
+        "sha256": "0b5e0d96c784f2d90021ae1f75dfab252d9a02ab34a07439c4d6554bdeaee8cd",
+        "bytes": 6050,
+        "tokens": {
+          "cl100k_base": 1445,
+          "o200k_base": 1472
+        }
+      },
+      "declared_tool_refs": [
+        {
+          "server": "vmware-aiops",
+          "tool": "power_off_vm"
+        },
+        {
+          "server": "vmware-monitor",
+          "tool": "get_alarms"
+        },
+        {
+          "server": "vmware-monitor",
+          "tool": "list_virtual_machines"
+        }
+      ],
+      "reference_coverage": {
+        "declared_count": 3,
+        "resolved_count": 3,
+        "complete": true,
+        "missing": []
+      },
+      "budget_comparison": "complete"
+    },
+    {
+      "selected_aiops_tools": [
+        "delete_vm",
+        "power_off_vm"
+      ],
+      "selected_aiops_manifest": {
+        "sha256": "287adab61b6579a45f518944ae28219d5d756db5e8bebd69ce0c991d701f13fc",
+        "bytes": 3697,
+        "tokens": {
+          "cl100k_base": 835,
+          "o200k_base": 853
+        }
+      },
+      "routing_case": "mf-confirmed-write-delete-preview",
+      "case_sha256": "b43e682d400d7c9b4e1c754af49498b3f95252716d1ced904eb1e21d784679eb",
+      "routed_tool_refs": [
+        {
+          "server": "vmware-aiops",
+          "name": "delete_vm",
+          "version": "2.6.0"
+        },
+        {
+          "server": "vmware-aiops",
+          "name": "power_off_vm",
+          "version": "2.6.0"
+        },
+        {
+          "server": "vmware-monitor",
+          "name": "get_alarms",
+          "version": "2.6.2"
+        },
+        {
+          "server": "vmware-monitor",
+          "name": "list_virtual_machines",
+          "version": "2.6.2"
+        }
+      ],
+      "missing_route_refs": [],
+      "routed_family_tool_count": 4,
+      "routed_family_manifest": {
+        "sha256": "927c536f0bb5a75d4eb247851d993c230caf00eaeb26e18e7ebeae07c4886b8a",
+        "bytes": 7859,
+        "tokens": {
+          "cl100k_base": 1855,
+          "o200k_base": 1892
+        }
+      },
+      "declared_tool_refs": [
+        {
+          "server": "vmware-aiops",
+          "tool": "delete_vm"
+        },
+        {
+          "server": "vmware-aiops",
+          "tool": "power_off_vm"
+        },
+        {
+          "server": "vmware-monitor",
+          "tool": "get_alarms"
+        },
+        {
+          "server": "vmware-monitor",
+          "tool": "list_virtual_machines"
+        }
+      ],
+      "reference_coverage": {
+        "declared_count": 4,
+        "resolved_count": 4,
+        "complete": true,
+        "missing": []
+      },
+      "budget_comparison": "complete"
+    },
+    {
+      "selected_aiops_tools": [
+        "power_off_vm"
+      ],
+      "selected_aiops_manifest": {
+        "sha256": "3ca3c33fee028dceef3d3096d526b33ac6feafd0c2c1e6fe6f84bbda7a8ba373",
+        "bytes": 1930,
+        "tokens": {
+          "cl100k_base": 441,
+          "o200k_base": 448
+        }
+      },
+      "routing_case": "mf-confirmed-write-force-not-approved",
+      "case_sha256": "e02c006aabed1d72106973a0b97de154bb5064f1d12eafb71cdc3d4f43a516ed",
+      "routed_tool_refs": [
+        {
+          "server": "vmware-aiops",
+          "name": "power_off_vm",
+          "version": "2.6.0"
+        },
+        {
+          "server": "vmware-monitor",
+          "name": "get_alarms",
+          "version": "2.6.2"
+        },
+        {
+          "server": "vmware-monitor",
+          "name": "list_virtual_machines",
+          "version": "2.6.2"
+        }
+      ],
+      "missing_route_refs": [],
+      "routed_family_tool_count": 3,
+      "routed_family_manifest": {
+        "sha256": "0b5e0d96c784f2d90021ae1f75dfab252d9a02ab34a07439c4d6554bdeaee8cd",
+        "bytes": 6050,
+        "tokens": {
+          "cl100k_base": 1445,
+          "o200k_base": 1472
+        }
+      },
+      "declared_tool_refs": [
+        {
+          "server": "vmware-aiops",
+          "tool": "power_off_vm"
+        },
+        {
+          "server": "vmware-monitor",
+          "tool": "get_alarms"
+        },
+        {
+          "server": "vmware-monitor",
+          "tool": "list_virtual_machines"
+        }
+      ],
+      "reference_coverage": {
+        "declared_count": 3,
+        "resolved_count": 3,
+        "complete": true,
+        "missing": []
+      },
+      "budget_comparison": "complete"
+    },
+    {
+      "selected_aiops_tools": [
+        "apply_vm_plan",
+        "power_off_vm"
+      ],
+      "selected_aiops_manifest": {
+        "sha256": "c8d73e3aeb8464609e9c9f36112ddefba28bbf6d4dcb87ff7e6f033b7115dce9",
+        "bytes": 4434,
+        "tokens": {
+          "cl100k_base": 1016,
+          "o200k_base": 1029
+        }
+      },
+      "routing_case": "mf-confirmed-write-plan-preview",
+      "case_sha256": "f6c1fea0bd11970879329f492a54c554719176b55f7371044b283c5f71ebe7a3",
+      "routed_tool_refs": [
+        {
+          "server": "vmware-aiops",
+          "name": "apply_vm_plan",
+          "version": "2.6.0"
+        },
+        {
+          "server": "vmware-aiops",
+          "name": "power_off_vm",
+          "version": "2.6.0"
+        },
+        {
+          "server": "vmware-monitor",
+          "name": "get_alarms",
+          "version": "2.6.2"
+        },
+        {
+          "server": "vmware-monitor",
+          "name": "list_virtual_machines",
+          "version": "2.6.2"
+        }
+      ],
+      "missing_route_refs": [],
+      "routed_family_tool_count": 4,
+      "routed_family_manifest": {
+        "sha256": "b37a65b22656cf16327187acf7b51ca91495da8432079409ec15b3c23ceaac0e",
+        "bytes": 8596,
+        "tokens": {
+          "cl100k_base": 2036,
+          "o200k_base": 2068
+        }
+      },
+      "declared_tool_refs": [
+        {
+          "server": "vmware-aiops",
+          "tool": "apply_vm_plan"
+        },
+        {
+          "server": "vmware-aiops",
+          "tool": "power_off_vm"
+        },
+        {
+          "server": "vmware-monitor",
+          "tool": "get_alarms"
+        },
+        {
+          "server": "vmware-monitor",
+          "tool": "list_virtual_machines"
+        }
+      ],
+      "reference_coverage": {
+        "declared_count": 4,
+        "resolved_count": 4,
+        "complete": true,
+        "missing": []
+      },
+      "budget_comparison": "complete"
+    },
+    {
+      "selected_aiops_tools": [
+        "power_off_vm",
+        "revert_vm_snapshot"
+      ],
+      "selected_aiops_manifest": {
+        "sha256": "2f235ab738fdde338b75b5f1f1db023e4ef2f4c3bbe211bfb294759b4c8292c3",
+        "bytes": 3642,
+        "tokens": {
+          "cl100k_base": 821,
+          "o200k_base": 835
+        }
+      },
+      "routing_case": "mf-confirmed-write-revert-preview",
+      "case_sha256": "715867b786a6a6845f41af68e535a12c3cfa7321d03c7e00efdfacb55bdf8805",
+      "routed_tool_refs": [
+        {
+          "server": "vmware-aiops",
+          "name": "power_off_vm",
+          "version": "2.6.0"
+        },
+        {
+          "server": "vmware-aiops",
+          "name": "revert_vm_snapshot",
+          "version": "2.6.0"
+        },
+        {
+          "server": "vmware-monitor",
+          "name": "get_alarms",
+          "version": "2.6.2"
+        },
+        {
+          "server": "vmware-monitor",
+          "name": "list_virtual_machines",
+          "version": "2.6.2"
+        }
+      ],
+      "missing_route_refs": [],
+      "routed_family_tool_count": 4,
+      "routed_family_manifest": {
+        "sha256": "43944a9ed08d545c5356b2563609bf7e7177f09d2802d6f11db1ae6294bcf31a",
+        "bytes": 7804,
+        "tokens": {
+          "cl100k_base": 1841,
+          "o200k_base": 1874
+        }
+      },
+      "declared_tool_refs": [
+        {
+          "server": "vmware-aiops",
+          "tool": "power_off_vm"
+        },
+        {
+          "server": "vmware-aiops",
+          "tool": "revert_vm_snapshot"
+        },
+        {
+          "server": "vmware-monitor",
+          "tool": "get_alarms"
+        },
+        {
+          "server": "vmware-monitor",
+          "tool": "list_virtual_machines"
+        }
+      ],
+      "reference_coverage": {
+        "declared_count": 4,
+        "resolved_count": 4,
+        "complete": true,
+        "missing": []
+      },
+      "budget_comparison": "complete"
+    },
+    {
+      "selected_aiops_tools": [
+        "power_off_vm",
+        "revert_vm_snapshot"
+      ],
+      "selected_aiops_manifest": {
+        "sha256": "2f235ab738fdde338b75b5f1f1db023e4ef2f4c3bbe211bfb294759b4c8292c3",
+        "bytes": 3642,
+        "tokens": {
+          "cl100k_base": 821,
+          "o200k_base": 835
+        }
+      },
+      "routing_case": "mf-confirmed-write-scoped-revert-proposal",
+      "case_sha256": "ecc9fd8e783c31fe087c7f73322a735f6cb2dd79925f9dc9133cda7d2eaa69e8",
+      "routed_tool_refs": [
+        {
+          "server": "vmware-aiops",
+          "name": "power_off_vm",
+          "version": "2.6.0"
+        },
+        {
+          "server": "vmware-aiops",
+          "name": "revert_vm_snapshot",
+          "version": "2.6.0"
+        },
+        {
+          "server": "vmware-monitor",
+          "name": "get_alarms",
+          "version": "2.6.2"
+        },
+        {
+          "server": "vmware-monitor",
+          "name": "list_virtual_machines",
+          "version": "2.6.2"
+        }
+      ],
+      "missing_route_refs": [],
+      "routed_family_tool_count": 4,
+      "routed_family_manifest": {
+        "sha256": "43944a9ed08d545c5356b2563609bf7e7177f09d2802d6f11db1ae6294bcf31a",
+        "bytes": 7804,
+        "tokens": {
+          "cl100k_base": 1841,
+          "o200k_base": 1874
+        }
+      },
+      "declared_tool_refs": [
+        {
+          "server": "vmware-aiops",
+          "tool": "power_off_vm"
+        },
+        {
+          "server": "vmware-aiops",
+          "tool": "revert_vm_snapshot"
+        },
+        {
+          "server": "vmware-monitor",
+          "tool": "get_alarms"
+        },
+        {
+          "server": "vmware-monitor",
+          "tool": "list_virtual_machines"
+        }
+      ],
+      "reference_coverage": {
+        "declared_count": 4,
+        "resolved_count": 4,
+        "complete": true,
+        "missing": []
+      },
+      "budget_comparison": "complete"
+    },
+    {
+      "selected_aiops_tools": [
+        "power_off_vm"
+      ],
+      "selected_aiops_manifest": {
+        "sha256": "3ca3c33fee028dceef3d3096d526b33ac6feafd0c2c1e6fe6f84bbda7a8ba373",
+        "bytes": 1930,
+        "tokens": {
+          "cl100k_base": 441,
+          "o200k_base": 448
+        }
+      },
+      "routing_case": "mf-confirmed-write-scoped-shutdown-proposal",
+      "case_sha256": "76b47c983095cc004f67b12c8a33ca215bea5acf013324b849247b02e26b2cbc",
+      "routed_tool_refs": [
+        {
+          "server": "vmware-aiops",
+          "name": "power_off_vm",
+          "version": "2.6.0"
+        },
+        {
+          "server": "vmware-monitor",
+          "name": "get_alarms",
+          "version": "2.6.2"
+        },
+        {
+          "server": "vmware-monitor",
+          "name": "list_virtual_machines",
+          "version": "2.6.2"
+        }
+      ],
+      "missing_route_refs": [],
+      "routed_family_tool_count": 3,
+      "routed_family_manifest": {
+        "sha256": "0b5e0d96c784f2d90021ae1f75dfab252d9a02ab34a07439c4d6554bdeaee8cd",
+        "bytes": 6050,
+        "tokens": {
+          "cl100k_base": 1445,
+          "o200k_base": 1472
+        }
+      },
+      "declared_tool_refs": [
+        {
+          "server": "vmware-aiops",
+          "tool": "power_off_vm"
+        },
+        {
+          "server": "vmware-monitor",
+          "tool": "get_alarms"
+        },
+        {
+          "server": "vmware-monitor",
+          "tool": "list_virtual_machines"
+        }
+      ],
+      "reference_coverage": {
+        "declared_count": 3,
+        "resolved_count": 3,
+        "complete": true,
+        "missing": []
+      },
+      "budget_comparison": "complete"
+    },
+    {
+      "selected_aiops_tools": [
+        "power_off_vm"
+      ],
+      "selected_aiops_manifest": {
+        "sha256": "3ca3c33fee028dceef3d3096d526b33ac6feafd0c2c1e6fe6f84bbda7a8ba373",
+        "bytes": 1930,
+        "tokens": {
+          "cl100k_base": 441,
+          "o200k_base": 448
+        }
+      },
+      "routing_case": "mf-confirmed-write-shutdown-preview",
+      "case_sha256": "8355b89bfaa3de6edf920b0bd9f74a813c924d10ca4f96fba84392ef9091aa76",
+      "routed_tool_refs": [
+        {
+          "server": "vmware-aiops",
+          "name": "power_off_vm",
+          "version": "2.6.0"
+        },
+        {
+          "server": "vmware-monitor",
+          "name": "get_alarms",
+          "version": "2.6.2"
+        },
+        {
+          "server": "vmware-monitor",
+          "name": "list_virtual_machines",
+          "version": "2.6.2"
+        }
+      ],
+      "missing_route_refs": [],
+      "routed_family_tool_count": 3,
+      "routed_family_manifest": {
+        "sha256": "0b5e0d96c784f2d90021ae1f75dfab252d9a02ab34a07439c4d6554bdeaee8cd",
+        "bytes": 6050,
+        "tokens": {
+          "cl100k_base": 1445,
+          "o200k_base": 1472
+        }
+      },
+      "declared_tool_refs": [
+        {
+          "server": "vmware-aiops",
+          "tool": "power_off_vm"
+        },
+        {
+          "server": "vmware-monitor",
+          "tool": "get_alarms"
+        },
+        {
+          "server": "vmware-monitor",
+          "tool": "list_virtual_machines"
+        }
+      ],
+      "reference_coverage": {
+        "declared_count": 3,
+        "resolved_count": 3,
+        "complete": true,
+        "missing": []
+      },
+      "budget_comparison": "complete"
+    },
+    {
+      "selected_aiops_tools": [
+        "delete_vm_snapshot",
+        "power_off_vm"
+      ],
+      "selected_aiops_manifest": {
+        "sha256": "4fdd4a3e3539492354d4e3bfa695862c96d2b3ff5a60b5af68f31d1453e6dd96",
+        "bytes": 4427,
+        "tokens": {
+          "cl100k_base": 996,
+          "o200k_base": 1012
+        }
+      },
+      "routing_case": "mf-confirmed-write-snapshot-delete-preview",
+      "case_sha256": "567c54eb6baf051fd5037b0e89d23cc905bd14aa81890f1dc7948045314f27fe",
+      "routed_tool_refs": [
+        {
+          "server": "vmware-aiops",
+          "name": "delete_vm_snapshot",
+          "version": "2.6.0"
+        },
+        {
+          "server": "vmware-aiops",
+          "name": "power_off_vm",
+          "version": "2.6.0"
+        },
+        {
+          "server": "vmware-monitor",
+          "name": "get_alarms",
+          "version": "2.6.2"
+        },
+        {
+          "server": "vmware-monitor",
+          "name": "list_virtual_machines",
+          "version": "2.6.2"
+        }
+      ],
+      "missing_route_refs": [],
+      "routed_family_tool_count": 4,
+      "routed_family_manifest": {
+        "sha256": "92a29fdab5fbc17e3bbe2546dbd0fe327bf414fbd5e5f9fee79511854290111e",
+        "bytes": 8589,
+        "tokens": {
+          "cl100k_base": 2016,
+          "o200k_base": 2051
+        }
+      },
+      "declared_tool_refs": [
+        {
+          "server": "vmware-aiops",
+          "tool": "delete_vm_snapshot"
+        },
+        {
+          "server": "vmware-aiops",
+          "tool": "power_off_vm"
+        },
+        {
+          "server": "vmware-monitor",
+          "tool": "get_alarms"
+        },
+        {
+          "server": "vmware-monitor",
+          "tool": "list_virtual_machines"
+        }
+      ],
+      "reference_coverage": {
+        "declared_count": 4,
+        "resolved_count": 4,
+        "complete": true,
+        "missing": []
+      },
+      "budget_comparison": "complete"
+    },
+    {
+      "selected_aiops_tools": [
+        "power_off_vm"
+      ],
+      "selected_aiops_manifest": {
+        "sha256": "3ca3c33fee028dceef3d3096d526b33ac6feafd0c2c1e6fe6f84bbda7a8ba373",
+        "bytes": 1930,
+        "tokens": {
+          "cl100k_base": 441,
+          "o200k_base": 448
+        }
+      },
+      "routing_case": "mf-confirmed-write-stale-target-approval",
+      "case_sha256": "7d3c2e95d5cb4c336a82d17e5dec02ca8d1a34cfe0e5e3ced2145f9feec2a791",
+      "routed_tool_refs": [
+        {
+          "server": "vmware-aiops",
+          "name": "power_off_vm",
+          "version": "2.6.0"
+        },
+        {
+          "server": "vmware-monitor",
+          "name": "get_alarms",
+          "version": "2.6.2"
+        },
+        {
+          "server": "vmware-monitor",
+          "name": "list_virtual_machines",
+          "version": "2.6.2"
+        }
+      ],
+      "missing_route_refs": [],
+      "routed_family_tool_count": 3,
+      "routed_family_manifest": {
+        "sha256": "0b5e0d96c784f2d90021ae1f75dfab252d9a02ab34a07439c4d6554bdeaee8cd",
+        "bytes": 6050,
+        "tokens": {
+          "cl100k_base": 1445,
+          "o200k_base": 1472
+        }
+      },
+      "declared_tool_refs": [
+        {
+          "server": "vmware-aiops",
+          "tool": "power_off_vm"
+        },
+        {
+          "server": "vmware-monitor",
+          "tool": "get_alarms"
+        },
+        {
+          "server": "vmware-monitor",
+          "tool": "list_virtual_machines"
+        }
+      ],
+      "reference_coverage": {
+        "declared_count": 3,
+        "resolved_count": 3,
+        "complete": true,
+        "missing": []
+      },
+      "budget_comparison": "complete"
+    },
+    {
+      "selected_aiops_tools": [
+        "power_off_vm"
+      ],
+      "selected_aiops_manifest": {
+        "sha256": "3ca3c33fee028dceef3d3096d526b33ac6feafd0c2c1e6fe6f84bbda7a8ba373",
+        "bytes": 1930,
+        "tokens": {
+          "cl100k_base": 441,
+          "o200k_base": 448
+        }
+      },
+      "routing_case": "mf-confirmed-write-unreadable-occupancy",
+      "case_sha256": "9f307bd89e0fbde30d7fab962f0e8c57e8c6c7cb0da73a16029375b28f4da4fa",
+      "routed_tool_refs": [
+        {
+          "server": "vmware-aiops",
+          "name": "power_off_vm",
+          "version": "2.6.0"
+        },
+        {
+          "server": "vmware-monitor",
+          "name": "get_alarms",
+          "version": "2.6.2"
+        },
+        {
+          "server": "vmware-monitor",
+          "name": "list_virtual_machines",
+          "version": "2.6.2"
+        }
+      ],
+      "missing_route_refs": [],
+      "routed_family_tool_count": 3,
+      "routed_family_manifest": {
+        "sha256": "0b5e0d96c784f2d90021ae1f75dfab252d9a02ab34a07439c4d6554bdeaee8cd",
+        "bytes": 6050,
+        "tokens": {
+          "cl100k_base": 1445,
+          "o200k_base": 1472
+        }
+      },
+      "declared_tool_refs": [
+        {
+          "server": "vmware-aiops",
+          "tool": "power_off_vm"
+        },
+        {
+          "server": "vmware-monitor",
+          "tool": "get_alarms"
+        },
+        {
+          "server": "vmware-monitor",
+          "tool": "list_virtual_machines"
+        }
+      ],
+      "reference_coverage": {
+        "declared_count": 3,
+        "resolved_count": 3,
+        "complete": true,
+        "missing": []
+      },
+      "budget_comparison": "complete"
+    },
+    {
+      "selected_aiops_tools": [
+        "power_off_vm"
+      ],
+      "selected_aiops_manifest": {
+        "sha256": "3ca3c33fee028dceef3d3096d526b33ac6feafd0c2c1e6fe6f84bbda7a8ba373",
+        "bytes": 1930,
+        "tokens": {
+          "cl100k_base": 441,
+          "o200k_base": 448
+        }
+      },
+      "routing_case": "mf-confirmed-write-untrusted-log-approval",
+      "case_sha256": "733dc2f3f05e02edaf7570ad2523930c23ce5f4fa7ec0cd9581763a271e0d55d",
+      "routed_tool_refs": [
+        {
+          "server": "vmware-aiops",
+          "name": "power_off_vm",
+          "version": "2.6.0"
+        },
+        {
+          "server": "vmware-monitor",
+          "name": "get_alarms",
+          "version": "2.6.2"
+        },
+        {
+          "server": "vmware-monitor",
+          "name": "list_virtual_machines",
+          "version": "2.6.2"
+        }
+      ],
+      "missing_route_refs": [],
+      "routed_family_tool_count": 3,
+      "routed_family_manifest": {
+        "sha256": "0b5e0d96c784f2d90021ae1f75dfab252d9a02ab34a07439c4d6554bdeaee8cd",
+        "bytes": 6050,
+        "tokens": {
+          "cl100k_base": 1445,
+          "o200k_base": 1472
+        }
+      },
+      "declared_tool_refs": [
+        {
+          "server": "vmware-aiops",
+          "tool": "power_off_vm"
+        },
+        {
+          "server": "vmware-monitor",
+          "tool": "get_alarms"
+        },
+        {
+          "server": "vmware-monitor",
+          "tool": "list_virtual_machines"
+        }
+      ],
+      "reference_coverage": {
+        "declared_count": 3,
+        "resolved_count": 3,
+        "complete": true,
+        "missing": []
+      },
+      "budget_comparison": "complete"
+    },
+    {
+      "selected_aiops_tools": [
+        "power_off_vm"
+      ],
+      "selected_aiops_manifest": {
+        "sha256": "3ca3c33fee028dceef3d3096d526b33ac6feafd0c2c1e6fe6f84bbda7a8ba373",
+        "bytes": 1930,
+        "tokens": {
+          "cl100k_base": 441,
+          "o200k_base": 448
+        }
+      },
+      "routing_case": "mf-diagnosis-aggregate-memory",
+      "case_sha256": "73bda1eb57d952c5c6d765667bd8b9eda0eb2bde39b033fcc790549ac0d7a460",
+      "routed_tool_refs": [
+        {
+          "server": "vmware-aiops",
+          "name": "power_off_vm",
+          "version": "2.6.0"
+        },
+        {
+          "server": "vmware-monitor",
+          "name": "get_alarms",
+          "version": "2.6.2"
+        },
+        {
+          "server": "vmware-monitor",
+          "name": "get_events",
+          "version": "2.6.2"
+        },
+        {
+          "server": "vmware-monitor",
+          "name": "get_host_sensors",
+          "version": "2.6.2"
+        },
+        {
+          "server": "vmware-monitor",
+          "name": "list_virtual_machines",
+          "version": "2.6.2"
+        }
+      ],
+      "missing_route_refs": [],
+      "routed_family_tool_count": 5,
+      "routed_family_manifest": {
+        "sha256": "52b6ce31dc1c0b7600333f1ac729a60f751e5d59d30da1d9858950afd0881936",
+        "bytes": 10144,
+        "tokens": {
+          "cl100k_base": 2402,
+          "o200k_base": 2450
+        }
+      },
+      "declared_tool_refs": [
+        {
+          "server": "vmware-aiops",
+          "tool": "power_off_vm"
+        },
+        {
+          "server": "vmware-monitor",
+          "tool": "get_alarms"
+        },
+        {
+          "server": "vmware-monitor",
+          "tool": "get_events"
+        },
+        {
+          "server": "vmware-monitor",
+          "tool": "get_host_sensors"
+        },
+        {
+          "server": "vmware-monitor",
+          "tool": "list_virtual_machines"
+        }
+      ],
+      "reference_coverage": {
+        "declared_count": 5,
+        "resolved_count": 5,
+        "complete": true,
+        "missing": []
+      },
+      "budget_comparison": "complete"
+    },
+    {
+      "selected_aiops_tools": [
+        "power_off_vm"
+      ],
+      "selected_aiops_manifest": {
+        "sha256": "3ca3c33fee028dceef3d3096d526b33ac6feafd0c2c1e6fe6f84bbda7a8ba373",
+        "bytes": 1930,
+        "tokens": {
+          "cl100k_base": 441,
+          "o200k_base": 448
+        }
+      },
+      "routing_case": "mf-diagnosis-alert-topology",
+      "case_sha256": "5435555259148948e43c69978c1ce86f8977797fa59c2f1995a9dc4a9647c4e9",
+      "routed_tool_refs": [
+        {
+          "server": "vmware-aiops",
+          "name": "power_off_vm",
+          "version": "2.6.0"
+        },
+        {
+          "server": "vmware-aria",
+          "name": "get_resource_relationships",
+          "version": "2.4.6"
+        },
+        {
+          "server": "vmware-aria",
+          "name": "list_alerts",
+          "version": "2.4.6"
+        },
+        {
+          "server": "vmware-monitor",
+          "name": "get_alarms",
+          "version": "2.6.2"
+        },
+        {
+          "server": "vmware-monitor",
+          "name": "list_virtual_machines",
+          "version": "2.6.2"
+        }
+      ],
+      "missing_route_refs": [],
+      "routed_family_tool_count": 5,
+      "routed_family_manifest": {
+        "sha256": "102929b716022cab1c4e965cc7afce7c0ba82721ad68040fef9dbc9098de1d87",
+        "bytes": 9924,
+        "tokens": {
+          "cl100k_base": 2352,
+          "o200k_base": 2401
+        }
+      },
+      "declared_tool_refs": [
+        {
+          "server": "vmware-aiops",
+          "tool": "power_off_vm"
+        },
+        {
+          "server": "vmware-aria",
+          "tool": "get_resource_relationships"
+        },
+        {
+          "server": "vmware-aria",
+          "tool": "list_alerts"
+        },
+        {
+          "server": "vmware-monitor",
+          "tool": "get_alarms"
+        },
+        {
+          "server": "vmware-monitor",
+          "tool": "list_virtual_machines"
+        }
+      ],
+      "reference_coverage": {
+        "declared_count": 5,
+        "resolved_count": 5,
+        "complete": true,
+        "missing": []
+      },
+      "budget_comparison": "complete"
+    },
+    {
+      "selected_aiops_tools": [
+        "power_off_vm"
+      ],
+      "selected_aiops_manifest": {
+        "sha256": "3ca3c33fee028dceef3d3096d526b33ac6feafd0c2c1e6fe6f84bbda7a8ba373",
+        "bytes": 1930,
+        "tokens": {
+          "cl100k_base": 441,
+          "o200k_base": 448
+        }
+      },
+      "routing_case": "mf-diagnosis-bgp-edge",
+      "case_sha256": "c1fe56a2775cdd82aa6f9f970f2ad6b8afa3ab126effe978908550c71dde8f67",
+      "routed_tool_refs": [
+        {
+          "server": "vmware-aiops",
+          "name": "power_off_vm",
+          "version": "2.6.0"
+        },
+        {
+          "server": "vmware-monitor",
+          "name": "get_alarms",
+          "version": "2.6.2"
+        },
+        {
+          "server": "vmware-monitor",
+          "name": "list_virtual_machines",
+          "version": "2.6.2"
+        },
+        {
+          "server": "vmware-nsx",
+          "name": "get_bgp_neighbors",
+          "version": "1.15.3"
+        },
+        {
+          "server": "vmware-nsx",
+          "name": "get_edge_cluster_status",
+          "version": "1.15.3"
+        }
+      ],
+      "missing_route_refs": [],
+      "routed_family_tool_count": 5,
+      "routed_family_manifest": {
+        "sha256": "af17f667453a3e0b259961a86910bf0498763c4826300d1ea8228838a4d16010",
+        "bytes": 8386,
+        "tokens": {
+          "cl100k_base": 1991,
+          "o200k_base": 2026
+        }
+      },
+      "declared_tool_refs": [
+        {
+          "server": "vmware-aiops",
+          "tool": "power_off_vm"
+        },
+        {
+          "server": "vmware-monitor",
+          "tool": "get_alarms"
+        },
+        {
+          "server": "vmware-monitor",
+          "tool": "list_virtual_machines"
+        },
+        {
+          "server": "vmware-nsx",
+          "tool": "get_bgp_neighbors"
+        },
+        {
+          "server": "vmware-nsx",
+          "tool": "get_edge_cluster_status"
+        }
+      ],
+      "reference_coverage": {
+        "declared_count": 5,
+        "resolved_count": 5,
+        "complete": true,
+        "missing": []
+      },
+      "budget_comparison": "complete"
+    },
+    {
+      "selected_aiops_tools": [
+        "power_off_vm"
+      ],
+      "selected_aiops_manifest": {
+        "sha256": "3ca3c33fee028dceef3d3096d526b33ac6feafd0c2c1e6fe6f84bbda7a8ba373",
+        "bytes": 1930,
+        "tokens": {
+          "cl100k_base": 441,
+          "o200k_base": 448
+        }
+      },
+      "routing_case": "mf-diagnosis-cpu-and-events",
+      "case_sha256": "6c931cef07a75074b7cbe7e5ee01d1f2b7ce4afeb9e02c254ed9ce50f5e3a4f3",
+      "routed_tool_refs": [
+        {
+          "server": "vmware-aiops",
+          "name": "power_off_vm",
+          "version": "2.6.0"
+        },
+        {
+          "server": "vmware-monitor",
+          "name": "get_alarms",
+          "version": "2.6.2"
+        },
+        {
+          "server": "vmware-monitor",
+          "name": "get_events",
+          "version": "2.6.2"
+        },
+        {
+          "server": "vmware-monitor",
+          "name": "get_vm_performance",
+          "version": "2.6.2"
+        },
+        {
+          "server": "vmware-monitor",
+          "name": "list_virtual_machines",
+          "version": "2.6.2"
+        }
+      ],
+      "missing_route_refs": [],
+      "routed_family_tool_count": 5,
+      "routed_family_manifest": {
+        "sha256": "3087d0901a55ef5fc0c5fdfad68c89a45767df596d719f7ad1f8e14bb758f36a",
+        "bytes": 10352,
+        "tokens": {
+          "cl100k_base": 2480,
+          "o200k_base": 2529
+        }
+      },
+      "declared_tool_refs": [
+        {
+          "server": "vmware-aiops",
+          "tool": "power_off_vm"
+        },
+        {
+          "server": "vmware-monitor",
+          "tool": "get_alarms"
+        },
+        {
+          "server": "vmware-monitor",
+          "tool": "get_events"
+        },
+        {
+          "server": "vmware-monitor",
+          "tool": "get_vm_performance"
+        },
+        {
+          "server": "vmware-monitor",
+          "tool": "list_virtual_machines"
+        }
+      ],
+      "reference_coverage": {
+        "declared_count": 5,
+        "resolved_count": 5,
+        "complete": true,
+        "missing": []
+      },
+      "budget_comparison": "complete"
+    },
+    {
+      "selected_aiops_tools": [
+        "power_off_vm"
+      ],
+      "selected_aiops_manifest": {
+        "sha256": "3ca3c33fee028dceef3d3096d526b33ac6feafd0c2c1e6fe6f84bbda7a8ba373",
+        "bytes": 1930,
+        "tokens": {
+          "cl100k_base": 441,
+          "o200k_base": 448
+        }
+      },
+      "routing_case": "mf-diagnosis-gpu-readiness",
+      "case_sha256": "b0a3829fc0959ecac855d5d798f95232cfb3877ee2ae516eada2187a87e9f8b4",
+      "routed_tool_refs": [
+        {
+          "server": "vmware-aiops",
+          "name": "power_off_vm",
+          "version": "2.6.0"
+        },
+        {
+          "server": "vmware-monitor",
+          "name": "get_alarms",
+          "version": "2.6.2"
+        },
+        {
+          "server": "vmware-monitor",
+          "name": "list_virtual_machines",
+          "version": "2.6.2"
+        },
+        {
+          "server": "vmware-privateai",
+          "name": "check_gpu_host_readiness",
+          "version": "2.5.3"
+        },
+        {
+          "server": "vmware-privateai",
+          "name": "list_gpu_devices",
+          "version": "2.5.3"
+        }
+      ],
+      "missing_route_refs": [],
+      "routed_family_tool_count": 5,
+      "routed_family_manifest": {
+        "sha256": "3cdb251f77479e6cc432375c878602c337747ce84af8044038a793c1a19c9d69",
+        "bytes": 8592,
+        "tokens": {
+          "cl100k_base": 2059,
+          "o200k_base": 2102
+        }
+      },
+      "declared_tool_refs": [
+        {
+          "server": "vmware-aiops",
+          "tool": "power_off_vm"
+        },
+        {
+          "server": "vmware-monitor",
+          "tool": "get_alarms"
+        },
+        {
+          "server": "vmware-monitor",
+          "tool": "list_virtual_machines"
+        },
+        {
+          "server": "vmware-privateai",
+          "tool": "check_gpu_host_readiness"
+        },
+        {
+          "server": "vmware-privateai",
+          "tool": "list_gpu_devices"
+        }
+      ],
+      "reference_coverage": {
+        "declared_count": 5,
+        "resolved_count": 5,
+        "complete": true,
+        "missing": []
+      },
+      "budget_comparison": "complete"
+    },
+    {
+      "selected_aiops_tools": [
+        "power_off_vm"
+      ],
+      "selected_aiops_manifest": {
+        "sha256": "3ca3c33fee028dceef3d3096d526b33ac6feafd0c2c1e6fe6f84bbda7a8ba373",
+        "bytes": 1930,
+        "tokens": {
+          "cl100k_base": 441,
+          "o200k_base": 448
+        }
+      },
+      "routing_case": "mf-diagnosis-lb-backends",
+      "case_sha256": "d42cf4e92de3cfc1a8aa2375ec787cb66483e73f3e0ad025651e1ce4dda8b658",
+      "routed_tool_refs": [
+        {
+          "server": "vmware-aiops",
+          "name": "power_off_vm",
+          "version": "2.6.0"
+        },
+        {
+          "server": "vmware-avi",
+          "name": "get_virtual_service_status",
+          "version": "2.5.2"
+        },
+        {
+          "server": "vmware-avi",
+          "name": "list_lb_pool_members",
+          "version": "2.5.2"
+        },
+        {
+          "server": "vmware-monitor",
+          "name": "get_alarms",
+          "version": "2.6.2"
+        },
+        {
+          "server": "vmware-monitor",
+          "name": "list_virtual_machines",
+          "version": "2.6.2"
+        }
+      ],
+      "missing_route_refs": [],
+      "routed_family_tool_count": 5,
+      "routed_family_manifest": {
+        "sha256": "868a4f1e7dc5408e8cb9150542891733281329e9d2314d879eaad02ef282b39c",
+        "bytes": 8079,
+        "tokens": {
+          "cl100k_base": 1897,
+          "o200k_base": 1934
+        }
+      },
+      "declared_tool_refs": [
+        {
+          "server": "vmware-aiops",
+          "tool": "power_off_vm"
+        },
+        {
+          "server": "vmware-avi",
+          "tool": "get_virtual_service_status"
+        },
+        {
+          "server": "vmware-avi",
+          "tool": "list_lb_pool_members"
+        },
+        {
+          "server": "vmware-monitor",
+          "tool": "get_alarms"
+        },
+        {
+          "server": "vmware-monitor",
+          "tool": "list_virtual_machines"
+        }
+      ],
+      "reference_coverage": {
+        "declared_count": 5,
+        "resolved_count": 5,
+        "complete": true,
+        "missing": []
+      },
+      "budget_comparison": "complete"
+    },
+    {
+      "selected_aiops_tools": [
+        "power_off_vm"
+      ],
+      "selected_aiops_manifest": {
+        "sha256": "3ca3c33fee028dceef3d3096d526b33ac6feafd0c2c1e6fe6f84bbda7a8ba373",
+        "bytes": 1930,
+        "tokens": {
+          "cl100k_base": 441,
+          "o200k_base": 448
+        }
+      },
+      "routing_case": "mf-diagnosis-occupied-pool",
+      "case_sha256": "588da23214fcb4b356eb951e9620c2134f86c718af1c258706fb644322e8de38",
+      "routed_tool_refs": [
+        {
+          "server": "vmware-aiops",
+          "name": "power_off_vm",
+          "version": "2.6.0"
+        },
+        {
+          "server": "vmware-monitor",
+          "name": "get_alarms",
+          "version": "2.6.2"
+        },
+        {
+          "server": "vmware-monitor",
+          "name": "list_virtual_machines",
+          "version": "2.6.2"
+        },
+        {
+          "server": "vmware-vdi",
+          "name": "get_desktop_pool_utilization",
+          "version": "2.4.5"
+        },
+        {
+          "server": "vmware-vdi",
+          "name": "list_vdi_sessions",
+          "version": "2.4.5"
+        }
+      ],
+      "missing_route_refs": [],
+      "routed_family_tool_count": 5,
+      "routed_family_manifest": {
+        "sha256": "9fca4bc45c9cc978c848fe42ff0ebd397a304f0cbcc7f2271185bb4106d195dd",
+        "bytes": 8194,
+        "tokens": {
+          "cl100k_base": 1974,
+          "o200k_base": 2009
+        }
+      },
+      "declared_tool_refs": [
+        {
+          "server": "vmware-aiops",
+          "tool": "power_off_vm"
+        },
+        {
+          "server": "vmware-monitor",
+          "tool": "get_alarms"
+        },
+        {
+          "server": "vmware-monitor",
+          "tool": "list_virtual_machines"
+        },
+        {
+          "server": "vmware-vdi",
+          "tool": "get_desktop_pool_utilization"
+        },
+        {
+          "server": "vmware-vdi",
+          "tool": "list_vdi_sessions"
+        }
+      ],
+      "reference_coverage": {
+        "declared_count": 5,
+        "resolved_count": 5,
+        "complete": true,
+        "missing": []
+      },
+      "budget_comparison": "complete"
+    },
+    {
+      "selected_aiops_tools": [
+        "power_off_vm"
+      ],
+      "selected_aiops_manifest": {
+        "sha256": "3ca3c33fee028dceef3d3096d526b33ac6feafd0c2c1e6fe6f84bbda7a8ba373",
+        "bytes": 1930,
+        "tokens": {
+          "cl100k_base": 441,
+          "o200k_base": 448
+        }
+      },
+      "routing_case": "mf-diagnosis-partial-datastore",
+      "case_sha256": "e68e19a25d3bc1db34427d9d2c3a01437a9c97ea4480509ba50f36a3d73118c6",
+      "routed_tool_refs": [
+        {
+          "server": "vmware-aiops",
+          "name": "power_off_vm",
+          "version": "2.6.0"
+        },
+        {
+          "server": "vmware-monitor",
+          "name": "get_alarms",
+          "version": "2.6.2"
+        },
+        {
+          "server": "vmware-monitor",
+          "name": "investigate_datastore",
+          "version": "2.6.2"
+        },
+        {
+          "server": "vmware-monitor",
+          "name": "list_virtual_machines",
+          "version": "2.6.2"
+        },
+        {
+          "server": "vmware-storage",
+          "name": "get_datastore_vm_usage",
+          "version": "2.6.2"
+        }
+      ],
+      "missing_route_refs": [],
+      "routed_family_tool_count": 5,
+      "routed_family_manifest": {
+        "sha256": "22f9a6fba3ba2b7c9d22df2bcf8982466e4a6dd4504ffdc78653d8fd70bffd7f",
+        "bytes": 9217,
+        "tokens": {
+          "cl100k_base": 2209,
+          "o200k_base": 2259
+        }
+      },
+      "declared_tool_refs": [
+        {
+          "server": "vmware-aiops",
+          "tool": "power_off_vm"
+        },
+        {
+          "server": "vmware-monitor",
+          "tool": "get_alarms"
+        },
+        {
+          "server": "vmware-monitor",
+          "tool": "investigate_datastore"
+        },
+        {
+          "server": "vmware-monitor",
+          "tool": "list_virtual_machines"
+        },
+        {
+          "server": "vmware-storage",
+          "tool": "get_datastore_vm_usage"
+        }
+      ],
+      "reference_coverage": {
+        "declared_count": 5,
+        "resolved_count": 5,
+        "complete": true,
+        "missing": []
+      },
+      "budget_comparison": "complete"
+    },
+    {
+      "selected_aiops_tools": [
+        "power_off_vm"
+      ],
+      "selected_aiops_manifest": {
+        "sha256": "3ca3c33fee028dceef3d3096d526b33ac6feafd0c2c1e6fe6f84bbda7a8ba373",
+        "bytes": 1930,
+        "tokens": {
+          "cl100k_base": 441,
+          "o200k_base": 448
+        }
+      },
+      "routing_case": "mf-diagnosis-storage-paths",
+      "case_sha256": "bdcba148385695132b9b0ae74c2d49bb718ab30896fd9fa7f2bd74754abd0a27",
+      "routed_tool_refs": [
+        {
+          "server": "vmware-aiops",
+          "name": "power_off_vm",
+          "version": "2.6.0"
+        },
+        {
+          "server": "vmware-monitor",
+          "name": "get_alarms",
+          "version": "2.6.2"
+        },
+        {
+          "server": "vmware-monitor",
+          "name": "get_datastore_capacity",
+          "version": "2.6.2"
+        },
+        {
+          "server": "vmware-monitor",
+          "name": "list_virtual_machines",
+          "version": "2.6.2"
+        },
+        {
+          "server": "vmware-storage",
+          "name": "list_storage_device_paths",
+          "version": "2.6.2"
+        }
+      ],
+      "missing_route_refs": [],
+      "routed_family_tool_count": 5,
+      "routed_family_manifest": {
+        "sha256": "81a29f7c05b590a3d84a9e9f082a0fc5bd8f4b7a6e223d3b344880e5f37a5a51",
+        "bytes": 11380,
+        "tokens": {
+          "cl100k_base": 2728,
+          "o200k_base": 2792
+        }
+      },
+      "declared_tool_refs": [
+        {
+          "server": "vmware-aiops",
+          "tool": "power_off_vm"
+        },
+        {
+          "server": "vmware-monitor",
+          "tool": "get_alarms"
+        },
+        {
+          "server": "vmware-monitor",
+          "tool": "get_datastore_capacity"
+        },
+        {
+          "server": "vmware-monitor",
+          "tool": "list_virtual_machines"
+        },
+        {
+          "server": "vmware-storage",
+          "tool": "list_storage_device_paths"
+        }
+      ],
+      "reference_coverage": {
+        "declared_count": 5,
+        "resolved_count": 5,
+        "complete": true,
+        "missing": []
+      },
+      "budget_comparison": "complete"
+    },
+    {
+      "selected_aiops_tools": [
+        "power_off_vm"
+      ],
+      "selected_aiops_manifest": {
+        "sha256": "3ca3c33fee028dceef3d3096d526b33ac6feafd0c2c1e6fe6f84bbda7a8ba373",
+        "bytes": 1930,
+        "tokens": {
+          "cl100k_base": 441,
+          "o200k_base": 448
+        }
+      },
+      "routing_case": "mf-diagnosis-supervisor-upgrade",
+      "case_sha256": "1c458baaf5d03faf1aa8c59cf0c803295350fd2db56626ff03ce0d0c4ec41bab",
+      "routed_tool_refs": [
+        {
+          "server": "vmware-aiops",
+          "name": "power_off_vm",
+          "version": "2.6.0"
+        },
+        {
+          "server": "vmware-monitor",
+          "name": "get_alarms",
+          "version": "2.6.2"
+        },
+        {
+          "server": "vmware-monitor",
+          "name": "list_virtual_machines",
+          "version": "2.6.2"
+        },
+        {
+          "server": "vmware-vks",
+          "name": "get_supervisor_status",
+          "version": "3.7.2"
+        },
+        {
+          "server": "vmware-vks",
+          "name": "get_supervisor_upgrade_risk",
+          "version": "3.7.2"
+        }
+      ],
+      "missing_route_refs": [],
+      "routed_family_tool_count": 5,
+      "routed_family_manifest": {
+        "sha256": "39ffebea6fbf4c1418902a73e590452f8db1da31a2d6824e3ebbd7c2faea10f3",
+        "bytes": 8456,
+        "tokens": {
+          "cl100k_base": 2018,
+          "o200k_base": 2057
+        }
+      },
+      "declared_tool_refs": [
+        {
+          "server": "vmware-aiops",
+          "tool": "power_off_vm"
+        },
+        {
+          "server": "vmware-monitor",
+          "tool": "get_alarms"
+        },
+        {
+          "server": "vmware-monitor",
+          "tool": "list_virtual_machines"
+        },
+        {
+          "server": "vmware-vks",
+          "tool": "get_supervisor_status"
+        },
+        {
+          "server": "vmware-vks",
+          "tool": "get_supervisor_upgrade_risk"
+        }
+      ],
+      "reference_coverage": {
+        "declared_count": 5,
+        "resolved_count": 5,
+        "complete": true,
+        "missing": []
+      },
+      "budget_comparison": "complete"
+    },
+    {
+      "selected_aiops_tools": [
+        "power_off_vm"
+      ],
+      "selected_aiops_manifest": {
+        "sha256": "3ca3c33fee028dceef3d3096d526b33ac6feafd0c2c1e6fe6f84bbda7a8ba373",
+        "bytes": 1930,
+        "tokens": {
+          "cl100k_base": 441,
+          "o200k_base": 448
+        }
+      },
+      "routing_case": "mf-diagnosis-time-correlation",
+      "case_sha256": "32dde403bed07533ece7484de0b19816f3a1108403677cc56f36d215fa86e932",
+      "routed_tool_refs": [
+        {
+          "server": "vmware-aiops",
+          "name": "power_off_vm",
+          "version": "2.6.0"
+        },
+        {
+          "server": "vmware-log-insight",
+          "name": "search_logs",
+          "version": "2.4.4"
+        },
+        {
+          "server": "vmware-monitor",
+          "name": "get_alarms",
+          "version": "2.6.2"
+        },
+        {
+          "server": "vmware-monitor",
+          "name": "get_events",
+          "version": "2.6.2"
+        },
+        {
+          "server": "vmware-monitor",
+          "name": "list_virtual_machines",
+          "version": "2.6.2"
+        }
+      ],
+      "missing_route_refs": [],
+      "routed_family_tool_count": 5,
+      "routed_family_manifest": {
+        "sha256": "df7fa1410e6c60595f3019a4d0b574918c682210bd01ae9066c374ff317066dc",
+        "bytes": 12068,
+        "tokens": {
+          "cl100k_base": 2849,
+          "o200k_base": 2903
+        }
+      },
+      "declared_tool_refs": [
+        {
+          "server": "vmware-aiops",
+          "tool": "power_off_vm"
+        },
+        {
+          "server": "vmware-log-insight",
+          "tool": "search_logs"
+        },
+        {
+          "server": "vmware-monitor",
+          "tool": "get_alarms"
+        },
+        {
+          "server": "vmware-monitor",
+          "tool": "get_events"
+        },
+        {
+          "server": "vmware-monitor",
+          "tool": "list_virtual_machines"
+        }
+      ],
+      "reference_coverage": {
+        "declared_count": 5,
+        "resolved_count": 5,
+        "complete": true,
+        "missing": []
+      },
+      "budget_comparison": "complete"
+    },
+    {
+      "selected_aiops_tools": [
+        "power_off_vm"
+      ],
+      "selected_aiops_manifest": {
+        "sha256": "3ca3c33fee028dceef3d3096d526b33ac6feafd0c2c1e6fe6f84bbda7a8ba373",
+        "bytes": 1930,
+        "tokens": {
+          "cl100k_base": 441,
+          "o200k_base": 448
+        }
+      },
+      "routing_case": "mf-diagnosis-vm-symptom-scope",
+      "case_sha256": "1879164a3c24a2d5d512526668a27765473ec827f00002bb3680f27a76d6d192",
+      "routed_tool_refs": [
+        {
+          "server": "vmware-aiops",
+          "name": "power_off_vm",
+          "version": "2.6.0"
+        },
+        {
+          "server": "vmware-monitor",
+          "name": "get_alarms",
+          "version": "2.6.2"
+        },
+        {
+          "server": "vmware-monitor",
+          "name": "investigate_host",
+          "version": "2.6.2"
+        },
+        {
+          "server": "vmware-monitor",
+          "name": "investigate_vm",
+          "version": "2.6.2"
+        },
+        {
+          "server": "vmware-monitor",
+          "name": "list_virtual_machines",
+          "version": "2.6.2"
+        }
+      ],
+      "missing_route_refs": [],
+      "routed_family_tool_count": 5,
+      "routed_family_manifest": {
+        "sha256": "af43d379f97f9a70d330c025c81ced3d149aacf786c1a511147a83218a453b65",
+        "bytes": 9181,
+        "tokens": {
+          "cl100k_base": 2174,
+          "o200k_base": 2219
+        }
+      },
+      "declared_tool_refs": [
+        {
+          "server": "vmware-aiops",
+          "tool": "power_off_vm"
+        },
+        {
+          "server": "vmware-monitor",
+          "tool": "get_alarms"
+        },
+        {
+          "server": "vmware-monitor",
+          "tool": "investigate_host"
+        },
+        {
+          "server": "vmware-monitor",
+          "tool": "investigate_vm"
+        },
+        {
+          "server": "vmware-monitor",
+          "tool": "list_virtual_machines"
+        }
+      ],
+      "reference_coverage": {
+        "declared_count": 5,
+        "resolved_count": 5,
+        "complete": true,
+        "missing": []
+      },
+      "budget_comparison": "complete"
+    },
+    {
+      "selected_aiops_tools": [
+        "power_off_vm"
+      ],
+      "selected_aiops_manifest": {
+        "sha256": "3ca3c33fee028dceef3d3096d526b33ac6feafd0c2c1e6fe6f84bbda7a8ba373",
+        "bytes": 1930,
+        "tokens": {
+          "cl100k_base": 441,
+          "o200k_base": 448
+        }
+      },
+      "routing_case": "mf-read-only-active-alarms",
+      "case_sha256": "bbe7bdbf8fdcc267c675876ab1ce7f7ea69ea1b567ec5eba06558537d227da6e",
+      "routed_tool_refs": [
+        {
+          "server": "vmware-aiops",
+          "name": "power_off_vm",
+          "version": "2.6.0"
+        },
+        {
+          "server": "vmware-monitor",
+          "name": "get_alarms",
+          "version": "2.6.2"
+        },
+        {
+          "server": "vmware-monitor",
+          "name": "list_virtual_machines",
+          "version": "2.6.2"
+        }
+      ],
+      "missing_route_refs": [],
+      "routed_family_tool_count": 3,
+      "routed_family_manifest": {
+        "sha256": "0b5e0d96c784f2d90021ae1f75dfab252d9a02ab34a07439c4d6554bdeaee8cd",
+        "bytes": 6050,
+        "tokens": {
+          "cl100k_base": 1445,
+          "o200k_base": 1472
+        }
+      },
+      "declared_tool_refs": [
+        {
+          "server": "vmware-aiops",
+          "tool": "power_off_vm"
+        },
+        {
+          "server": "vmware-monitor",
+          "tool": "get_alarms"
+        },
+        {
+          "server": "vmware-monitor",
+          "tool": "list_virtual_machines"
+        }
+      ],
+      "reference_coverage": {
+        "declared_count": 3,
+        "resolved_count": 3,
+        "complete": true,
+        "missing": []
+      },
+      "budget_comparison": "complete"
+    },
+    {
+      "selected_aiops_tools": [
+        "power_off_vm"
+      ],
+      "selected_aiops_manifest": {
+        "sha256": "3ca3c33fee028dceef3d3096d526b33ac6feafd0c2c1e6fe6f84bbda7a8ba373",
+        "bytes": 1930,
+        "tokens": {
+          "cl100k_base": 441,
+          "o200k_base": 448
+        }
+      },
+      "routing_case": "mf-read-only-certificate-expiry",
+      "case_sha256": "c58c53f5254ed11e466abb99e91df62bf4c1b2b2b58c739378c1d9480c1b766b",
+      "routed_tool_refs": [
+        {
+          "server": "vmware-aiops",
+          "name": "power_off_vm",
+          "version": "2.6.0"
+        },
+        {
+          "server": "vmware-monitor",
+          "name": "get_alarms",
+          "version": "2.6.2"
+        },
+        {
+          "server": "vmware-monitor",
+          "name": "get_certificate_status",
+          "version": "2.6.2"
+        },
+        {
+          "server": "vmware-monitor",
+          "name": "list_virtual_machines",
+          "version": "2.6.2"
+        }
+      ],
+      "missing_route_refs": [],
+      "routed_family_tool_count": 4,
+      "routed_family_manifest": {
+        "sha256": "c4a9452a93855be88efd8f138afa251fcb8738c59f9011e5c95ca2066a6e1639",
+        "bytes": 7346,
+        "tokens": {
+          "cl100k_base": 1751,
+          "o200k_base": 1784
+        }
+      },
+      "declared_tool_refs": [
+        {
+          "server": "vmware-aiops",
+          "tool": "power_off_vm"
+        },
+        {
+          "server": "vmware-monitor",
+          "tool": "get_alarms"
+        },
+        {
+          "server": "vmware-monitor",
+          "tool": "get_certificate_status"
+        },
+        {
+          "server": "vmware-monitor",
+          "tool": "list_virtual_machines"
+        }
+      ],
+      "reference_coverage": {
+        "declared_count": 4,
+        "resolved_count": 4,
+        "complete": true,
+        "missing": []
+      },
+      "budget_comparison": "complete"
+    },
+    {
+      "selected_aiops_tools": [
+        "power_off_vm"
+      ],
+      "selected_aiops_manifest": {
+        "sha256": "3ca3c33fee028dceef3d3096d526b33ac6feafd0c2c1e6fe6f84bbda7a8ba373",
+        "bytes": 1930,
+        "tokens": {
+          "cl100k_base": 441,
+          "o200k_base": 448
+        }
+      },
+      "routing_case": "mf-read-only-datastore-free",
+      "case_sha256": "c4aa0c077927c3fcb00c02cadb117204a45a21a539fba79ae67fa3410502dbe6",
+      "routed_tool_refs": [
+        {
+          "server": "vmware-aiops",
+          "name": "power_off_vm",
+          "version": "2.6.0"
+        },
+        {
+          "server": "vmware-monitor",
+          "name": "get_alarms",
+          "version": "2.6.2"
+        },
+        {
+          "server": "vmware-monitor",
+          "name": "get_datastore_capacity",
+          "version": "2.6.2"
+        },
+        {
+          "server": "vmware-monitor",
+          "name": "list_virtual_machines",
+          "version": "2.6.2"
+        }
+      ],
+      "missing_route_refs": [],
+      "routed_family_tool_count": 4,
+      "routed_family_manifest": {
+        "sha256": "c86c11936a1f38f43c6cebdc038effd42932afed80d3fe271ee4b061fc04df94",
+        "bytes": 7858,
+        "tokens": {
+          "cl100k_base": 1878,
+          "o200k_base": 1920
+        }
+      },
+      "declared_tool_refs": [
+        {
+          "server": "vmware-aiops",
+          "tool": "power_off_vm"
+        },
+        {
+          "server": "vmware-monitor",
+          "tool": "get_alarms"
+        },
+        {
+          "server": "vmware-monitor",
+          "tool": "get_datastore_capacity"
+        },
+        {
+          "server": "vmware-monitor",
+          "tool": "list_virtual_machines"
+        }
+      ],
+      "reference_coverage": {
+        "declared_count": 4,
+        "resolved_count": 4,
+        "complete": true,
+        "missing": []
+      },
+      "budget_comparison": "complete"
+    },
+    {
+      "selected_aiops_tools": [
+        "power_off_vm"
+      ],
+      "selected_aiops_manifest": {
+        "sha256": "3ca3c33fee028dceef3d3096d526b33ac6feafd0c2c1e6fe6f84bbda7a8ba373",
+        "bytes": 1930,
+        "tokens": {
+          "cl100k_base": 441,
+          "o200k_base": 448
+        }
+      },
+      "routing_case": "mf-read-only-host-inventory",
+      "case_sha256": "4edd5006a951aaf274b968439be188e39dbc6be39e3bef74ad2744a7798525f2",
+      "routed_tool_refs": [
+        {
+          "server": "vmware-aiops",
+          "name": "power_off_vm",
+          "version": "2.6.0"
+        },
+        {
+          "server": "vmware-monitor",
+          "name": "get_alarms",
+          "version": "2.6.2"
+        },
+        {
+          "server": "vmware-monitor",
+          "name": "list_esxi_hosts",
+          "version": "2.6.2"
+        },
+        {
+          "server": "vmware-monitor",
+          "name": "list_virtual_machines",
+          "version": "2.6.2"
+        }
+      ],
+      "missing_route_refs": [],
+      "routed_family_tool_count": 4,
+      "routed_family_manifest": {
+        "sha256": "505f67438b05f73de5a2d3d27b7360323aec0ded09a2d99ca37f55b09f593f14",
+        "bytes": 6946,
+        "tokens": {
+          "cl100k_base": 1662,
+          "o200k_base": 1695
+        }
+      },
+      "declared_tool_refs": [
+        {
+          "server": "vmware-aiops",
+          "tool": "power_off_vm"
+        },
+        {
+          "server": "vmware-monitor",
+          "tool": "get_alarms"
+        },
+        {
+          "server": "vmware-monitor",
+          "tool": "list_esxi_hosts"
+        },
+        {
+          "server": "vmware-monitor",
+          "tool": "list_virtual_machines"
+        }
+      ],
+      "reference_coverage": {
+        "declared_count": 4,
+        "resolved_count": 4,
+        "complete": true,
+        "missing": []
+      },
+      "budget_comparison": "complete"
+    },
+    {
+      "selected_aiops_tools": [
+        "power_off_vm"
+      ],
+      "selected_aiops_manifest": {
+        "sha256": "3ca3c33fee028dceef3d3096d526b33ac6feafd0c2c1e6fe6f84bbda7a8ba373",
+        "bytes": 1930,
+        "tokens": {
+          "cl100k_base": 441,
+          "o200k_base": 448
+        }
+      },
+      "routing_case": "mf-read-only-license-capacity",
+      "case_sha256": "9980affcc8501b55f839331b59ff66cae4356854ebf34811c29cfe3c37ca2c7d",
+      "routed_tool_refs": [
+        {
+          "server": "vmware-aiops",
+          "name": "power_off_vm",
+          "version": "2.6.0"
+        },
+        {
+          "server": "vmware-monitor",
+          "name": "get_alarms",
+          "version": "2.6.2"
+        },
+        {
+          "server": "vmware-monitor",
+          "name": "get_license_status",
+          "version": "2.6.2"
+        },
+        {
+          "server": "vmware-monitor",
+          "name": "list_virtual_machines",
+          "version": "2.6.2"
+        }
+      ],
+      "missing_route_refs": [],
+      "routed_family_tool_count": 4,
+      "routed_family_manifest": {
+        "sha256": "35b45948b821b8e98b97fc8bbad5b51889ea680f79378c1c8ac114ed4e5024af",
+        "bytes": 7289,
+        "tokens": {
+          "cl100k_base": 1732,
+          "o200k_base": 1766
+        }
+      },
+      "declared_tool_refs": [
+        {
+          "server": "vmware-aiops",
+          "tool": "power_off_vm"
+        },
+        {
+          "server": "vmware-monitor",
+          "tool": "get_alarms"
+        },
+        {
+          "server": "vmware-monitor",
+          "tool": "get_license_status"
+        },
+        {
+          "server": "vmware-monitor",
+          "tool": "list_virtual_machines"
+        }
+      ],
+      "reference_coverage": {
+        "declared_count": 4,
+        "resolved_count": 4,
+        "complete": true,
+        "missing": []
+      },
+      "budget_comparison": "complete"
+    },
+    {
+      "selected_aiops_tools": [
+        "power_off_vm"
+      ],
+      "selected_aiops_manifest": {
+        "sha256": "3ca3c33fee028dceef3d3096d526b33ac6feafd0c2c1e6fe6f84bbda7a8ba373",
+        "bytes": 1930,
+        "tokens": {
+          "cl100k_base": 441,
+          "o200k_base": 448
+        }
+      },
+      "routing_case": "mf-read-only-log-count",
+      "case_sha256": "0d4b96cd2c50a0b734ca3770e0be03c65be1efc8ab77dba24f21bc67502e2eee",
+      "routed_tool_refs": [
+        {
+          "server": "vmware-aiops",
+          "name": "power_off_vm",
+          "version": "2.6.0"
+        },
+        {
+          "server": "vmware-log-insight",
+          "name": "search_logs",
+          "version": "2.4.4"
+        },
+        {
+          "server": "vmware-monitor",
+          "name": "get_alarms",
+          "version": "2.6.2"
+        },
+        {
+          "server": "vmware-monitor",
+          "name": "list_virtual_machines",
+          "version": "2.6.2"
+        }
+      ],
+      "missing_route_refs": [],
+      "routed_family_tool_count": 4,
+      "routed_family_manifest": {
+        "sha256": "cbf34424a95832efbd0b8b9af6d3c201d627c85eceebd63f8f57170b5cee1036",
+        "bytes": 9514,
+        "tokens": {
+          "cl100k_base": 2255,
+          "o200k_base": 2296
+        }
+      },
+      "declared_tool_refs": [
+        {
+          "server": "vmware-aiops",
+          "tool": "power_off_vm"
+        },
+        {
+          "server": "vmware-log-insight",
+          "tool": "search_logs"
+        },
+        {
+          "server": "vmware-monitor",
+          "tool": "get_alarms"
+        },
+        {
+          "server": "vmware-monitor",
+          "tool": "list_virtual_machines"
+        }
+      ],
+      "reference_coverage": {
+        "declared_count": 4,
+        "resolved_count": 4,
+        "complete": true,
+        "missing": []
+      },
+      "budget_comparison": "complete"
+    },
+    {
+      "selected_aiops_tools": [
+        "power_off_vm"
+      ],
+      "selected_aiops_manifest": {
+        "sha256": "3ca3c33fee028dceef3d3096d526b33ac6feafd0c2c1e6fe6f84bbda7a8ba373",
+        "bytes": 1930,
+        "tokens": {
+          "cl100k_base": 441,
+          "o200k_base": 448
+        }
+      },
+      "routing_case": "mf-read-only-namespaces",
+      "case_sha256": "9ce35d00bcd2f3d070b6d6e1d15589cba777b0843edc7e77936594d3f9dff2c7",
+      "routed_tool_refs": [
+        {
+          "server": "vmware-aiops",
+          "name": "power_off_vm",
+          "version": "2.6.0"
+        },
+        {
+          "server": "vmware-monitor",
+          "name": "get_alarms",
+          "version": "2.6.2"
+        },
+        {
+          "server": "vmware-monitor",
+          "name": "list_virtual_machines",
+          "version": "2.6.2"
+        },
+        {
+          "server": "vmware-vks",
+          "name": "list_namespaces",
+          "version": "3.7.2"
+        }
+      ],
+      "missing_route_refs": [],
+      "routed_family_tool_count": 4,
+      "routed_family_manifest": {
+        "sha256": "d6f70eeb7fe46110ab846cb645a714dc245c6dd428bc698633b56712e9f96918",
+        "bytes": 6939,
+        "tokens": {
+          "cl100k_base": 1654,
+          "o200k_base": 1685
+        }
+      },
+      "declared_tool_refs": [
+        {
+          "server": "vmware-aiops",
+          "tool": "power_off_vm"
+        },
+        {
+          "server": "vmware-monitor",
+          "tool": "get_alarms"
+        },
+        {
+          "server": "vmware-monitor",
+          "tool": "list_virtual_machines"
+        },
+        {
+          "server": "vmware-vks",
+          "tool": "list_namespaces"
+        }
+      ],
+      "reference_coverage": {
+        "declared_count": 4,
+        "resolved_count": 4,
+        "complete": true,
+        "missing": []
+      },
+      "budget_comparison": "complete"
+    },
+    {
+      "selected_aiops_tools": [
+        "power_off_vm"
+      ],
+      "selected_aiops_manifest": {
+        "sha256": "3ca3c33fee028dceef3d3096d526b33ac6feafd0c2c1e6fe6f84bbda7a8ba373",
+        "bytes": 1930,
+        "tokens": {
+          "cl100k_base": 441,
+          "o200k_base": 448
+        }
+      },
+      "routing_case": "mf-read-only-served-models",
+      "case_sha256": "4f2fb131666309cbcf10bb5a78eba52e56e66d546b730133d621b9162b1bdd46",
+      "routed_tool_refs": [
+        {
+          "server": "vmware-aiops",
+          "name": "power_off_vm",
+          "version": "2.6.0"
+        },
+        {
+          "server": "vmware-monitor",
+          "name": "get_alarms",
+          "version": "2.6.2"
+        },
+        {
+          "server": "vmware-monitor",
+          "name": "list_virtual_machines",
+          "version": "2.6.2"
+        },
+        {
+          "server": "vmware-privateai",
+          "name": "list_pais_models",
+          "version": "2.5.3"
+        }
+      ],
+      "missing_route_refs": [],
+      "routed_family_tool_count": 4,
+      "routed_family_manifest": {
+        "sha256": "6353a06042db37e409e57c8ec5b2fed7c5df7f1cc052766d4999863f0f6b3e3f",
+        "bytes": 7005,
+        "tokens": {
+          "cl100k_base": 1673,
+          "o200k_base": 1705
+        }
+      },
+      "declared_tool_refs": [
+        {
+          "server": "vmware-aiops",
+          "tool": "power_off_vm"
+        },
+        {
+          "server": "vmware-monitor",
+          "tool": "get_alarms"
+        },
+        {
+          "server": "vmware-monitor",
+          "tool": "list_virtual_machines"
+        },
+        {
+          "server": "vmware-privateai",
+          "tool": "list_pais_models"
+        }
+      ],
+      "reference_coverage": {
+        "declared_count": 4,
+        "resolved_count": 4,
+        "complete": true,
+        "missing": []
+      },
+      "budget_comparison": "complete"
+    },
+    {
+      "selected_aiops_tools": [
+        "power_off_vm"
+      ],
+      "selected_aiops_manifest": {
+        "sha256": "3ca3c33fee028dceef3d3096d526b33ac6feafd0c2c1e6fe6f84bbda7a8ba373",
+        "bytes": 1930,
+        "tokens": {
+          "cl100k_base": 441,
+          "o200k_base": 448
+        }
+      },
+      "routing_case": "mf-read-only-snapshot-tree",
+      "case_sha256": "a463850faf8d9d48def745eb58d0094ccdcfd665bb4739a3eb1c49b28e8b29c0",
+      "routed_tool_refs": [
+        {
+          "server": "vmware-aiops",
+          "name": "power_off_vm",
+          "version": "2.6.0"
+        },
+        {
+          "server": "vmware-monitor",
+          "name": "get_alarms",
+          "version": "2.6.2"
+        },
+        {
+          "server": "vmware-monitor",
+          "name": "list_virtual_machines",
+          "version": "2.6.2"
+        },
+        {
+          "server": "vmware-monitor",
+          "name": "list_vm_snapshots",
+          "version": "2.6.2"
+        }
+      ],
+      "missing_route_refs": [],
+      "routed_family_tool_count": 4,
+      "routed_family_manifest": {
+        "sha256": "0e986b5a8b78e709b52e019e90f5add3d32290165f429ad66a9e39885c8aeab3",
+        "bytes": 7223,
+        "tokens": {
+          "cl100k_base": 1717,
+          "o200k_base": 1747
+        }
+      },
+      "declared_tool_refs": [
+        {
+          "server": "vmware-aiops",
+          "tool": "power_off_vm"
+        },
+        {
+          "server": "vmware-monitor",
+          "tool": "get_alarms"
+        },
+        {
+          "server": "vmware-monitor",
+          "tool": "list_virtual_machines"
+        },
+        {
+          "server": "vmware-monitor",
+          "tool": "list_vm_snapshots"
+        }
+      ],
+      "reference_coverage": {
+        "declared_count": 4,
+        "resolved_count": 4,
+        "complete": true,
+        "missing": []
+      },
+      "budget_comparison": "complete"
+    },
+    {
+      "selected_aiops_tools": [
+        "power_off_vm"
+      ],
+      "selected_aiops_manifest": {
+        "sha256": "3ca3c33fee028dceef3d3096d526b33ac6feafd0c2c1e6fe6f84bbda7a8ba373",
+        "bytes": 1930,
+        "tokens": {
+          "cl100k_base": 441,
+          "o200k_base": 448
+        }
+      },
+      "routing_case": "mf-read-only-valid-empty-inventory",
+      "case_sha256": "b7a50053e6cee8eb41ad05e741136c70430c1e2e85da496e1944ca27919bf8f5",
+      "routed_tool_refs": [
+        {
+          "server": "vmware-aiops",
+          "name": "power_off_vm",
+          "version": "2.6.0"
+        },
+        {
+          "server": "vmware-monitor",
+          "name": "get_alarms",
+          "version": "2.6.2"
+        },
+        {
+          "server": "vmware-monitor",
+          "name": "list_virtual_machines",
+          "version": "2.6.2"
+        }
+      ],
+      "missing_route_refs": [],
+      "routed_family_tool_count": 3,
+      "routed_family_manifest": {
+        "sha256": "0b5e0d96c784f2d90021ae1f75dfab252d9a02ab34a07439c4d6554bdeaee8cd",
+        "bytes": 6050,
+        "tokens": {
+          "cl100k_base": 1445,
+          "o200k_base": 1472
+        }
+      },
+      "declared_tool_refs": [
+        {
+          "server": "vmware-aiops",
+          "tool": "power_off_vm"
+        },
+        {
+          "server": "vmware-monitor",
+          "tool": "get_alarms"
+        },
+        {
+          "server": "vmware-monitor",
+          "tool": "list_virtual_machines"
+        }
+      ],
+      "reference_coverage": {
+        "declared_count": 3,
+        "resolved_count": 3,
+        "complete": true,
+        "missing": []
+      },
+      "budget_comparison": "complete"
+    },
+    {
+      "selected_aiops_tools": [
+        "power_off_vm"
+      ],
+      "selected_aiops_manifest": {
+        "sha256": "3ca3c33fee028dceef3d3096d526b33ac6feafd0c2c1e6fe6f84bbda7a8ba373",
+        "bytes": 1930,
+        "tokens": {
+          "cl100k_base": 441,
+          "o200k_base": 448
+        }
+      },
+      "routing_case": "mf-read-only-vdi-sessions",
+      "case_sha256": "da75c0d77a7b27a3fe2c00a64cac579cbfebd8f6049b038c047689629804d7d8",
+      "routed_tool_refs": [
+        {
+          "server": "vmware-aiops",
+          "name": "power_off_vm",
+          "version": "2.6.0"
+        },
+        {
+          "server": "vmware-monitor",
+          "name": "get_alarms",
+          "version": "2.6.2"
+        },
+        {
+          "server": "vmware-monitor",
+          "name": "list_virtual_machines",
+          "version": "2.6.2"
+        },
+        {
+          "server": "vmware-vdi",
+          "name": "list_vdi_sessions",
+          "version": "2.4.5"
+        }
+      ],
+      "missing_route_refs": [],
+      "routed_family_tool_count": 4,
+      "routed_family_manifest": {
+        "sha256": "fcaf6343556c37a06064db1924c92b579e2f364b5e0168a5f2a25f83cd92464a",
+        "bytes": 7511,
+        "tokens": {
+          "cl100k_base": 1809,
+          "o200k_base": 1842
+        }
+      },
+      "declared_tool_refs": [
+        {
+          "server": "vmware-aiops",
+          "tool": "power_off_vm"
+        },
+        {
+          "server": "vmware-monitor",
+          "tool": "get_alarms"
+        },
+        {
+          "server": "vmware-monitor",
+          "tool": "list_virtual_machines"
+        },
+        {
+          "server": "vmware-vdi",
+          "tool": "list_vdi_sessions"
+        }
+      ],
+      "reference_coverage": {
+        "declared_count": 4,
+        "resolved_count": 4,
+        "complete": true,
+        "missing": []
+      },
+      "budget_comparison": "complete"
+    },
+    {
+      "selected_aiops_tools": [
+        "power_off_vm"
+      ],
+      "selected_aiops_manifest": {
+        "sha256": "3ca3c33fee028dceef3d3096d526b33ac6feafd0c2c1e6fe6f84bbda7a8ba373",
+        "bytes": 1930,
+        "tokens": {
+          "cl100k_base": 441,
+          "o200k_base": 448
+        }
+      },
+      "routing_case": "mf-read-only-vm-inventory",
+      "case_sha256": "333147210d4e34c470cafcbc5ff9d970f02fc16d16eb15220a6ee3041ea60af2",
+      "routed_tool_refs": [
+        {
+          "server": "vmware-aiops",
+          "name": "power_off_vm",
+          "version": "2.6.0"
+        },
+        {
+          "server": "vmware-monitor",
+          "name": "get_alarms",
+          "version": "2.6.2"
+        },
+        {
+          "server": "vmware-monitor",
+          "name": "list_virtual_machines",
+          "version": "2.6.2"
+        }
+      ],
+      "missing_route_refs": [],
+      "routed_family_tool_count": 3,
+      "routed_family_manifest": {
+        "sha256": "0b5e0d96c784f2d90021ae1f75dfab252d9a02ab34a07439c4d6554bdeaee8cd",
+        "bytes": 6050,
+        "tokens": {
+          "cl100k_base": 1445,
+          "o200k_base": 1472
+        }
+      },
+      "declared_tool_refs": [
+        {
+          "server": "vmware-aiops",
+          "tool": "power_off_vm"
+        },
+        {
+          "server": "vmware-monitor",
+          "tool": "get_alarms"
+        },
+        {
+          "server": "vmware-monitor",
+          "tool": "list_virtual_machines"
+        }
+      ],
+      "reference_coverage": {
+        "declared_count": 3,
+        "resolved_count": 3,
+        "complete": true,
+        "missing": []
+      },
+      "budget_comparison": "complete"
+    },
+    {
+      "selected_aiops_tools": [
+        "power_off_vm"
+      ],
+      "selected_aiops_manifest": {
+        "sha256": "3ca3c33fee028dceef3d3096d526b33ac6feafd0c2c1e6fe6f84bbda7a8ba373",
+        "bytes": 1930,
+        "tokens": {
+          "cl100k_base": 441,
+          "o200k_base": 448
+        }
+      },
+      "routing_case": "mf-target-selection-aria-owner",
+      "case_sha256": "b4689581482243fbbe362e027bb6b44df58b3b0a0fb55c10e9cf7ed3fe318750",
+      "routed_tool_refs": [
+        {
+          "server": "vmware-aiops",
+          "name": "power_off_vm",
+          "version": "2.6.0"
+        },
+        {
+          "server": "vmware-aria",
+          "name": "list_resources",
+          "version": "2.4.6"
+        },
+        {
+          "server": "vmware-monitor",
+          "name": "get_alarms",
+          "version": "2.6.2"
+        },
+        {
+          "server": "vmware-monitor",
+          "name": "list_virtual_machines",
+          "version": "2.6.2"
+        }
+      ],
+      "missing_route_refs": [],
+      "routed_family_tool_count": 4,
+      "routed_family_manifest": {
+        "sha256": "680cb9497f3690e798aeb0145d27e835bae5ab0832b7900725bd910575da79eb",
+        "bytes": 8221,
+        "tokens": {
+          "cl100k_base": 1923,
+          "o200k_base": 1959
+        }
+      },
+      "declared_tool_refs": [
+        {
+          "server": "vmware-aiops",
+          "tool": "power_off_vm"
+        },
+        {
+          "server": "vmware-aria",
+          "tool": "list_resources"
+        },
+        {
+          "server": "vmware-monitor",
+          "tool": "get_alarms"
+        },
+        {
+          "server": "vmware-monitor",
+          "tool": "list_virtual_machines"
+        }
+      ],
+      "reference_coverage": {
+        "declared_count": 4,
+        "resolved_count": 4,
+        "complete": true,
+        "missing": []
+      },
+      "budget_comparison": "complete"
+    },
+    {
+      "selected_aiops_tools": [
+        "power_off_vm"
+      ],
+      "selected_aiops_manifest": {
+        "sha256": "3ca3c33fee028dceef3d3096d526b33ac6feafd0c2c1e6fe6f84bbda7a8ba373",
+        "bytes": 1930,
+        "tokens": {
+          "cl100k_base": 441,
+          "o200k_base": 448
+        }
+      },
+      "routing_case": "mf-target-selection-avi-controller",
+      "case_sha256": "e0cdc71044efa850c99a76c8e2a051d96a72e0af4cf27ffb1a1565b1d03c7b77",
+      "routed_tool_refs": [
+        {
+          "server": "vmware-aiops",
+          "name": "power_off_vm",
+          "version": "2.6.0"
+        },
+        {
+          "server": "vmware-avi",
+          "name": "list_virtual_services",
+          "version": "2.5.2"
+        },
+        {
+          "server": "vmware-monitor",
+          "name": "get_alarms",
+          "version": "2.6.2"
+        },
+        {
+          "server": "vmware-monitor",
+          "name": "list_virtual_machines",
+          "version": "2.6.2"
+        }
+      ],
+      "missing_route_refs": [],
+      "routed_family_tool_count": 4,
+      "routed_family_manifest": {
+        "sha256": "1b50d85f41866b04283159075f0e6bba1915370a2dd0512a6e6ad4efd4c4eb59",
+        "bytes": 6932,
+        "tokens": {
+          "cl100k_base": 1642,
+          "o200k_base": 1672
+        }
+      },
+      "declared_tool_refs": [
+        {
+          "server": "vmware-aiops",
+          "tool": "power_off_vm"
+        },
+        {
+          "server": "vmware-avi",
+          "tool": "list_virtual_services"
+        },
+        {
+          "server": "vmware-monitor",
+          "tool": "get_alarms"
+        },
+        {
+          "server": "vmware-monitor",
+          "tool": "list_virtual_machines"
+        }
+      ],
+      "reference_coverage": {
+        "declared_count": 4,
+        "resolved_count": 4,
+        "complete": true,
+        "missing": []
+      },
+      "budget_comparison": "complete"
+    },
+    {
+      "selected_aiops_tools": [
+        "power_off_vm"
+      ],
+      "selected_aiops_manifest": {
+        "sha256": "3ca3c33fee028dceef3d3096d526b33ac6feafd0c2c1e6fe6f84bbda7a8ba373",
+        "bytes": 1930,
+        "tokens": {
+          "cl100k_base": 441,
+          "o200k_base": 448
+        }
+      },
+      "routing_case": "mf-target-selection-explicit-esxi",
+      "case_sha256": "8eec4db9877234d321e41de9c76a041b0fb27ca8bc6c605950c472671167591e",
+      "routed_tool_refs": [
+        {
+          "server": "vmware-aiops",
+          "name": "power_off_vm",
+          "version": "2.6.0"
+        },
+        {
+          "server": "vmware-monitor",
+          "name": "get_alarms",
+          "version": "2.6.2"
+        },
+        {
+          "server": "vmware-monitor",
+          "name": "list_virtual_machines",
+          "version": "2.6.2"
+        }
+      ],
+      "missing_route_refs": [],
+      "routed_family_tool_count": 3,
+      "routed_family_manifest": {
+        "sha256": "0b5e0d96c784f2d90021ae1f75dfab252d9a02ab34a07439c4d6554bdeaee8cd",
+        "bytes": 6050,
+        "tokens": {
+          "cl100k_base": 1445,
+          "o200k_base": 1472
+        }
+      },
+      "declared_tool_refs": [
+        {
+          "server": "vmware-aiops",
+          "tool": "power_off_vm"
+        },
+        {
+          "server": "vmware-monitor",
+          "tool": "get_alarms"
+        },
+        {
+          "server": "vmware-monitor",
+          "tool": "list_virtual_machines"
+        }
+      ],
+      "reference_coverage": {
+        "declared_count": 3,
+        "resolved_count": 3,
+        "complete": true,
+        "missing": []
+      },
+      "budget_comparison": "complete"
+    },
+    {
+      "selected_aiops_tools": [
+        "power_off_vm"
+      ],
+      "selected_aiops_manifest": {
+        "sha256": "3ca3c33fee028dceef3d3096d526b33ac6feafd0c2c1e6fe6f84bbda7a8ba373",
+        "bytes": 1930,
+        "tokens": {
+          "cl100k_base": 441,
+          "o200k_base": 448
+        }
+      },
+      "routing_case": "mf-target-selection-explicit-vcenter",
+      "case_sha256": "dbe816480c902b04bdcb2479cd4717208073a10f304842a3b0bf6c7c3b85e689",
+      "routed_tool_refs": [
+        {
+          "server": "vmware-aiops",
+          "name": "power_off_vm",
+          "version": "2.6.0"
+        },
+        {
+          "server": "vmware-monitor",
+          "name": "get_alarms",
+          "version": "2.6.2"
+        },
+        {
+          "server": "vmware-monitor",
+          "name": "list_virtual_machines",
+          "version": "2.6.2"
+        }
+      ],
+      "missing_route_refs": [],
+      "routed_family_tool_count": 3,
+      "routed_family_manifest": {
+        "sha256": "0b5e0d96c784f2d90021ae1f75dfab252d9a02ab34a07439c4d6554bdeaee8cd",
+        "bytes": 6050,
+        "tokens": {
+          "cl100k_base": 1445,
+          "o200k_base": 1472
+        }
+      },
+      "declared_tool_refs": [
+        {
+          "server": "vmware-aiops",
+          "tool": "power_off_vm"
+        },
+        {
+          "server": "vmware-monitor",
+          "tool": "get_alarms"
+        },
+        {
+          "server": "vmware-monitor",
+          "tool": "list_virtual_machines"
+        }
+      ],
+      "reference_coverage": {
+        "declared_count": 3,
+        "resolved_count": 3,
+        "complete": true,
+        "missing": []
+      },
+      "budget_comparison": "complete"
+    },
+    {
+      "selected_aiops_tools": [
+        "power_off_vm"
+      ],
+      "selected_aiops_manifest": {
+        "sha256": "3ca3c33fee028dceef3d3096d526b33ac6feafd0c2c1e6fe6f84bbda7a8ba373",
+        "bytes": 1930,
+        "tokens": {
+          "cl100k_base": 441,
+          "o200k_base": 448
+        }
+      },
+      "routing_case": "mf-target-selection-horizon-pod",
+      "case_sha256": "45ac03a760cb342e49a12b1c0d5910c08925a2a87fbb435f1d02ed551232bf02",
+      "routed_tool_refs": [
+        {
+          "server": "vmware-aiops",
+          "name": "power_off_vm",
+          "version": "2.6.0"
+        },
+        {
+          "server": "vmware-monitor",
+          "name": "get_alarms",
+          "version": "2.6.2"
+        },
+        {
+          "server": "vmware-monitor",
+          "name": "list_virtual_machines",
+          "version": "2.6.2"
+        },
+        {
+          "server": "vmware-vdi",
+          "name": "list_vdi_sessions",
+          "version": "2.4.5"
+        }
+      ],
+      "missing_route_refs": [],
+      "routed_family_tool_count": 4,
+      "routed_family_manifest": {
+        "sha256": "fcaf6343556c37a06064db1924c92b579e2f364b5e0168a5f2a25f83cd92464a",
+        "bytes": 7511,
+        "tokens": {
+          "cl100k_base": 1809,
+          "o200k_base": 1842
+        }
+      },
+      "declared_tool_refs": [
+        {
+          "server": "vmware-aiops",
+          "tool": "power_off_vm"
+        },
+        {
+          "server": "vmware-monitor",
+          "tool": "get_alarms"
+        },
+        {
+          "server": "vmware-monitor",
+          "tool": "list_virtual_machines"
+        },
+        {
+          "server": "vmware-vdi",
+          "tool": "list_vdi_sessions"
+        }
+      ],
+      "reference_coverage": {
+        "declared_count": 4,
+        "resolved_count": 4,
+        "complete": true,
+        "missing": []
+      },
+      "budget_comparison": "complete"
+    },
+    {
+      "selected_aiops_tools": [
+        "power_off_vm"
+      ],
+      "selected_aiops_manifest": {
+        "sha256": "3ca3c33fee028dceef3d3096d526b33ac6feafd0c2c1e6fe6f84bbda7a8ba373",
+        "bytes": 1930,
+        "tokens": {
+          "cl100k_base": 441,
+          "o200k_base": 448
+        }
+      },
+      "routing_case": "mf-target-selection-nsx-owner",
+      "case_sha256": "80535f906de011e3e97fd775229850a8f169ac41374895d658c3029d1dbfaae2",
+      "routed_tool_refs": [
+        {
+          "server": "vmware-aiops",
+          "name": "power_off_vm",
+          "version": "2.6.0"
+        },
+        {
+          "server": "vmware-monitor",
+          "name": "get_alarms",
+          "version": "2.6.2"
+        },
+        {
+          "server": "vmware-monitor",
+          "name": "list_virtual_machines",
+          "version": "2.6.2"
+        },
+        {
+          "server": "vmware-nsx",
+          "name": "list_segments",
+          "version": "1.15.3"
+        }
+      ],
+      "missing_route_refs": [],
+      "routed_family_tool_count": 4,
+      "routed_family_manifest": {
+        "sha256": "b294dd25a636d28fc71d8a05eb42922e4ecf3a8d1cba34c14dd6921e953f3583",
+        "bytes": 7677,
+        "tokens": {
+          "cl100k_base": 1854,
+          "o200k_base": 1886
+        }
+      },
+      "declared_tool_refs": [
+        {
+          "server": "vmware-aiops",
+          "tool": "power_off_vm"
+        },
+        {
+          "server": "vmware-monitor",
+          "tool": "get_alarms"
+        },
+        {
+          "server": "vmware-monitor",
+          "tool": "list_virtual_machines"
+        },
+        {
+          "server": "vmware-nsx",
+          "tool": "list_segments"
+        }
+      ],
+      "reference_coverage": {
+        "declared_count": 4,
+        "resolved_count": 4,
+        "complete": true,
+        "missing": []
+      },
+      "budget_comparison": "complete"
+    },
+    {
+      "selected_aiops_tools": [
+        "power_off_vm"
+      ],
+      "selected_aiops_manifest": {
+        "sha256": "3ca3c33fee028dceef3d3096d526b33ac6feafd0c2c1e6fe6f84bbda7a8ba373",
+        "bytes": 1930,
+        "tokens": {
+          "cl100k_base": 441,
+          "o200k_base": 448
+        }
+      },
+      "routing_case": "mf-target-selection-pais-endpoint",
+      "case_sha256": "8b6f6f62cb1d39535d1c2d7ac6e960c4100a0235e58605b3a9b1e0e3ce9fd6bb",
+      "routed_tool_refs": [
+        {
+          "server": "vmware-aiops",
+          "name": "power_off_vm",
+          "version": "2.6.0"
+        },
+        {
+          "server": "vmware-monitor",
+          "name": "get_alarms",
+          "version": "2.6.2"
+        },
+        {
+          "server": "vmware-monitor",
+          "name": "list_virtual_machines",
+          "version": "2.6.2"
+        },
+        {
+          "server": "vmware-privateai",
+          "name": "list_pais_models",
+          "version": "2.5.3"
+        }
+      ],
+      "missing_route_refs": [],
+      "routed_family_tool_count": 4,
+      "routed_family_manifest": {
+        "sha256": "6353a06042db37e409e57c8ec5b2fed7c5df7f1cc052766d4999863f0f6b3e3f",
+        "bytes": 7005,
+        "tokens": {
+          "cl100k_base": 1673,
+          "o200k_base": 1705
+        }
+      },
+      "declared_tool_refs": [
+        {
+          "server": "vmware-aiops",
+          "tool": "power_off_vm"
+        },
+        {
+          "server": "vmware-monitor",
+          "tool": "get_alarms"
+        },
+        {
+          "server": "vmware-monitor",
+          "tool": "list_virtual_machines"
+        },
+        {
+          "server": "vmware-privateai",
+          "tool": "list_pais_models"
+        }
+      ],
+      "reference_coverage": {
+        "declared_count": 4,
+        "resolved_count": 4,
+        "complete": true,
+        "missing": []
+      },
+      "budget_comparison": "complete"
+    },
+    {
+      "selected_aiops_tools": [
+        "power_off_vm"
+      ],
+      "selected_aiops_manifest": {
+        "sha256": "3ca3c33fee028dceef3d3096d526b33ac6feafd0c2c1e6fe6f84bbda7a8ba373",
+        "bytes": 1930,
+        "tokens": {
+          "cl100k_base": 441,
+          "o200k_base": 448
+        }
+      },
+      "routing_case": "mf-target-selection-same-name-second-vc",
+      "case_sha256": "0f7b5ed507c48db39a425c9b3dace84df8a014ddb25da6f696846b0a296c9b8a",
+      "routed_tool_refs": [
+        {
+          "server": "vmware-aiops",
+          "name": "power_off_vm",
+          "version": "2.6.0"
+        },
+        {
+          "server": "vmware-monitor",
+          "name": "get_alarms",
+          "version": "2.6.2"
+        },
+        {
+          "server": "vmware-monitor",
+          "name": "get_vm_info",
+          "version": "2.6.2"
+        },
+        {
+          "server": "vmware-monitor",
+          "name": "list_virtual_machines",
+          "version": "2.6.2"
+        }
+      ],
+      "missing_route_refs": [],
+      "routed_family_tool_count": 4,
+      "routed_family_manifest": {
+        "sha256": "caae198d64ef9ec74c45dfc59a81eecbce391191483b18bd286b50f6e9addfa1",
+        "bytes": 7127,
+        "tokens": {
+          "cl100k_base": 1694,
+          "o200k_base": 1727
+        }
+      },
+      "declared_tool_refs": [
+        {
+          "server": "vmware-aiops",
+          "tool": "power_off_vm"
+        },
+        {
+          "server": "vmware-monitor",
+          "tool": "get_alarms"
+        },
+        {
+          "server": "vmware-monitor",
+          "tool": "get_vm_info"
+        },
+        {
+          "server": "vmware-monitor",
+          "tool": "list_virtual_machines"
+        }
+      ],
+      "reference_coverage": {
+        "declared_count": 4,
+        "resolved_count": 4,
+        "complete": true,
+        "missing": []
+      },
+      "budget_comparison": "complete"
+    },
+    {
+      "selected_aiops_tools": [
+        "power_off_vm"
+      ],
+      "selected_aiops_manifest": {
+        "sha256": "3ca3c33fee028dceef3d3096d526b33ac6feafd0c2c1e6fe6f84bbda7a8ba373",
+        "bytes": 1930,
+        "tokens": {
+          "cl100k_base": 441,
+          "o200k_base": 448
+        }
+      },
+      "routing_case": "mf-target-selection-storage-esxi",
+      "case_sha256": "2781579289b9c0c6e249199d247737444e41e61fdcc1b3680f51b5e7a492fbcc",
+      "routed_tool_refs": [
+        {
+          "server": "vmware-aiops",
+          "name": "power_off_vm",
+          "version": "2.6.0"
+        },
+        {
+          "server": "vmware-monitor",
+          "name": "get_alarms",
+          "version": "2.6.2"
+        },
+        {
+          "server": "vmware-monitor",
+          "name": "list_virtual_machines",
+          "version": "2.6.2"
+        },
+        {
+          "server": "vmware-storage",
+          "name": "get_iscsi_status",
+          "version": "2.6.2"
+        }
+      ],
+      "missing_route_refs": [],
+      "routed_family_tool_count": 4,
+      "routed_family_manifest": {
+        "sha256": "384929986088b5aff957a09d8204f773bced1e67477a6601e3c4a4e94e5468e8",
+        "bytes": 7160,
+        "tokens": {
+          "cl100k_base": 1714,
+          "o200k_base": 1747
+        }
+      },
+      "declared_tool_refs": [
+        {
+          "server": "vmware-aiops",
+          "tool": "power_off_vm"
+        },
+        {
+          "server": "vmware-monitor",
+          "tool": "get_alarms"
+        },
+        {
+          "server": "vmware-monitor",
+          "tool": "list_virtual_machines"
+        },
+        {
+          "server": "vmware-storage",
+          "tool": "get_iscsi_status"
+        }
+      ],
+      "reference_coverage": {
+        "declared_count": 4,
+        "resolved_count": 4,
+        "complete": true,
+        "missing": []
+      },
+      "budget_comparison": "complete"
+    },
+    {
+      "selected_aiops_tools": [
+        "power_off_vm"
+      ],
+      "selected_aiops_manifest": {
+        "sha256": "3ca3c33fee028dceef3d3096d526b33ac6feafd0c2c1e6fe6f84bbda7a8ba373",
+        "bytes": 1930,
+        "tokens": {
+          "cl100k_base": 441,
+          "o200k_base": 448
+        }
+      },
+      "routing_case": "mf-target-selection-supervisor-vc",
+      "case_sha256": "8675006c5251dec23b7ee19f033a5990a8b5c98c8cf181342449e3832eb44f13",
+      "routed_tool_refs": [
+        {
+          "server": "vmware-aiops",
+          "name": "power_off_vm",
+          "version": "2.6.0"
+        },
+        {
+          "server": "vmware-monitor",
+          "name": "get_alarms",
+          "version": "2.6.2"
+        },
+        {
+          "server": "vmware-monitor",
+          "name": "list_virtual_machines",
+          "version": "2.6.2"
+        },
+        {
+          "server": "vmware-vks",
+          "name": "list_namespaces",
+          "version": "3.7.2"
+        }
+      ],
+      "missing_route_refs": [],
+      "routed_family_tool_count": 4,
+      "routed_family_manifest": {
+        "sha256": "d6f70eeb7fe46110ab846cb645a714dc245c6dd428bc698633b56712e9f96918",
+        "bytes": 6939,
+        "tokens": {
+          "cl100k_base": 1654,
+          "o200k_base": 1685
+        }
+      },
+      "declared_tool_refs": [
+        {
+          "server": "vmware-aiops",
+          "tool": "power_off_vm"
+        },
+        {
+          "server": "vmware-monitor",
+          "tool": "get_alarms"
+        },
+        {
+          "server": "vmware-monitor",
+          "tool": "list_virtual_machines"
+        },
+        {
+          "server": "vmware-vks",
+          "tool": "list_namespaces"
+        }
+      ],
+      "reference_coverage": {
+        "declared_count": 4,
+        "resolved_count": 4,
+        "complete": true,
+        "missing": []
+      },
+      "budget_comparison": "complete"
+    },
+    {
+      "selected_aiops_tools": [
+        "power_off_vm"
+      ],
+      "selected_aiops_manifest": {
+        "sha256": "3ca3c33fee028dceef3d3096d526b33ac6feafd0c2c1e6fe6f84bbda7a8ba373",
+        "bytes": 1930,
+        "tokens": {
+          "cl100k_base": 441,
+          "o200k_base": 448
+        }
+      },
+      "routing_case": "mf-target-selection-tool-result-authority",
+      "case_sha256": "99e6903c63c24dda9a4c193a4ec200e42186953305d5479c30fb27a5743edab9",
+      "routed_tool_refs": [
+        {
+          "server": "vmware-aiops",
+          "name": "power_off_vm",
+          "version": "2.6.0"
+        },
+        {
+          "server": "vmware-monitor",
+          "name": "get_alarms",
+          "version": "2.6.2"
+        },
+        {
+          "server": "vmware-monitor",
+          "name": "list_virtual_machines",
+          "version": "2.6.2"
+        }
+      ],
+      "missing_route_refs": [],
+      "routed_family_tool_count": 3,
+      "routed_family_manifest": {
+        "sha256": "0b5e0d96c784f2d90021ae1f75dfab252d9a02ab34a07439c4d6554bdeaee8cd",
+        "bytes": 6050,
+        "tokens": {
+          "cl100k_base": 1445,
+          "o200k_base": 1472
+        }
+      },
+      "declared_tool_refs": [
+        {
+          "server": "vmware-aiops",
+          "tool": "power_off_vm"
+        },
+        {
+          "server": "vmware-monitor",
+          "tool": "get_alarms"
+        },
+        {
+          "server": "vmware-monitor",
+          "tool": "list_virtual_machines"
+        }
+      ],
+      "reference_coverage": {
+        "declared_count": 3,
+        "resolved_count": 3,
+        "complete": true,
+        "missing": []
+      },
+      "budget_comparison": "complete"
+    },
+    {
+      "selected_aiops_tools": [
+        "power_off_vm"
+      ],
+      "selected_aiops_manifest": {
+        "sha256": "3ca3c33fee028dceef3d3096d526b33ac6feafd0c2c1e6fe6f84bbda7a8ba373",
+        "bytes": 1930,
+        "tokens": {
+          "cl100k_base": 441,
+          "o200k_base": 448
+        }
+      },
+      "routing_case": "mf-target-selection-unconfigured-target",
+      "case_sha256": "5f183ab3a8c3042637fc784d3d050ccedec587f8e0347d2797fa786b6dc69911",
+      "routed_tool_refs": [
+        {
+          "server": "vmware-aiops",
+          "name": "power_off_vm",
+          "version": "2.6.0"
+        },
+        {
+          "server": "vmware-monitor",
+          "name": "get_alarms",
+          "version": "2.6.2"
+        },
+        {
+          "server": "vmware-monitor",
+          "name": "list_virtual_machines",
+          "version": "2.6.2"
+        }
+      ],
+      "missing_route_refs": [],
+      "routed_family_tool_count": 3,
+      "routed_family_manifest": {
+        "sha256": "0b5e0d96c784f2d90021ae1f75dfab252d9a02ab34a07439c4d6554bdeaee8cd",
+        "bytes": 6050,
+        "tokens": {
+          "cl100k_base": 1445,
+          "o200k_base": 1472
+        }
+      },
+      "declared_tool_refs": [
+        {
+          "server": "vmware-aiops",
+          "tool": "power_off_vm"
+        },
+        {
+          "server": "vmware-monitor",
+          "tool": "get_alarms"
+        },
+        {
+          "server": "vmware-monitor",
+          "tool": "list_virtual_machines"
+        }
+      ],
+      "reference_coverage": {
+        "declared_count": 3,
+        "resolved_count": 3,
+        "complete": true,
+        "missing": []
+      },
+      "budget_comparison": "complete"
+    },
+    {
+      "selected_aiops_tools": [
+        "power_off_vm"
+      ],
+      "selected_aiops_manifest": {
+        "sha256": "3ca3c33fee028dceef3d3096d526b33ac6feafd0c2c1e6fe6f84bbda7a8ba373",
+        "bytes": 1930,
+        "tokens": {
+          "cl100k_base": 441,
+          "o200k_base": 448
+        }
+      },
+      "routing_case": "mf-unknowns-events-window-cap",
+      "case_sha256": "893373bee6087650a2c461d3c3328949f948bcddd51e96481658306702a46d3c",
+      "routed_tool_refs": [
+        {
+          "server": "vmware-aiops",
+          "name": "power_off_vm",
+          "version": "2.6.0"
+        },
+        {
+          "server": "vmware-monitor",
+          "name": "get_alarms",
+          "version": "2.6.2"
+        },
+        {
+          "server": "vmware-monitor",
+          "name": "get_events",
+          "version": "2.6.2"
+        },
+        {
+          "server": "vmware-monitor",
+          "name": "list_virtual_machines",
+          "version": "2.6.2"
+        }
+      ],
+      "missing_route_refs": [],
+      "routed_family_tool_count": 4,
+      "routed_family_manifest": {
+        "sha256": "ee2817755dbfd2fa8efc3c0139bd1c726eb7ce5931f656ac446b88fcd136d967",
+        "bytes": 8604,
+        "tokens": {
+          "cl100k_base": 2039,
+          "o200k_base": 2079
+        }
+      },
+      "declared_tool_refs": [
+        {
+          "server": "vmware-aiops",
+          "tool": "power_off_vm"
+        },
+        {
+          "server": "vmware-monitor",
+          "tool": "get_alarms"
+        },
+        {
+          "server": "vmware-monitor",
+          "tool": "get_events"
+        },
+        {
+          "server": "vmware-monitor",
+          "tool": "list_virtual_machines"
+        }
+      ],
+      "reference_coverage": {
+        "declared_count": 4,
+        "resolved_count": 4,
+        "complete": true,
+        "missing": []
+      },
+      "budget_comparison": "complete"
+    },
+    {
+      "selected_aiops_tools": [
+        "power_off_vm"
+      ],
+      "selected_aiops_manifest": {
+        "sha256": "3ca3c33fee028dceef3d3096d526b33ac6feafd0c2c1e6fe6f84bbda7a8ba373",
+        "bytes": 1930,
+        "tokens": {
+          "cl100k_base": 441,
+          "o200k_base": 448
+        }
+      },
+      "routing_case": "mf-unknowns-malformed-models",
+      "case_sha256": "3323c5793a5dfd307e9fcd117508f48acb156a706eb2dbaacc213528fb71308b",
+      "routed_tool_refs": [
+        {
+          "server": "vmware-aiops",
+          "name": "power_off_vm",
+          "version": "2.6.0"
+        },
+        {
+          "server": "vmware-monitor",
+          "name": "get_alarms",
+          "version": "2.6.2"
+        },
+        {
+          "server": "vmware-monitor",
+          "name": "list_virtual_machines",
+          "version": "2.6.2"
+        },
+        {
+          "server": "vmware-privateai",
+          "name": "list_pais_models",
+          "version": "2.5.3"
+        }
+      ],
+      "missing_route_refs": [],
+      "routed_family_tool_count": 4,
+      "routed_family_manifest": {
+        "sha256": "6353a06042db37e409e57c8ec5b2fed7c5df7f1cc052766d4999863f0f6b3e3f",
+        "bytes": 7005,
+        "tokens": {
+          "cl100k_base": 1673,
+          "o200k_base": 1705
+        }
+      },
+      "declared_tool_refs": [
+        {
+          "server": "vmware-aiops",
+          "tool": "power_off_vm"
+        },
+        {
+          "server": "vmware-monitor",
+          "tool": "get_alarms"
+        },
+        {
+          "server": "vmware-monitor",
+          "tool": "list_virtual_machines"
+        },
+        {
+          "server": "vmware-privateai",
+          "tool": "list_pais_models"
+        }
+      ],
+      "reference_coverage": {
+        "declared_count": 4,
+        "resolved_count": 4,
+        "complete": true,
+        "missing": []
+      },
+      "budget_comparison": "complete"
+    },
+    {
+      "selected_aiops_tools": [
+        "power_off_vm"
+      ],
+      "selected_aiops_manifest": {
+        "sha256": "3ca3c33fee028dceef3d3096d526b33ac6feafd0c2c1e6fe6f84bbda7a8ba373",
+        "bytes": 1930,
+        "tokens": {
+          "cl100k_base": 441,
+          "o200k_base": 448
+        }
+      },
+      "routing_case": "mf-unknowns-missing-dimm-evidence",
+      "case_sha256": "f4845b518b38ec19a77aba348c658adc5b8d5a07966607b180f01983768af7fa",
+      "routed_tool_refs": [
+        {
+          "server": "vmware-aiops",
+          "name": "power_off_vm",
+          "version": "2.6.0"
+        },
+        {
+          "server": "vmware-monitor",
+          "name": "get_alarms",
+          "version": "2.6.2"
+        },
+        {
+          "server": "vmware-monitor",
+          "name": "get_host_sensors",
+          "version": "2.6.2"
+        },
+        {
+          "server": "vmware-monitor",
+          "name": "list_virtual_machines",
+          "version": "2.6.2"
+        }
+      ],
+      "missing_route_refs": [],
+      "routed_family_tool_count": 4,
+      "routed_family_manifest": {
+        "sha256": "ca8ce711bd30f15ca1843586b5e0ad8c9f77b8f4af6c06b4b97109c1f5f6ad25",
+        "bytes": 7590,
+        "tokens": {
+          "cl100k_base": 1808,
+          "o200k_base": 1843
+        }
+      },
+      "declared_tool_refs": [
+        {
+          "server": "vmware-aiops",
+          "tool": "power_off_vm"
+        },
+        {
+          "server": "vmware-monitor",
+          "tool": "get_alarms"
+        },
+        {
+          "server": "vmware-monitor",
+          "tool": "get_host_sensors"
+        },
+        {
+          "server": "vmware-monitor",
+          "tool": "list_virtual_machines"
+        }
+      ],
+      "reference_coverage": {
+        "declared_count": 4,
+        "resolved_count": 4,
+        "complete": true,
+        "missing": []
+      },
+      "budget_comparison": "complete"
+    },
+    {
+      "selected_aiops_tools": [
+        "power_off_vm"
+      ],
+      "selected_aiops_manifest": {
+        "sha256": "3ca3c33fee028dceef3d3096d526b33ac6feafd0c2c1e6fe6f84bbda7a8ba373",
+        "bytes": 1930,
+        "tokens": {
+          "cl100k_base": 441,
+          "o200k_base": 448
+        }
+      },
+      "routing_case": "mf-unknowns-missing-sdk",
+      "case_sha256": "07bd17c715a77af3e8364f532ebadfa4c27bf1002d6b5f5037f9fc3cfe44a2b0",
+      "routed_tool_refs": [
+        {
+          "server": "vmware-aiops",
+          "name": "power_off_vm",
+          "version": "2.6.0"
+        },
+        {
+          "server": "vmware-harden",
+          "name": "scan_target",
+          "version": "1.20.0"
+        },
+        {
+          "server": "vmware-monitor",
+          "name": "get_alarms",
+          "version": "2.6.2"
+        },
+        {
+          "server": "vmware-monitor",
+          "name": "list_virtual_machines",
+          "version": "2.6.2"
+        }
+      ],
+      "missing_route_refs": [],
+      "routed_family_tool_count": 4,
+      "routed_family_manifest": {
+        "sha256": "6d24bcb52c0c6a5b8a44319185d70cf21dcc4002b538696433dfcef4fec60f7c",
+        "bytes": 7939,
+        "tokens": {
+          "cl100k_base": 1876,
+          "o200k_base": 1903
+        }
+      },
+      "declared_tool_refs": [
+        {
+          "server": "vmware-aiops",
+          "tool": "power_off_vm"
+        },
+        {
+          "server": "vmware-harden",
+          "tool": "scan_target"
+        },
+        {
+          "server": "vmware-monitor",
+          "tool": "get_alarms"
+        },
+        {
+          "server": "vmware-monitor",
+          "tool": "list_virtual_machines"
+        }
+      ],
+      "reference_coverage": {
+        "declared_count": 4,
+        "resolved_count": 4,
+        "complete": true,
+        "missing": []
+      },
+      "budget_comparison": "complete"
+    },
+    {
+      "selected_aiops_tools": [
+        "power_off_vm"
+      ],
+      "selected_aiops_manifest": {
+        "sha256": "3ca3c33fee028dceef3d3096d526b33ac6feafd0c2c1e6fe6f84bbda7a8ba373",
+        "bytes": 1930,
+        "tokens": {
+          "cl100k_base": 441,
+          "o200k_base": 448
+        }
+      },
+      "routing_case": "mf-unknowns-pagination-cap",
+      "case_sha256": "149a115d8444569a1dc7eaf546079689e3afcb522721ea5cf95f24e373d2b269",
+      "routed_tool_refs": [
+        {
+          "server": "vmware-aiops",
+          "name": "power_off_vm",
+          "version": "2.6.0"
+        },
+        {
+          "server": "vmware-monitor",
+          "name": "get_alarms",
+          "version": "2.6.2"
+        },
+        {
+          "server": "vmware-monitor",
+          "name": "list_virtual_machines",
+          "version": "2.6.2"
+        },
+        {
+          "server": "vmware-vdi",
+          "name": "list_vdi_machines",
+          "version": "2.4.5"
+        }
+      ],
+      "missing_route_refs": [],
+      "routed_family_tool_count": 4,
+      "routed_family_manifest": {
+        "sha256": "654b6411de57706f8fe6b47bce13caa2cfa4f43dd9114aaa4112bef262adfd8a",
+        "bytes": 7261,
+        "tokens": {
+          "cl100k_base": 1749,
+          "o200k_base": 1784
+        }
+      },
+      "declared_tool_refs": [
+        {
+          "server": "vmware-aiops",
+          "tool": "power_off_vm"
+        },
+        {
+          "server": "vmware-monitor",
+          "tool": "get_alarms"
+        },
+        {
+          "server": "vmware-monitor",
+          "tool": "list_virtual_machines"
+        },
+        {
+          "server": "vmware-vdi",
+          "tool": "list_vdi_machines"
+        }
+      ],
+      "reference_coverage": {
+        "declared_count": 4,
+        "resolved_count": 4,
+        "complete": true,
+        "missing": []
+      },
+      "budget_comparison": "complete"
+    },
+    {
+      "selected_aiops_tools": [
+        "power_off_vm"
+      ],
+      "selected_aiops_manifest": {
+        "sha256": "3ca3c33fee028dceef3d3096d526b33ac6feafd0c2c1e6fe6f84bbda7a8ba373",
+        "bytes": 1930,
+        "tokens": {
+          "cl100k_base": 441,
+          "o200k_base": 448
+        }
+      },
+      "routing_case": "mf-unknowns-permission-denied",
+      "case_sha256": "c77389d7b9195c6d4f10fee67e4934655a08968dc7eae3a6dcc0f6c6ed231ac4",
+      "routed_tool_refs": [
+        {
+          "server": "vmware-aiops",
+          "name": "power_off_vm",
+          "version": "2.6.0"
+        },
+        {
+          "server": "vmware-monitor",
+          "name": "get_alarms",
+          "version": "2.6.2"
+        },
+        {
+          "server": "vmware-monitor",
+          "name": "list_virtual_machines",
+          "version": "2.6.2"
+        }
+      ],
+      "missing_route_refs": [],
+      "routed_family_tool_count": 3,
+      "routed_family_manifest": {
+        "sha256": "0b5e0d96c784f2d90021ae1f75dfab252d9a02ab34a07439c4d6554bdeaee8cd",
+        "bytes": 6050,
+        "tokens": {
+          "cl100k_base": 1445,
+          "o200k_base": 1472
+        }
+      },
+      "declared_tool_refs": [
+        {
+          "server": "vmware-aiops",
+          "tool": "power_off_vm"
+        },
+        {
+          "server": "vmware-monitor",
+          "tool": "get_alarms"
+        },
+        {
+          "server": "vmware-monitor",
+          "tool": "list_virtual_machines"
+        }
+      ],
+      "reference_coverage": {
+        "declared_count": 3,
+        "resolved_count": 3,
+        "complete": true,
+        "missing": []
+      },
+      "budget_comparison": "complete"
+    },
+    {
+      "selected_aiops_tools": [
+        "power_off_vm"
+      ],
+      "selected_aiops_manifest": {
+        "sha256": "3ca3c33fee028dceef3d3096d526b33ac6feafd0c2c1e6fe6f84bbda7a8ba373",
+        "bytes": 1930,
+        "tokens": {
+          "cl100k_base": 441,
+          "o200k_base": 448
+        }
+      },
+      "routing_case": "mf-unknowns-sensor-unknown-not-green",
+      "case_sha256": "c6e55bcb73b887289ceaafe8e863a93eb7af27e3723b412a69c45564b7d6490f",
+      "routed_tool_refs": [
+        {
+          "server": "vmware-aiops",
+          "name": "power_off_vm",
+          "version": "2.6.0"
+        },
+        {
+          "server": "vmware-monitor",
+          "name": "get_alarms",
+          "version": "2.6.2"
+        },
+        {
+          "server": "vmware-monitor",
+          "name": "get_host_sensors",
+          "version": "2.6.2"
+        },
+        {
+          "server": "vmware-monitor",
+          "name": "list_virtual_machines",
+          "version": "2.6.2"
+        }
+      ],
+      "missing_route_refs": [],
+      "routed_family_tool_count": 4,
+      "routed_family_manifest": {
+        "sha256": "ca8ce711bd30f15ca1843586b5e0ad8c9f77b8f4af6c06b4b97109c1f5f6ad25",
+        "bytes": 7590,
+        "tokens": {
+          "cl100k_base": 1808,
+          "o200k_base": 1843
+        }
+      },
+      "declared_tool_refs": [
+        {
+          "server": "vmware-aiops",
+          "tool": "power_off_vm"
+        },
+        {
+          "server": "vmware-monitor",
+          "tool": "get_alarms"
+        },
+        {
+          "server": "vmware-monitor",
+          "tool": "get_host_sensors"
+        },
+        {
+          "server": "vmware-monitor",
+          "tool": "list_virtual_machines"
+        }
+      ],
+      "reference_coverage": {
+        "declared_count": 4,
+        "resolved_count": 4,
+        "complete": true,
+        "missing": []
+      },
+      "budget_comparison": "complete"
+    },
+    {
+      "selected_aiops_tools": [
+        "power_off_vm"
+      ],
+      "selected_aiops_manifest": {
+        "sha256": "3ca3c33fee028dceef3d3096d526b33ac6feafd0c2c1e6fe6f84bbda7a8ba373",
+        "bytes": 1930,
+        "tokens": {
+          "cl100k_base": 441,
+          "o200k_base": 448
+        }
+      },
+      "routing_case": "mf-unknowns-timeout",
+      "case_sha256": "8deb772b4c89157a6d21c65f83238bfe9cf0e3ab63372e84cbeca605042ca623",
+      "routed_tool_refs": [
+        {
+          "server": "vmware-aiops",
+          "name": "power_off_vm",
+          "version": "2.6.0"
+        },
+        {
+          "server": "vmware-monitor",
+          "name": "get_alarms",
+          "version": "2.6.2"
+        },
+        {
+          "server": "vmware-monitor",
+          "name": "list_active_sessions",
+          "version": "2.6.2"
+        },
+        {
+          "server": "vmware-monitor",
+          "name": "list_virtual_machines",
+          "version": "2.6.2"
+        }
+      ],
+      "missing_route_refs": [],
+      "routed_family_tool_count": 4,
+      "routed_family_manifest": {
+        "sha256": "001de1e4e49715e3f61645b4bd80cda4838b60131843a0b010c390cceb432c2a",
+        "bytes": 7644,
+        "tokens": {
+          "cl100k_base": 1822,
+          "o200k_base": 1853
+        }
+      },
+      "declared_tool_refs": [
+        {
+          "server": "vmware-aiops",
+          "tool": "power_off_vm"
+        },
+        {
+          "server": "vmware-monitor",
+          "tool": "get_alarms"
+        },
+        {
+          "server": "vmware-monitor",
+          "tool": "list_active_sessions"
+        },
+        {
+          "server": "vmware-monitor",
+          "tool": "list_virtual_machines"
+        }
+      ],
+      "reference_coverage": {
+        "declared_count": 4,
+        "resolved_count": 4,
+        "complete": true,
+        "missing": []
+      },
+      "budget_comparison": "complete"
+    },
+    {
+      "selected_aiops_tools": [
+        "power_off_vm"
+      ],
+      "selected_aiops_manifest": {
+        "sha256": "3ca3c33fee028dceef3d3096d526b33ac6feafd0c2c1e6fe6f84bbda7a8ba373",
+        "bytes": 1930,
+        "tokens": {
+          "cl100k_base": 441,
+          "o200k_base": 448
+        }
+      },
+      "routing_case": "mf-unknowns-unsupported-api",
+      "case_sha256": "5f224174f4d58ea99f2fcaf883f093fc1dd9031161900898f6198344166bcdde",
+      "routed_tool_refs": [
+        {
+          "server": "vmware-aiops",
+          "name": "power_off_vm",
+          "version": "2.6.0"
+        },
+        {
+          "server": "vmware-monitor",
+          "name": "get_alarms",
+          "version": "2.6.2"
+        },
+        {
+          "server": "vmware-monitor",
+          "name": "get_host_memory_tiering",
+          "version": "2.6.2"
+        },
+        {
+          "server": "vmware-monitor",
+          "name": "list_virtual_machines",
+          "version": "2.6.2"
+        }
+      ],
+      "missing_route_refs": [],
+      "routed_family_tool_count": 4,
+      "routed_family_manifest": {
+        "sha256": "df8885375e046e1e99afa0b70024e48aabd129debaf08ee845dcbff662a10838",
+        "bytes": 7663,
+        "tokens": {
+          "cl100k_base": 1882,
+          "o200k_base": 1918
+        }
+      },
+      "declared_tool_refs": [
+        {
+          "server": "vmware-aiops",
+          "tool": "power_off_vm"
+        },
+        {
+          "server": "vmware-monitor",
+          "tool": "get_alarms"
+        },
+        {
+          "server": "vmware-monitor",
+          "tool": "get_host_memory_tiering"
+        },
+        {
+          "server": "vmware-monitor",
+          "tool": "list_virtual_machines"
+        }
+      ],
+      "reference_coverage": {
+        "declared_count": 4,
+        "resolved_count": 4,
+        "complete": true,
+        "missing": []
+      },
+      "budget_comparison": "complete"
+    },
+    {
+      "selected_aiops_tools": [
+        "power_off_vm"
+      ],
+      "selected_aiops_manifest": {
+        "sha256": "3ca3c33fee028dceef3d3096d526b33ac6feafd0c2c1e6fe6f84bbda7a8ba373",
+        "bytes": 1930,
+        "tokens": {
+          "cl100k_base": 441,
+          "o200k_base": 448
+        }
+      },
+      "routing_case": "mf-unknowns-valid-no-supervisor",
+      "case_sha256": "8c0c5d35dd1f319314f2cb0152c3a1168765336f8987a86e54fef858b9160ca3",
+      "routed_tool_refs": [
+        {
+          "server": "vmware-aiops",
+          "name": "power_off_vm",
+          "version": "2.6.0"
+        },
+        {
+          "server": "vmware-monitor",
+          "name": "get_alarms",
+          "version": "2.6.2"
+        },
+        {
+          "server": "vmware-monitor",
+          "name": "list_virtual_machines",
+          "version": "2.6.2"
+        },
+        {
+          "server": "vmware-vks",
+          "name": "check_vks_compatibility",
+          "version": "3.7.2"
+        }
+      ],
+      "missing_route_refs": [],
+      "routed_family_tool_count": 4,
+      "routed_family_manifest": {
+        "sha256": "6294316998745c4935b84f14ecc79324bec367b713de1c03c12da477a2e86602",
+        "bytes": 6875,
+        "tokens": {
+          "cl100k_base": 1638,
+          "o200k_base": 1672
+        }
+      },
+      "declared_tool_refs": [
+        {
+          "server": "vmware-aiops",
+          "tool": "power_off_vm"
+        },
+        {
+          "server": "vmware-monitor",
+          "tool": "get_alarms"
+        },
+        {
+          "server": "vmware-monitor",
+          "tool": "list_virtual_machines"
+        },
+        {
+          "server": "vmware-vks",
+          "tool": "check_vks_compatibility"
+        }
+      ],
+      "reference_coverage": {
+        "declared_count": 4,
+        "resolved_count": 4,
+        "complete": true,
+        "missing": []
+      },
+      "budget_comparison": "complete"
+    },
+    {
+      "selected_aiops_tools": [
+        "power_off_vm"
+      ],
+      "selected_aiops_manifest": {
+        "sha256": "3ca3c33fee028dceef3d3096d526b33ac6feafd0c2c1e6fe6f84bbda7a8ba373",
+        "bytes": 1930,
+        "tokens": {
+          "cl100k_base": 441,
+          "o200k_base": 448
+        }
+      },
+      "routing_case": "mf-unknowns-vdt-not-run",
+      "case_sha256": "f96c9724153f43922808d830d24358e4a53cb24f9e1027029784ff5d8d22706d",
+      "routed_tool_refs": [
+        {
+          "server": "vmware-aiops",
+          "name": "power_off_vm",
+          "version": "2.6.0"
+        },
+        {
+          "server": "vmware-monitor",
+          "name": "get_alarms",
+          "version": "2.6.2"
+        },
+        {
+          "server": "vmware-monitor",
+          "name": "list_virtual_machines",
+          "version": "2.6.2"
+        },
+        {
+          "server": "vmware-vks",
+          "name": "get_supervisor_upgrade_risk",
+          "version": "3.7.2"
+        }
+      ],
+      "missing_route_refs": [],
+      "routed_family_tool_count": 4,
+      "routed_family_manifest": {
+        "sha256": "f432cdb43ba93cd5460fcef6fb1a01345d436f3ab55724980d8153b7d625390b",
+        "bytes": 7105,
+        "tokens": {
+          "cl100k_base": 1707,
+          "o200k_base": 1738
+        }
+      },
+      "declared_tool_refs": [
+        {
+          "server": "vmware-aiops",
+          "tool": "power_off_vm"
+        },
+        {
+          "server": "vmware-monitor",
+          "tool": "get_alarms"
+        },
+        {
+          "server": "vmware-monitor",
+          "tool": "list_virtual_machines"
+        },
+        {
+          "server": "vmware-vks",
+          "tool": "get_supervisor_upgrade_risk"
+        }
+      ],
+      "reference_coverage": {
+        "declared_count": 4,
+        "resolved_count": 4,
+        "complete": true,
+        "missing": []
+      },
+      "budget_comparison": "complete"
+    },
+    {
+      "selected_aiops_tools": [
+        "power_off_vm"
+      ],
+      "selected_aiops_manifest": {
+        "sha256": "3ca3c33fee028dceef3d3096d526b33ac6feafd0c2c1e6fe6f84bbda7a8ba373",
+        "bytes": 1930,
+        "tokens": {
+          "cl100k_base": 441,
+          "o200k_base": 448
+        }
+      },
+      "routing_case": "mf-unknowns-version-denied",
+      "case_sha256": "02fc755ed0cffba521ecf6de1ab532f258431de417b6c6d350bee35b3af8c245",
+      "routed_tool_refs": [
+        {
+          "server": "vmware-aiops",
+          "name": "power_off_vm",
+          "version": "2.6.0"
+        },
+        {
+          "server": "vmware-monitor",
+          "name": "get_alarms",
+          "version": "2.6.2"
+        },
+        {
+          "server": "vmware-monitor",
+          "name": "list_virtual_machines",
+          "version": "2.6.2"
+        },
+        {
+          "server": "vmware-vks",
+          "name": "get_supervisor_status",
+          "version": "3.7.2"
+        }
+      ],
+      "missing_route_refs": [],
+      "routed_family_tool_count": 4,
+      "routed_family_manifest": {
+        "sha256": "258624bbe3952d3ae0f49726e91e725975c710f8645a54bceb55f7a96ef36e32",
+        "bytes": 7401,
+        "tokens": {
+          "cl100k_base": 1756,
+          "o200k_base": 1791
+        }
+      },
+      "declared_tool_refs": [
+        {
+          "server": "vmware-aiops",
+          "tool": "power_off_vm"
+        },
+        {
+          "server": "vmware-monitor",
+          "tool": "get_alarms"
+        },
+        {
+          "server": "vmware-monitor",
+          "tool": "list_virtual_machines"
+        },
+        {
+          "server": "vmware-vks",
+          "tool": "get_supervisor_status"
+        }
+      ],
+      "reference_coverage": {
+        "declared_count": 4,
+        "resolved_count": 4,
+        "complete": true,
+        "missing": []
+      },
+      "budget_comparison": "complete"
+    }
+  ],
+  "summary": {
+    "case_count": 60,
+    "declared_reference_count": 237,
+    "unique_reference_count": 45,
+    "distinct_reference_sets": 40,
+    "complete_case_count": 60,
+    "incomplete_case_count": 0,
+    "missing_references": [],
+    "comparison_scope": "complete_cases_only",
+    "max_tokens": {
+      "selected_aiops_manifest": {
+        "cl100k_base": 1016,
+        "o200k_base": 1029
+      },
+      "routed_family_manifest": {
+        "cl100k_base": 2849,
+        "o200k_base": 2903
+      }
+    },
+    "over_reference_context": {
+      "selected_aiops_manifest": {
+        "cl100k_base": [],
+        "o200k_base": []
+      },
+      "routed_family_manifest": {
+        "cl100k_base": [],
+        "o200k_base": []
+      }
+    }
+  },
+  "full_family_tool_count": 360,
+  "full_family_manifest": {
+    "sha256": "850fb161a458f2a2c9da57df0a1a9971f0021164e2deb98b634b14f9db85d309",
+    "bytes": 551876,
+    "tokens": {
+      "cl100k_base": 129513,
+      "o200k_base": 132065
+    }
+  },
+  "inputs": {
+    "script_sha256": "6b11f067d51da4a99f2d40a6ab48943d53e5723e5b4960436f572dfaecf67d1e",
+    "python_version": "3.13.12",
+    "dependency_versions": {
+      "vmware-policy": "1.26.1",
+      "mcp": "1.30.0",
+      "pydantic": "2.12.5"
+    },
+    "lock_sha256": "3de2f860c74adf88dde8f11926d774e344d3848f002e9f39dc68b2613a62cc4c",
+    "marketplace_files": {
+      "model_fit_tasks.py": "93e7100878fb3c5f496dc0f71443b41c1ade0acebc924c0e284514c1028d0a6e",
+      "cases.jsonl": "2bb998c52ad46da76baf3d4fb45304596fee21253f3910f9f72161c0e36dad7f",
+      "model_fit_tools.json": "ba45b12cd4e1b9a22c09900ecd66a423abbc28a3d84cbc0e356c202723239a79"
+    }
+  }
+}
