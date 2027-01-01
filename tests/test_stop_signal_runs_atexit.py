@@ -261,3 +261,9 @@ def test_stop_timeout_preserves_child_stderr_and_thread_stack(tmp_path):
     assert "server still running" in message
     assert "controlled-timeout-evidence" in message
     assert "most recent call first" in message and 'File "<string>"' in message
+
+
+@pytest.mark.parametrize("sample", range(32))
+def test_repeat_real_server_term_for_stall_diagnosis(tmp_path, sample):
+    """Investigation-only samples; preserve each original exit/callback assertion."""
+    test_stop_signals_run_atexit_on_the_real_server(tmp_path, ("SIGTERM",))
