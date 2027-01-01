@@ -15,6 +15,12 @@ from vmware_aiops.mcp_server.server import mcp
 
 SENTINEL = "private-config-value-sentinel"
 MALFORMED = [
+    (f"targets: null\nfuture_key: {SENTINEL}\n", ("targets", "iterable")),
+    (f"targets: 123\nfuture_key: {SENTINEL}\n", ("targets", "iterable")),
+    (f"targets: []\nscanner:\n  log_types: null\n  future_key: {SENTINEL}\n",
+     ("scanner.log_types", "iterable")),
+    (f"targets: []\nscanner:\n  log_types: 123\n  future_key: {SENTINEL}\n",
+     ("scanner.log_types", "iterable")),
     (f"- {SENTINEL}\n", ("configuration", "mapping")),
     (f"targets:\n  - name: {SENTINEL}\n", ("targets[0]", "host")),
     (f"targets: []\nscanner: [{SENTINEL}]\n", ("scanner", "mapping")),
@@ -124,3 +130,15 @@ future_section: ignored
     assert _environment_for("lab") == "acceptance-read"
     assert cfg.scanner.interval_minutes == 5
     assert cfg.notify.webhook_timeout == 7
+
+
+@pytest.mark.parametrize("value,expected", [
+    ("[]", ()), ("{}", ()), ('""', ()),
+    ('"ab"', ("a", "b")), ('[vpxd, hostd]', ("vpxd", "hostd")),
+    ('{vpxd: ignored}', ("vpxd",)),
+])
+def test_previously_accepted_scanner_iterables_are_unchanged(
+    tmp_path, monkeypatch, value, expected
+):
+    path = configured_path(tmp_path, monkeypatch, f"targets: []\nscanner:\n  log_types: {value}\n")
+    assert load_config(path).scanner.log_types == expected

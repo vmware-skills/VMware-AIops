@@ -8,6 +8,12 @@ Validation: synthetic regressions and lab read/preview checks on vCenter 8.0.3. 
 
 ## Unreleased
 
+- Non-iterable `targets` and `scanner.log_types` now report their configuration
+  field and repair steps through existing CLI/MCP error handling. Previously
+  accepted iterable inputs retain their behavior.
+- 非可迭代的 `targets`、`scanner.log_types` 通过既有 CLI/MCP 错误路径提示字段和
+  修复步骤，原可接受的可迭代输入行为保持。
+
 - Add an independent local deployment-check entry and explicit prebind startup
   evidence export; paired candidate Policy required, serialized evidence stays
   historical/unknown-current. See docs/deployment-check.md.
