@@ -12,6 +12,7 @@ CASE = 'mf-confirmed-write-shutdown-preview'
 
 @pytest.fixture
 def observation(tmp_path, monkeypatch):
+    monkeypatch.setattr(sys, "path", list(sys.path))
     monkeypatch.setitem(sys.modules, 'tiktoken', SimpleNamespace())
     path = Path(__file__).parents[3] / 'scripts/observe_manifest_budget.py'
     spec = importlib.util.spec_from_file_location('observe_budget_test', path)
